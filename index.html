@@ -9265,7 +9265,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         btn.textContent = first <= 3 ? "리뷰 다시 불러오기" : "상위 4~10위 리뷰 더 보기";
       } else {
         var chunk = pend.slice(0, 5);
-        btn.textContent = "다음 " + chunk[0].rank + "~" + chunk[chunk.length - 1].rank + "위 리뷰 더 보기";
+        btn.textContent = chunk.length === 1
+          ? ("다음 " + chunk[0].rank + "위 리뷰 더 보기")
+          : ("다음 " + chunk[0].rank + "~" + chunk[chunk.length - 1].rank + "위 리뷰 더 보기");
       }
     }
 
