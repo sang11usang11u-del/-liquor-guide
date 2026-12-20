@@ -3193,6 +3193,40 @@
     .upg-body .upg-naver { margin: 16px auto 0; grid-column: auto; }
     @media (min-width: 760px) { .upg-tiles .home-tile { min-height: 96px; } }
 
+    /* 🍺 업그레이드 노트 6번째 카테고리 — 차별화된 생맥주 맛 */
+    .home-tile.tile-beer {
+      background: linear-gradient(135deg, rgba(18, 92, 168, 0.95), rgba(9, 42, 84, 0.98) 58%, rgba(6, 26, 54, 0.99));
+      border: 3px solid rgba(125, 194, 255, 0.72);
+      color: #eaf6ff;
+      box-shadow: 0 0 0 1px rgba(125, 194, 255, 0.32), 0 0 18px rgba(56, 150, 232, 0.32), inset 0 1px 0 rgba(220, 242, 255, 0.18);
+      font-size: 15.5px;
+      letter-spacing: -0.025em;
+    }
+    .home-tile.tile-beer:hover { background: linear-gradient(135deg, rgba(24, 108, 194, 0.98), rgba(12, 52, 100, 0.99) 58%, rgba(8, 32, 64, 0.995)); }
+    @media (min-width: 760px) { .home-tile.tile-beer { font-size: 17px; } }
+
+    /* ── 🍺 비어매니저 생맥주 디스펜서 관 청소 전용 창 ─────────── */
+    #view-beer-manager .view-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+    .beer-body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .beer-head { margin: 2px 2px 12px; }
+    .beer-head h2 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; color: #fff; word-break: keep-all; }
+    .beer-head p { margin: 5px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+    .beer-poster { margin: 0 0 14px; border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(245, 183, 39, 0.55); background: #0a1f44; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42); }
+    .beer-poster img { display: block; width: 100%; height: auto; }
+    .beer-benefits-title { margin: 2px 2px 10px; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; color: #ffe1a3; word-break: keep-all; }
+    .beer-benefits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 760px) { .beer-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .beer-benefit { margin: 0; border-radius: 14px; overflow: hidden; border: 1.5px solid rgba(125, 194, 255, 0.5); background: #16294a; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32); }
+    .beer-benefit-cap { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: rgba(8, 24, 52, 0.96); color: #eaf6ff; font-size: 13.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+    .beer-benefit-no { flex: 0 0 auto; font-size: 15px; }
+    .beer-benefit img { display: block; width: 100%; height: auto; background: #fff; }
+    .beer-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 360px) { .beer-actions { grid-template-columns: minmax(0, 1fr); } }
+    .beer-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 8px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; text-align: center; text-decoration: none; cursor: pointer; word-break: keep-all; -webkit-tap-highlight-color: transparent; }
+    .beer-btn:active { transform: translateY(1px); }
+    .beer-btn-main { border: 0; background: linear-gradient(135deg, #f3ca74, #e5a93c 52%, #cf8a20); color: #17130c; box-shadow: 0 8px 20px rgba(229, 169, 60, 0.24); }
+    .beer-btn-call { border: 1.5px solid rgba(245, 183, 39, 0.55); background: rgba(245, 183, 39, 0.1); color: #ffe9bd; }
+
     /* ── 🎁 거래처 전용 혜택몰 안으로 옮긴 📱 콜백 체험 · 💼 운영비 절감 카드 ── */
     .bm-move-card { margin: 0 0 12px; }
     .bm-move { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -3547,11 +3581,11 @@
           </span>
           <span class="lb-go" aria-hidden="true">보기 ›</span>
         </button>
-        <button type="button" class="lineup-banner upgrade-banner" data-open="sales-upgrade" aria-label="📈 매장 매출 업그레이드 노트 — 만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경 보기">
+        <button type="button" class="lineup-banner upgrade-banner" data-open="sales-upgrade" aria-label="📈 매장 매출 업그레이드 노트 — 만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경 · 생맥주 차별화 보기">
           <span class="lb-ic" aria-hidden="true">📈</span>
           <span class="lb-tx">
             <span class="lb-title">매장 매출 업그레이드 노트</span>
-            <span class="lb-sub">만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경</span>
+            <span class="lb-sub">만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경 · 생맥주 차별화</span>
           </span>
           <span class="lb-go" aria-hidden="true">보기 ›</span>
         </button>
@@ -4946,7 +4980,7 @@
     <div class="view-body upg-body">
       <div class="upg-head">
         <h2>📈 매장 매출 업그레이드 노트</h2>
-        <p>매장 매출을 끌어올리는 5가지 노트를 한곳에 모았습니다. 보고 싶은 노트를 눌러 바로 확인해 보세요.</p>
+        <p>매장 매출을 끌어올리는 6가지 노트를 한곳에 모았습니다. 보고 싶은 노트를 눌러 바로 확인해 보세요.</p>
       </div>
       <div class="hero-tiles upg-tiles" role="navigation" aria-label="매장 매출 업그레이드 노트 메뉴">
         <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 최신 기사">📖 만화로 보는 최신 기사</button>
@@ -4954,6 +4988,7 @@
         <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 MZ세대를 위한 영업 전략"><span class="tile-line">🎯 MZ세대를 위한</span><span class="tile-line">영업 전략</span></button>
         <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 나의 지역 상권 분석"><span class="tile-line">📍 나의 지역</span><span class="tile-line">상권 분석</span></button>
         <a class="home-tile tile-franchise" id="frOpenBtn" href="#franchise" aria-label="🏪 동림주류 검증 프랜차이즈 업종 변경"><span class="tile-line">🏪 동림주류 검증</span><span class="tile-line">프랜차이즈 업종 변경</span></a>
+        <button type="button" class="home-tile tile-beer tile-full" data-open="beer-manager" aria-label="🍺 차별화된 생맥주 맛을 경험해 보세요 — 비어매니저 생맥주 디스펜서 관 청소 전문">🍺 차별화된 생맥주 맛을 경험해 보세요</button>
       </div>
       <div class="naver-card upg-naver" role="region" aria-label="네이버 플레이스 노출 핵심 요약본 PDF 다운로드">
         <span class="naver-card-badge">NAVER PLACE GUIDE · PDF</span>
@@ -4961,6 +4996,42 @@
         <p class="naver-card-sub">외식업 사장님을 위한 6페이지 실전 세팅 가이드 (PDF)</p>
         <a class="naver-card-btn" href="https://sang11usang11u-del.github.io/-liquor-guide/naver_place_guide.pdf" download="동림주류_주상돈상무_네이버플레이스_핵심가이드.pdf">📥 PDF 무료 다운로드</a>
       </div>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-beer-manager" data-view="beer-manager" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">🍺 차별화된 생맥주 맛을 경험해 보세요</span>
+    </div>
+    <div class="view-body beer-body">
+      <div class="beer-head">
+        <h2>🍺 차별화된 생맥주 맛을 경험해 보세요</h2>
+        <p>생맥주 디스펜서 관 청소 전문 · 비어매니저</p>
+      </div>
+      <figure class="beer-poster">
+        <img src="beer_manager_poster.jpg" alt="비어매니저 — 생맥주 디스펜서 관 청소 전문 포스터. 기본 1라인 5만원·라인 추가당 1만 5천원, 월 1회 방문 기준, 세정제 세척으로 오염물질 100% 제거, 회원 매장 혜택 3종 제공, 방문 하루 전 안내 문자 발송, 클리닝 후 작업 완료 걸이 부착. 주류해결사·동림주류 주상돈 상무 010-4554-4145." />
+      </figure>
+      <h3 class="beer-benefits-title">🎁 회원 매장 제공 혜택</h3>
+      <div class="beer-benefits">
+        <figure class="beer-benefit">
+          <figcaption class="beer-benefit-cap"><span class="beer-benefit-no" aria-hidden="true">①</span>출입구 위생 등급 스티커 — 매우 우수</figcaption>
+          <img src="beer_manager_sticker.jpg" alt="비어매니저 생맥주 시스템 위생 등급 스티커 — 별 다섯 개 매우 우수" />
+        </figure>
+        <figure class="beer-benefit">
+          <figcaption class="beer-benefit-cap"><span class="beer-benefit-no" aria-hidden="true">②</span>생맥주 시스템 위생 관리 매장 인증현판</figcaption>
+          <img src="beer_manager_cert.jpg" alt="비어매니저 생맥주 시스템 위생 관리 매장 인증현판 — Certificate of Application" />
+        </figure>
+        <figure class="beer-benefit">
+          <figcaption class="beer-benefit-cap"><span class="beer-benefit-no" aria-hidden="true">③</span>클리닝 작업 완료 걸이</figcaption>
+          <img src="beer_manager_hanger.jpg" alt="비어매니저 세척(오염제거)이 완료되었습니다 도어 행거 — 앞면·뒷면" />
+        </figure>
+      </div>
+      <div class="beer-actions">
+        <button type="button" class="beer-btn beer-btn-main" data-open="service-req">🔧 관청소 바로 신청하기</button>
+        <a class="beer-btn beer-btn-call" href="tel:01045544145">📞 010-4554-4145 문의</a>
+      </div>
+      <div class="tool-hint">🔧 관청소 바로 신청하기를 누르면 동림주류 관청소·판촉물·AS 신청 창으로 이동합니다. 전화 문의는 010-4554-4145로 바로 연결됩니다.</div>
     </div>
   </section>
 
@@ -7556,7 +7627,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "growth-mind": "#growth-mind",
       "benefit-mall": "#benefit-mall",
       "liquor-lineup": "#liquor-lineup",
-      "sales-upgrade": "#sales-upgrade"
+      "sales-upgrade": "#sales-upgrade",
+      "beer-manager": "#beer-manager"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -7573,10 +7645,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "growth-mind": document.getElementById("view-growth-mind"),
       "benefit-mall": document.getElementById("view-benefit-mall"),
       "liquor-lineup": document.getElementById("view-liquor-lineup"),
-      "sales-upgrade": document.getElementById("view-sales-upgrade")
+      "sales-upgrade": document.getElementById("view-sales-upgrade"),
+      "beer-manager": document.getElementById("view-beer-manager")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade"];
-    var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1 };
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager"];
+    var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
 
@@ -7612,7 +7685,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           var fromLineup = cameFrom === "liquor-lineup" && (key === "new-liquors" || key === "recommended-liquors");
           var fromUpgrade = cameFrom === "sales-upgrade" && !!UPGRADE_CATS[key];
           var fromBenefit = cameFrom === "benefit-mall" && !!BENEFIT_CATS[key];
-          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : "← 홈으로"));
+          var fromBeer = cameFrom === "beer-manager" && key === "service-req";
+          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : (fromBeer ? "← 비어매니저로" : "← 홈으로")));
         }
         // 창이 화면에 붙은 뒤 캐러셀 위치·카운터를 다시 계산하게 한다.
         try { window.dispatchEvent(new Event("resize")); } catch (e) {}
