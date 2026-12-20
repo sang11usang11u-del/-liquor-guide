@@ -2487,25 +2487,7 @@
     }
     .req-btn:active { transform: translateY(1px); }
     .req-btn-sms { background: linear-gradient(135deg, #1fa463, #0b6e48); color: #fff; box-shadow: 0 8px 20px rgba(11, 110, 72, 0.3); }
-    .req-btn-copy { background: linear-gradient(135deg, #f3ca74, #e5a93c 55%, #cf8a20); color: #17130c; box-shadow: 0 8px 20px rgba(229, 169, 60, 0.24); }
     .req-btn-call { background: rgba(239, 68, 68, 0.14); border: 1.5px solid #EF4444; color: #ffe3e3; }
-    .req-preview-label { margin: 16px 2px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
-    .req-preview {
-      margin: 0;
-      padding: 12px 13px;
-      border-radius: 13px;
-      background: rgba(15, 17, 20, 0.85);
-      border: 1px dashed rgba(255, 255, 255, 0.22);
-      color: #dfe3ec;
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      user-select: text;
-      -webkit-user-select: text;
-    }
 
     .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
     .check-item {
@@ -3126,10 +3108,10 @@
                 <span class="tt-l1">주류 수익</span>
                 <span class="tt-l2">계산기</span>
               </button>
-              <button type="button" class="tool-tile" data-open="service-req" aria-label="관청소·장비·판촉물 신청">
+              <button type="button" class="tool-tile" data-open="service-req" aria-label="관청소·판촉물·AS 신청">
                 <span class="tt-ic" aria-hidden="true">🔧</span>
-                <span class="tt-l1">관청소·장비</span>
-                <span class="tt-l2">신청</span>
+                <span class="tt-l1">관청소·판촉물</span>
+                <span class="tt-l2">AS 신청</span>
               </button>
               <button type="button" class="tool-tile" data-open="promo-tool" aria-label="무료 매장 홍보진단 및 문구 생성기">
                 <span class="tt-ic" aria-hidden="true">📣</span>
@@ -3994,11 +3976,11 @@
   <section class="view-window" id="view-service-req" data-view="service-req" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">🔧 관청소·장비·판촉물 신청</span>
+      <span class="view-title">🔧 관청소·판촉물·AS 신청</span>
     </div>
     <div class="view-body tool-body">
       <div class="tool-head">
-        <h2>🔧 관청소·장비·판촉물 신청</h2>
+        <h2>🔧 관청소·판촉물·AS 신청</h2>
         <p>동림주류 거래처·신규 매장 사장님이 자주 요청하시는 현장 지원 5종입니다. 필요한 항목을 고르고 매장 정보를 채워 문자로 바로 보내주세요.</p>
       </div>
       <div class="tool-card">
@@ -4006,11 +3988,11 @@
         <div class="chip-grid" id="reqChips" role="group" aria-label="신청 항목 선택">
           <button type="button" class="toggle-chip" data-req="생맥주 관청소 신청" aria-pressed="false"><span aria-hidden="true">🍺</span> 생맥주 관청소 신청</button>
           <button type="button" class="toggle-chip" data-req="냉장고·디스펜서 점검" aria-pressed="false"><span aria-hidden="true">❄️</span> 냉장고·디스펜서 점검</button>
-          <button type="button" class="toggle-chip" data-req="주류 판촉물(잔·코스터·앞치마)" aria-pressed="false"><span aria-hidden="true">🎁</span> 주류 판촉물(잔·코스터·앞치마)</button>
+          <button type="button" class="toggle-chip" data-req="주류 판촉물" aria-pressed="false"><span aria-hidden="true">🎁</span> 주류 판촉물</button>
           <button type="button" class="toggle-chip" data-req="신상 주류 샘플 신청" aria-pressed="false"><span aria-hidden="true">🆕</span> 신상 주류 샘플 신청</button>
           <button type="button" class="toggle-chip" data-req="장비 고장·AS 접수" aria-pressed="false"><span aria-hidden="true">⚠️</span> 장비 고장·AS 접수</button>
         </div>
-        <div class="tool-hint" id="reqHint">위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.</div>
+        <div class="tool-hint" id="reqHint">위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 문자 내용 칸에 그대로 담깁니다.</div>
       </div>
       <div class="tool-card">
         <div class="tool-card-title">매장 정보 입력</div>
@@ -4023,12 +4005,9 @@
       </div>
       <div class="req-actions">
         <a class="req-btn req-btn-sms" id="reqSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B4%80%EC%B2%AD%EC%86%8C%C2%B7%EC%9E%A5%EB%B9%84%C2%B7%ED%8C%90%EC%B4%89%EB%AC%BC%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EC%8B%A0%EC%B2%AD%20%ED%95%AD%EB%AA%A9%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 문자로 바로 신청하기</a>
-        <button type="button" class="req-btn req-btn-copy" id="reqCopyBtn">📋 신청 내용 복사하기</button>
         <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
-      <div class="tool-hint">문자 앱이 열리지 않는 환경(앱 안 미니앱 등)에서는 <b>📋 신청 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
-      <div class="req-preview-label">보내질 내용 미리보기</div>
-      <pre class="req-preview" id="reqPreview" aria-live="polite"></pre>
+      <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
     </div>
   </section>
 
@@ -4160,7 +4139,7 @@
         <button type="button" class="tool-cta" id="pgGenerate">✨ 문구 만들기</button>
         <div class="pg-out" id="pgOut" hidden>
           <div class="pg-block">
-            <div class="pg-block-head"><span id="pgOutTitle">📸 인스타그램 감성 글 + 해시태그</span><button type="button" class="pg-copy" data-copy="current">📋 복사</button></div>
+            <div class="pg-block-head"><span id="pgOutTitle">📸 인스타그램 감성 글 + 해시태그</span><button type="button" class="pg-copy" data-copy="current">📋 생성된 홍보 문구 복사</button></div>
             <pre class="pg-text" id="pgText"></pre>
           </div>
         </div>
@@ -4507,12 +4486,9 @@
 
       <div class="req-actions">
         <a class="req-btn req-btn-sms" id="coSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B0%84%ED%8E%B8%20%EB%B0%9C%EC%A3%BC%C2%B7%EB%AC%B8%EC%9D%98%5D%0A%E2%80%A2%20%EB%AC%B8%EC%9D%98%20%EC%9C%A0%ED%98%95%20%3A%20%EA%B0%84%ED%8E%B8%20%EB%B0%9C%EC%A3%BC%0A%E2%80%A2%20%ED%9D%AC%EB%A7%9D%20%ED%92%88%EB%AA%A9%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%88%98%EB%9F%89%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%ED%9D%AC%EB%A7%9D%20%EB%B0%B0%EC%86%A1%EC%9D%BC%20%3A%20(%EB%AF%B8%EC%A0%95)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 문자로 간편 발주·문의 보내기</a>
-        <button type="button" class="req-btn req-btn-copy" id="coCopyBtn">📋 주문·문의 내용 복사하기</button>
         <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
-      <div class="tool-hint">문자 앱이 열리지 않는 환경에서는 <b>📋 주문·문의 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
-      <div class="req-preview-label">보내질 내용 미리보기</div>
-      <pre class="req-preview" id="coPreview" aria-live="polite"></pre>
+      <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
     </div>
   </section>
 
@@ -4530,9 +4506,9 @@
       <div class="tool-card">
         <div class="tool-card-title">받고 싶은 혜택 선택 <small>여러 개 선택 가능 · 눌러서 선택</small></div>
         <div class="bn-grid" id="bnChips" role="group" aria-label="받고 싶은 혜택 선택">
-          <button type="button" class="bn-item" data-req="장비 지원" aria-pressed="false">
+          <button type="button" class="bn-item" data-req="장비 점검·AS" aria-pressed="false">
             <span class="bn-ic" aria-hidden="true">🍺</span>
-            <span class="bn-tx"><b>장비 지원</b><small>생맥주 디스펜서·냉장고 등 매장 장비 지원</small></span>
+            <span class="bn-tx"><b>장비 점검·AS</b><small>생맥주 디스펜서·냉장고 등 매장 장비 점검·AS 안내</small></span>
             <span class="bn-check" aria-hidden="true"></span>
           </button>
           <button type="button" class="bn-item" data-req="생맥주 관청소" aria-pressed="false">
@@ -4540,9 +4516,9 @@
             <span class="bn-tx"><b>생맥주 관청소</b><small>생맥주 관·거품 라인 정기 세척 지원</small></span>
             <span class="bn-check" aria-hidden="true"></span>
           </button>
-          <button type="button" class="bn-item" data-req="판촉물" aria-pressed="false">
+          <button type="button" class="bn-item" data-req="주류 판촉물" aria-pressed="false">
             <span class="bn-ic" aria-hidden="true">🎁</span>
-            <span class="bn-tx"><b>판촉물</b><small>전용 잔·코스터·앞치마 등 판촉물 지원</small></span>
+            <span class="bn-tx"><b>주류 판촉물</b><small>매장에서 쓰는 주류 판촉물</small></span>
             <span class="bn-check" aria-hidden="true"></span>
           </button>
           <button type="button" class="bn-item" data-req="무료 홍보진단" aria-pressed="false">
@@ -4566,7 +4542,7 @@
             <span class="bn-check" aria-hidden="true"></span>
           </button>
         </div>
-        <div class="tool-hint" id="bnHint">혜택을 누르면 선택 표시가 되고, 아래 신청 내용에 그대로 담깁니다.</div>
+        <div class="tool-hint" id="bnHint">혜택을 누르면 선택 표시가 되고, 문자 내용 칸에 그대로 담깁니다.</div>
       </div>
 
       <div class="tool-card">
@@ -4581,12 +4557,9 @@
 
       <div class="req-actions">
         <a class="req-btn req-btn-sms" id="bnSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B1%B0%EB%9E%98%EC%B2%98%20%EC%A0%84%EC%9A%A9%20%ED%98%9C%ED%83%9D%EB%AA%B0%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EC%8B%A0%EC%B2%AD%20%ED%98%9C%ED%83%9D%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 혜택 신청하기</a>
-        <button type="button" class="req-btn req-btn-copy" id="bnCopyBtn">📋 신청 내용 복사하기</button>
         <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
-      <div class="tool-hint">문자 앱이 열리지 않는 환경에서는 <b>📋 신청 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
-      <div class="req-preview-label">보내질 내용 미리보기</div>
-      <pre class="req-preview" id="bnPreview" aria-live="polite"></pre>
+      <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
     </div>
   </section>
 
@@ -4625,12 +4598,9 @@
 
       <div class="req-actions">
         <a class="req-btn req-btn-sms" id="askSmsBtn" href="sms:01045544145?body=%5B%EC%A3%BC%EC%83%81%EB%8F%88%20%EC%83%81%EB%AC%B4%EC%97%90%EA%B2%8C%20%EB%AC%BC%EC%96%B4%EB%B3%B4%EC%84%B8%EC%9A%94%5D%0A%E2%80%A2%20%EA%B3%A0%EB%AF%BC%20%EB%B6%84%EC%95%BC%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EC%A7%88%EB%AC%B8%20%EB%82%B4%EC%9A%A9%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)">💬 문자로 질문 접수하기</a>
-        <button type="button" class="req-btn req-btn-copy" id="askCopyBtn">📋 질문 내용 복사하기</button>
         <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
-      <div class="tool-hint">문자 앱이 열리지 않는 환경에서는 <b>📋 질문 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
-      <div class="req-preview-label">보내질 내용 미리보기</div>
-      <pre class="req-preview" id="askPreview" aria-live="polite"></pre>
+      <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
     </div>
   </section>
 
@@ -7445,7 +7415,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 🛠️ 거래처 사장님 실전 도구 6종 (수익·원가·손익분기 계산기 / 관청소·장비·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 간편 발주·카탈로그 / 거래처 전용 혜택몰 / 상무님께 물어보세요) */
+  /* 🛠️ 거래처 사장님 실전 도구 6종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 간편 발주·카탈로그 / 거래처 전용 혜택몰 / 상무님께 물어보세요) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function num(id) {
@@ -7516,16 +7486,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
       if (legacyCopy(text)) ok(); else fail();
     }
-    function selectNode(el) {
-      if (!el) return;
-      try {
-        var range = document.createRange();
-        range.selectNodeContents(el);
-        var sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      } catch (e) {}
-    }
     function uaIsIOS() {
       var ua = navigator.userAgent || "";
       if (/iPhone|iPad|iPod/i.test(ua)) return true;
@@ -7533,6 +7493,16 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     function smsHref(body) {
       return "sms:01045544145" + (uaIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body);
+    }
+    // 문자 버튼을 누를 때 최신 입력값을 한 번 더 반영하고, 필수 항목이 비어 있으면
+    // 이동을 막지 않은 채 안내 토스트만 띄워 바로 문자 앱이 열리게 한다.
+    function smsMissingToast(pairs) {
+      for (var i = 0; i < pairs.length; i++) {
+        if (!val(pairs[i][0])) {
+          toast(pairs[i][1] + " 항목이 비어 있어 문자에 '(미입력)'으로 채워 열립니다. 문자에서 바로 고쳐 보내셔도 돼요.");
+          return;
+        }
+      }
     }
 
     /* ── 전용 창 탭 전환 (계산기 · 홍보 도구) ────────────────── */
@@ -7842,13 +7812,12 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
 
     /* ══════════════════════════════════════════════════════════
-       ④ 🔧 관청소·장비·판촉물·AS 신청
+       ④ 🔧 관청소·판촉물·AS 신청
        ══════════════════════════════════════════════════════════ */
     var reqChips = document.querySelectorAll("#reqChips .toggle-chip");
     var reqSmsBtn = $("reqSmsBtn");
-    var reqPreview = $("reqPreview");
     var reqHint = $("reqHint");
-    var REQ_HINT_DEFAULT = "위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.";
+    var REQ_HINT_DEFAULT = "위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 문자 내용 칸에 그대로 담깁니다.";
 
     function reqSelected() {
       return selectedReqs(reqChips);
@@ -7856,7 +7825,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     function reqBody() {
       var items = reqSelected();
       var lines = [
-        "[동림주류 관청소·장비·판촉물 신청]",
+        "[동림주류 관청소·판촉물·AS 신청]",
         "• 신청 항목 : " + (items.length ? items.join(", ") : "(선택 없음)"),
         "• 가게 상호 : " + (val("reqShop") || "(미입력)"),
         "• 지역 : " + (val("reqArea") || "(미입력)"),
@@ -7867,7 +7836,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     function refreshReq() {
       var body = reqBody();
-      if (reqPreview) reqPreview.textContent = body;
       if (reqSmsBtn) reqSmsBtn.setAttribute("href", smsHref(body));
       var items = reqSelected();
       if (reqHint) {
@@ -7888,22 +7856,16 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     for (var ri = 0; ri < REQ_FIELDS.length; ri++) {
       (function (id) {
         var el = $(id);
-        if (el) el.addEventListener("input", refreshReq);
+        if (el) {
+          el.addEventListener("input", refreshReq);
+          el.addEventListener("change", refreshReq);
+        }
       })(REQ_FIELDS[ri]);
     }
     if (reqSmsBtn) {
-      reqSmsBtn.addEventListener("click", function () { refreshReq(); });
-    }
-    var reqCopyBtn = $("reqCopyBtn");
-    if (reqCopyBtn) {
-      reqCopyBtn.addEventListener("click", function () {
-        var body = reqBody();
-        copyText(
-          body,
-          "📋 신청 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
-          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
-        );
-        selectNode(reqPreview);
+      reqSmsBtn.addEventListener("click", function () {
+        refreshReq();
+        smsMissingToast([["reqShop", "가게 상호"], ["reqPhone", "연락처"]]);
       });
     }
     refreshReq();
@@ -8174,7 +8136,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         if (elTitle) elTitle.textContent = PG_MODES[mode].label;
         if (elText) elText.textContent = text;
         if (out) out.hidden = false;
-        if (hint) hint.textContent = "마음에 들면 📋 복사 버튼으로 복사해 바로 붙여넣으세요.";
+        if (hint) hint.textContent = "마음에 들면 📋 생성된 홍보 문구 복사 버튼으로 복사해 바로 붙여넣으세요.";
         try { out.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
         toast(PG_MODES[mode].done);
       });
@@ -8219,8 +8181,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     function refreshCo() {
       var body = coBody();
-      var pv = $("coPreview");
-      if (pv) pv.textContent = body;
       var btn = $("coSmsBtn");
       if (btn) btn.setAttribute("href", smsHref(body));
     }
@@ -8235,19 +8195,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     var coTypeRow = document.querySelector('.seg-row[data-group="orderType"]');
     if (coTypeRow) coTypeRow.addEventListener("click", refreshCo);
-    var coCopyBtn = $("coCopyBtn");
-    if (coCopyBtn) {
-      coCopyBtn.addEventListener("click", function () {
-        copyText(
-          coBody(),
-          "📋 주문·문의 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
-          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
-        );
-        selectNode($("coPreview"));
-      });
-    }
     var coSmsBtn = $("coSmsBtn");
-    if (coSmsBtn) coSmsBtn.addEventListener("click", refreshCo);
+    if (coSmsBtn) coSmsBtn.addEventListener("click", function () {
+      refreshCo();
+      smsMissingToast([["coItem", "희망 품목"], ["coShop", "가게 상호"], ["coPhone", "연락처"]]);
+    });
     refreshCo();
 
     /* ══════════════════════════════════════════════════════════
@@ -8268,8 +8220,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     function refreshBn() {
       var body = bnBody();
-      var pv = $("bnPreview");
-      if (pv) pv.textContent = body;
       var btn = $("bnSmsBtn");
       if (btn) btn.setAttribute("href", smsHref(body));
       var hint = $("bnHint");
@@ -8277,7 +8227,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         var items = selectedReqs(bnChips);
         hint.textContent = items.length
           ? "선택된 혜택 " + items.length + "개 : " + items.join(", ")
-          : "혜택을 누르면 선택 표시가 되고, 아래 신청 내용에 그대로 담깁니다.";
+          : "혜택을 누르면 선택 표시가 되고, 문자 내용 칸에 그대로 담깁니다.";
       }
     }
     for (var bni = 0; bni < bnChips.length; bni++) {
@@ -8291,22 +8241,17 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     for (var bfi = 0; bfi < bnFields.length; bfi++) {
       (function (id) {
         var el = $(id);
-        if (el) el.addEventListener("input", refreshBn);
+        if (el) {
+          el.addEventListener("input", refreshBn);
+          el.addEventListener("change", refreshBn);
+        }
       })(bnFields[bfi]);
     }
-    var bnCopyBtn = $("bnCopyBtn");
-    if (bnCopyBtn) {
-      bnCopyBtn.addEventListener("click", function () {
-        copyText(
-          bnBody(),
-          "📋 신청 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
-          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
-        );
-        selectNode($("bnPreview"));
-      });
-    }
     var bnSmsBtn = $("bnSmsBtn");
-    if (bnSmsBtn) bnSmsBtn.addEventListener("click", refreshBn);
+    if (bnSmsBtn) bnSmsBtn.addEventListener("click", function () {
+      refreshBn();
+      smsMissingToast([["bnShop", "가게 상호"], ["bnPhone", "연락처"]]);
+    });
     refreshBn();
 
     /* ══════════════════════════════════════════════════════════
@@ -8326,8 +8271,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     function refreshAsk() {
       var body = askBody();
-      var pv = $("askPreview");
-      if (pv) pv.textContent = body;
       var btn = $("askSmsBtn");
       if (btn) btn.setAttribute("href", smsHref(body));
       var hint = $("askHint");
@@ -8349,22 +8292,17 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     for (var afi = 0; afi < askFields.length; afi++) {
       (function (id) {
         var el = $(id);
-        if (el) el.addEventListener("input", refreshAsk);
+        if (el) {
+          el.addEventListener("input", refreshAsk);
+          el.addEventListener("change", refreshAsk);
+        }
       })(askFields[afi]);
     }
-    var askCopyBtn = $("askCopyBtn");
-    if (askCopyBtn) {
-      askCopyBtn.addEventListener("click", function () {
-        copyText(
-          askBody(),
-          "📋 질문 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
-          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
-        );
-        selectNode($("askPreview"));
-      });
-    }
     var askSmsBtn = $("askSmsBtn");
-    if (askSmsBtn) askSmsBtn.addEventListener("click", refreshAsk);
+    if (askSmsBtn) askSmsBtn.addEventListener("click", function () {
+      refreshAsk();
+      smsMissingToast([["askBody", "질문 내용"]]);
+    });
     refreshAsk();
 
     /* 초기 계산 */
@@ -8421,10 +8359,28 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     for (var f = 0; f < fields.length; f++) {
       (function (id) {
         var el = $(id);
-        if (el) el.addEventListener("input", refresh);
+        if (el) {
+          el.addEventListener("input", refresh);
+          el.addEventListener("change", refresh);
+        }
       })(fields[f]);
     }
-    if (smsBtn) smsBtn.addEventListener("click", function () { refresh(); });
+    function smsMissingToast(pairs) {
+      for (var i = 0; i < pairs.length; i++) {
+        if (!val(pairs[i][0])) {
+          var t = $("toolToast");
+          if (!t) return;
+          t.textContent = pairs[i][1] + " 항목이 비어 있어 문자에 '(미입력)'으로 채워 열립니다. 문자에서 바로 고쳐 보내셔도 돼요.";
+          t.classList.add("show");
+          setTimeout(function () { t.classList.remove("show"); }, 2600);
+          return;
+        }
+      }
+    }
+    if (smsBtn) smsBtn.addEventListener("click", function () {
+      refresh();
+      smsMissingToast([["costShop", "가게 상호"]]);
+    });
     refresh();
   })();
   </script>
@@ -8467,14 +8423,32 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var body = buildBody();
       if (smsBtn) smsBtn.setAttribute("href", "sms:01045544145" + (uaIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body));
     }
+    function smsMissingToast(pairs) {
+      for (var i = 0; i < pairs.length; i++) {
+        if (!val(pairs[i][0])) {
+          var t = $("toolToast");
+          if (!t) return;
+          t.textContent = pairs[i][1] + " 항목이 비어 있어 문자에 '(미입력)'으로 채워 열립니다. 문자에서 바로 고쳐 보내셔도 돼요.";
+          t.classList.add("show");
+          setTimeout(function () { t.classList.remove("show"); }, 2600);
+          return;
+        }
+      }
+    }
     var fields = ["cbShop", "cbPhone"];
     for (var i = 0; i < fields.length; i++) {
       (function (id) {
         var el = $(id);
-        if (el) el.addEventListener("input", refresh);
+        if (el) {
+          el.addEventListener("input", refresh);
+          el.addEventListener("change", refresh);
+        }
       })(fields[i]);
     }
-    if (smsBtn) smsBtn.addEventListener("click", function () { refresh(); });
+    if (smsBtn) smsBtn.addEventListener("click", function () {
+      refresh();
+      smsMissingToast([["cbShop", "가게 상호(또는 성함)"]]);
+    });
     refresh();
   })();
   </script>
