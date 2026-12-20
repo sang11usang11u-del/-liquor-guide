@@ -3626,7 +3626,7 @@
         <button type="button" class="event-card" data-open="namecard-share" aria-label="🎁 동림주류 소개하기 이벤트 참여하고 명함 공유하기">
           <span class="event-card-badge">SPECIAL EVENT</span>
           <span class="event-card-title">🎁 동림주류 소개하기 이벤트</span>
-          <span class="event-card-sub">✍️ 인스타·블로그 홍보 게시물 무료 제작<br>📚 매달 「장사는 설계다」 도서 추첨</span>
+          <span class="event-card-sub">🍾 소개 성사 시 감사 주류 선물 증정<br>📚 매달 「장사는 설계다」 도서 추첨</span>
           <span class="event-card-btn">👉 이벤트 참여·명함 공유하기</span>
         </button>
       </div>
@@ -3834,15 +3834,15 @@
     </div>
     <div class="view-body">
     <section class="namecard-sec" id="namecard-share">
-      <span class="namecard-badge">✍️ 가볍게 나누는 공유 이벤트</span>
-      <h2>주변 사장님·지인에게 공유하면<br /><span>인스타·블로그 홍보 게시물</span>을 무료로 만들어 드려요!</h2>
+      <span class="namecard-badge">🍾 가볍게 나누는 소개 이벤트</span>
+      <h2>주변 사장님·지인 소개 시<br /><span>🍾 감사 주류 선물</span> 증정!</h2>
       <div class="namecard-wrap" id="namecardPreview">
         <img id="namecardImg" src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/namecard_joosangdon.jpg" alt="동림주류 주상돈 상무 명함" />
       </div>
       <div class="namecard-actions">
         <a class="btn-download" id="downloadNamecardBtn" href="#" download="동림주류_주상돈상무_명함.jpg">📤 명함 공유하기 (카톡·문자)</a>
         <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EC%86%8C%EA%B0%9C%ED%95%98%EA%B8%B0%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD%20%C2%B7%20%EC%9D%B8%EC%8A%A4%ED%83%80%C2%B7%EB%B8%94%EB%A1%9C%EA%B7%B8%20%ED%99%8D%EB%B3%B4%20%EA%B2%8C%EC%8B%9C%EB%AC%BC%20%EB%AC%B4%EB%A3%8C%20%EC%A0%9C%EC%9E%91%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD(%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90)%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 공유 인증 문자 보내기 (홍보 게시물 무료 제작 신청)</a>
+        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EC%86%8C%EA%B0%9C%ED%95%98%EA%B8%B0%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%C2%B7%20%EA%B0%90%EC%82%AC%20%EC%A3%BC%EB%A5%98%20%EC%84%A0%EB%AC%BC%20%EC%A6%9D%EC%A0%95%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%28%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90%29%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 소개 성사 문자 보내기 (감사 주류 선물 증정)</a>
       </div>
       <div class="namecard-tip"><span class="namecard-tip-ic" aria-hidden="true">📚</span> <span class="namecard-tip-tx"><b>매달 추첨을 통해</b> 자영업자 필수 도서 <span class="namecard-tip-book">「장사는 설계다」</span> <span class="namecard-tip-free">무료 지원해 드립니다.</span></span></div>
     </section>
@@ -7056,12 +7056,12 @@ window.GUIDE_DATA = {
       }
     });
   }
-  // --- 💬 공유 인증 문자 보내기 (원클릭: 문자 앱 바로 열기) ---
+  // --- 💬 소개하기 문자 보내기 (원클릭: 문자 앱 바로 열기) ---
   var SMS_TO = "01045544145";
   var smsOpenBtn = document.getElementById("smsOpenBtn");
   var smsIsIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
   var SMS_BODY =
-    "[동림주류 소개하기 이벤트 신청 · 인스타·블로그 홍보 게시물 무료 제작]\n" +
+    "[동림주류 소개하기 이벤트 · 감사 주류 선물 증정]\n" +
     "• 가게 상호 : \n" +
     "• 지역(예: 부산, 창원) : \n" +
     "• 소개해 주실 가게 연락처 : ";
