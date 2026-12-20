@@ -3135,6 +3135,30 @@
       .lineup-banner .lb-go { padding: 6px 9px; font-size: 11.5px; }
     }
 
+    /* ── 📈 매장 매출 업그레이드 노트 (홈 통합 배너 + 전용 허브 창) ── */
+    .upgrade-banner {
+      border-color: rgba(232, 111, 44, 0.82);
+      background: linear-gradient(135deg, rgba(76, 43, 19, 0.96), rgba(28, 20, 14, 0.98));
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 214, 170, 0.16);
+    }
+    .upgrade-banner .lb-ic {
+      background: rgba(232, 111, 44, 0.2);
+      border-color: rgba(232, 111, 44, 0.58);
+    }
+    .upgrade-banner .lb-title { color: #ffe3bd; }
+    .upgrade-banner .lb-sub { color: #f2d9b6; }
+    .upgrade-banner .lb-go {
+      background: linear-gradient(135deg, #ffb36b, #e86f2c 60%, #c9531a);
+      color: #1a0e06;
+    }
+    .upg-body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+    .upg-head { margin: 2px 2px 14px; }
+    .upg-head h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1.25; }
+    .upg-head p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+    .upg-tiles { gap: 11px; }
+    .upg-tiles .home-tile { min-height: 86px; }
+    @media (min-width: 760px) { .upg-tiles .home-tile { min-height: 96px; } }
+
     /* 📚 라인업 전용 창 안 🆕 신상 주류 · ⭐ 추천 주류 2열 카드 */
     .lineup-subtiles {
       display: grid;
@@ -3481,13 +3505,14 @@
           <span class="lb-go" aria-hidden="true">보기 ›</span>
         </button>
         <div>
-          <div class="hero-tiles" role="navigation" aria-label="주류 가이드 메뉴">
-            <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 최신 기사">📖 만화로 보는 최신 기사</button>
-            <button type="button" class="home-tile tile-growth" data-open="growth-mind" aria-label="🚀 사장님 성장 인사이트"><span class="tile-line">🚀 사장님</span><span class="tile-line">성장 인사이트</span></button>
-            <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 MZ세대를 위한 영업 전략"><span class="tile-line">🎯 MZ세대를 위한</span><span class="tile-line">영업 전략</span></button>
-            <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 나의 지역 상권 분석"><span class="tile-line">📍 나의 지역</span><span class="tile-line">상권 분석</span></button>
-            <a class="home-tile tile-franchise" id="frOpenBtn" href="#franchise" aria-label="🏪 동림주류 검증 프랜차이즈 업종 변경"><span class="tile-line">🏪 동림주류 검증</span><span class="tile-line">프랜차이즈 업종 변경</span></a>
-          </div>
+          <button type="button" class="lineup-banner upgrade-banner" data-open="sales-upgrade" aria-label="📈 매장 매출 업그레이드 노트 — 만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경 보기">
+            <span class="lb-ic" aria-hidden="true">📈</span>
+            <span class="lb-tx">
+              <span class="lb-title">매장 매출 업그레이드 노트</span>
+              <span class="lb-sub">만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경</span>
+            </span>
+            <span class="lb-go" aria-hidden="true">보기 ›</span>
+          </button>
           <section class="hero-tools" aria-label="거래처 사장님 실전 도구">
             <div class="hero-tools-title">🛠️ 거래처 사장님 실전 도구</div>
             <div class="tool-tiles">
@@ -4976,6 +5001,26 @@
         <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
       <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-sales-upgrade" data-view="sales-upgrade" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">📈 매장 매출 업그레이드 노트</span>
+    </div>
+    <div class="view-body upg-body">
+      <div class="upg-head">
+        <h2>📈 매장 매출 업그레이드 노트</h2>
+        <p>매장 매출을 끌어올리는 5가지 노트를 한곳에 모았습니다. 보고 싶은 노트를 눌러 바로 확인해 보세요.</p>
+      </div>
+      <div class="hero-tiles upg-tiles" role="navigation" aria-label="매장 매출 업그레이드 노트 메뉴">
+        <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 최신 기사">📖 만화로 보는 최신 기사</button>
+        <button type="button" class="home-tile tile-growth" data-open="growth-mind" aria-label="🚀 사장님 성장 인사이트"><span class="tile-line">🚀 사장님</span><span class="tile-line">성장 인사이트</span></button>
+        <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 MZ세대를 위한 영업 전략"><span class="tile-line">🎯 MZ세대를 위한</span><span class="tile-line">영업 전략</span></button>
+        <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 나의 지역 상권 분석"><span class="tile-line">📍 나의 지역</span><span class="tile-line">상권 분석</span></button>
+        <a class="home-tile tile-franchise" id="frOpenBtn" href="#franchise" aria-label="🏪 동림주류 검증 프랜차이즈 업종 변경"><span class="tile-line">🏪 동림주류 검증</span><span class="tile-line">프랜차이즈 업종 변경</span></a>
+      </div>
     </div>
   </section>
 
@@ -7572,7 +7617,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "catalog-order": "#catalog-order",
       "benefit-mall": "#benefit-mall",
       "ask-sangmu": "#ask-sangmu",
-      "liquor-lineup": "#liquor-lineup"
+      "liquor-lineup": "#liquor-lineup",
+      "sales-upgrade": "#sales-upgrade"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -7590,9 +7636,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "catalog-order": document.getElementById("view-catalog-order"),
       "benefit-mall": document.getElementById("view-benefit-mall"),
       "ask-sangmu": document.getElementById("view-ask-sangmu"),
-      "liquor-lineup": document.getElementById("view-liquor-lineup")
+      "liquor-lineup": document.getElementById("view-liquor-lineup"),
+      "sales-upgrade": document.getElementById("view-sales-upgrade")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "catalog-order", "benefit-mall", "ask-sangmu", "liquor-lineup"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "catalog-order", "benefit-mall", "ask-sangmu", "liquor-lineup", "sales-upgrade"];
+    var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1 };
     var current = null;
 
     function viewFromHash() {
@@ -7625,7 +7673,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         var back = w.querySelector(".view-back");
         if (back) {
           var fromLineup = cameFrom === "liquor-lineup" && (key === "new-liquors" || key === "recommended-liquors");
-          back.textContent = fromLineup ? "← 주류 라인업으로" : "← 홈으로";
+          var fromUpgrade = cameFrom === "sales-upgrade" && !!UPGRADE_CATS[key];
+          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : "← 홈으로");
         }
         // 창이 화면에 붙은 뒤 캐러셀 위치·카운터를 다시 계산하게 한다.
         try { window.dispatchEvent(new Event("resize")); } catch (e) {}
@@ -7887,6 +7936,12 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       document.documentElement.classList.add("fr-open");
       win.scrollTop = 0;
       updateFrNav();
+      var frBackEl = document.getElementById("frBackBtn");
+      if (frBackEl) {
+        var frSt = null;
+        try { frSt = history.state; } catch (fe) {}
+        frBackEl.textContent = frSt && frSt.from === "sales-upgrade" ? "← 업그레이드 노트로" : "← 홈으로";
+      }
       var c = document.getElementById("frCloseBtn");
       if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
     }
@@ -7947,7 +8002,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       openBtn.addEventListener("click", function (e) {
         e.preventDefault();
         if (location.hash !== "#franchise") {
-          try { history.pushState({ fr: 1 }, "", "#franchise"); } catch (err) { location.hash = "#franchise"; }
+          var fromUpgradeHub = location.hash === "#sales-upgrade";
+          try { history.pushState({ fr: 1, from: fromUpgradeHub ? "sales-upgrade" : null }, "", "#franchise"); } catch (err) { location.hash = "#franchise"; }
         }
         openWindow();
       });
