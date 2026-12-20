@@ -2823,6 +2823,30 @@
     .cost-item-points { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: #c9cedb; }
     .cost-item-points li { margin-bottom: 3px; }
     .cost-item-points li:last-child { margin-bottom: 0; }
+    .cost-item-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(245, 183, 39, 0.08);
+      border: 1px solid rgba(245, 183, 39, 0.34);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #ffe9c4;
+      letter-spacing: -0.01em;
+    }
+    .cost-item-note b { color: #ffd98a; font-weight: 900; }
+    .cost-chip-note {
+      margin: 9px 2px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #d9be86;
+      letter-spacing: -0.01em;
+    }
     .cost-tip {
       margin-top: 10px;
       padding: 11px 13px;
@@ -4732,6 +4756,7 @@
             <li>포스기·단말기·인터넷 결합 지원 조건</li>
             <li>용지·A/S 포함 여부 확인</li>
           </ul>
+          <div class="cost-item-note"><span aria-hidden="true">💡</span><span>인터넷 결합 시 <b>포스기 무상 지원</b></span></div>
         </article>
         <article class="cost-item">
           <div class="cost-item-head"><span class="cost-item-ic" aria-hidden="true">📹</span><h3>③ 매장 CCTV</h3></div>
@@ -4777,6 +4802,7 @@
           <button type="button" class="toggle-chip" data-req="매장 화재보험" aria-pressed="false"><span aria-hidden="true">🛡️</span> 매장 화재보험</button>
           <button type="button" class="toggle-chip" data-req="절세 컨설팅" aria-pressed="false"><span aria-hidden="true">🧾</span> 절세 컨설팅</button>
         </div>
+        <p class="cost-chip-note">※ 인터넷 결합 시 포스기 무상 지원 가능</p>
       </div>
       <div class="tool-card">
         <div class="tool-card-title">매장 정보 입력</div>
