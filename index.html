@@ -3033,6 +3033,152 @@
     .tile-growth .tile-line { display: block; white-space: nowrap; }
     @media (min-width: 760px) { .home-tile.tile-growth { font-size: 15.5px; } }
     .gm-card h2 { font-size: 18.5px; }
+
+    /* ── 🍶 2026-12-20 라운지 통합 업그레이드 (도구 6칸 · 운영 철학 박스 · 신규 전용 창) ── */
+    /* 계산기 탭이 3개일 때 마지막 홀수 탭은 한 줄 전체 사용 */
+    #view-calc .tool-tabs .tool-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    /* 홈 최하단 운영 철학 박스 (다크 네이비 + 골드) */
+    .lounge-philosophy-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 30px;
+      background: var(--bg);
+    }
+    .lounge-philosophy {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 24px 18px 21px;
+      text-align: center;
+      background:
+        radial-gradient(120% 150% at 50% 0%, rgba(245, 183, 39, 0.18), transparent 58%),
+        linear-gradient(160deg, #0d1b3a 0%, #0a1530 52%, #070f24 100%);
+      border: 1.5px solid rgba(245, 183, 39, 0.62);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 235, 190, 0.08);
+    }
+    .lounge-philosophy::before {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(245, 183, 39, 0), #f5c453 50%, rgba(245, 183, 39, 0));
+      opacity: 0.85;
+    }
+    .lp-mark {
+      font-size: 12px;
+      color: #e5a93c;
+      letter-spacing: 0.42em;
+      line-height: 1;
+      opacity: 0.9;
+    }
+    .lp-quote {
+      margin: 10px 0 0;
+      font-size: clamp(20px, 5.7vw, 26px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: #ffe9b8;
+      text-wrap: balance;
+      text-shadow: 0 4px 18px rgba(245, 183, 39, 0.2);
+    }
+    .lp-line {
+      margin: 10px auto 0;
+      max-width: 560px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #dfe6f5;
+      text-wrap: balance;
+    }
+    .lp-line b { color: #f5c453; font-weight: 900; }
+    .lp-divider {
+      width: 56px;
+      height: 2px;
+      margin: 14px auto 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(245, 183, 39, 0), #f5b727, rgba(245, 183, 39, 0));
+    }
+    .lp-sign {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #a9b5cf;
+      letter-spacing: 0.02em;
+    }
+
+    /* 📦 간편 발주·카탈로그 : 주종별 인기 품목 */
+    .co-cats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    .co-cat {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(15, 17, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-width: 0;
+    }
+    .co-ic { flex: 0 0 auto; font-size: 17px; line-height: 1.3; }
+    .co-tx { min-width: 0; }
+    .co-tx b { display: block; font-size: 14px; font-weight: 900; color: #ffd98a; letter-spacing: -0.01em; line-height: 1.35; }
+    .co-tx p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: #d3d8e3; }
+    @media (min-width: 620px) { .co-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tool-gap-top { margin-top: 11px; }
+    .tool-input[type="date"] { color-scheme: dark; }
+
+    /* 🎁 거래처 전용 혜택몰 : 혜택 선택 버튼 */
+    .bn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    .bn-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bn-ic { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+    .bn-tx { flex: 1 1 auto; min-width: 0; }
+    .bn-tx b { display: block; font-size: 14.5px; font-weight: 900; color: #fff; line-height: 1.35; letter-spacing: -0.02em; }
+    .bn-tx small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; line-height: 1.45; color: #b9bfcc; }
+    .bn-check {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 17, 20, 0.7);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #17130c;
+      line-height: 1;
+    }
+    .bn-item[aria-pressed="true"] {
+      border-color: rgba(255, 232, 190, 0.75);
+      background: linear-gradient(135deg, rgba(243, 202, 116, 0.96), rgba(229, 169, 60, 0.96));
+      box-shadow: 0 8px 18px rgba(229, 169, 60, 0.22);
+    }
+    .bn-item[aria-pressed="true"] .bn-tx b { color: #17130c; }
+    .bn-item[aria-pressed="true"] .bn-tx small { color: #3a2c12; }
+    .bn-item[aria-pressed="true"] .bn-check { border-color: rgba(23, 19, 12, 0.65); background: rgba(255, 255, 255, 0.55); }
+    .bn-item[aria-pressed="true"] .bn-check::after { content: "✓"; }
+    @media (min-width: 620px) { .bn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* 💬 상무님께 물어보세요 : 2열 칩 */
+    #view-ask-sangmu .chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #view-ask-sangmu .toggle-chip { font-size: 13.5px; padding: 9px 10px; gap: 6px; min-height: 48px; }
   </style>
 </head>
 <body>
@@ -3074,6 +3220,21 @@
                 <span class="tt-l1">홍보진단</span>
                 <span class="tt-l2">&amp; 문구생성</span>
               </button>
+              <button type="button" class="tool-tile" data-open="catalog-order" aria-label="📦 간편 발주·카탈로그">
+                <span class="tt-ic" aria-hidden="true">📦</span>
+                <span class="tt-l1">간편 발주</span>
+                <span class="tt-l2">· 카탈로그</span>
+              </button>
+              <button type="button" class="tool-tile" data-open="benefit-mall" aria-label="🎁 거래처 전용 혜택몰">
+                <span class="tt-ic" aria-hidden="true">🎁</span>
+                <span class="tt-l1">거래처 전용</span>
+                <span class="tt-l2">혜택몰</span>
+              </button>
+              <button type="button" class="tool-tile" data-open="ask-sangmu" aria-label="💬 상무님께 물어보세요">
+                <span class="tt-ic" aria-hidden="true">💬</span>
+                <span class="tt-l1">상무님께</span>
+                <span class="tt-l2">물어보세요</span>
+              </button>
             </div>
           </section>
         </div>
@@ -3106,6 +3267,16 @@
         </button>
       </div>
     </section>
+
+    <div class="lounge-philosophy-wrap">
+      <section class="lounge-philosophy" aria-label="동림주류 사장님 라운지 운영 철학">
+        <div class="lp-mark" aria-hidden="true">◆ ◆ ◆</div>
+        <p class="lp-quote">“사장님의 성공이 우리의 성공입니다”</p>
+        <p class="lp-line">술만 납품하지 않고 <b>매출</b> · <b>지출</b> · <b>홍보</b> · <b>장비</b>까지 함께 해결합니다.</p>
+        <div class="lp-divider" aria-hidden="true"></div>
+        <div class="lp-sign">동림주류 · 주류해결사 주상돈 상무</div>
+      </section>
+    </div>
 
     <footer class="home-footer">
       <b>주류해결사 동림주류 · 주상돈 상무</b>
@@ -3751,6 +3922,7 @@
       <div class="tool-tabs" role="tablist" aria-label="계산기 종류">
         <button type="button" class="tool-tab on" data-tab="glass" role="tab" aria-selected="true">① 하이볼·잔술 원가</button>
         <button type="button" class="tool-tab" data-tab="bottle" role="tab" aria-selected="false">② 병 주류·테이블 수익</button>
+        <button type="button" class="tool-tab" data-tab="bep" role="tab" aria-selected="false">③ 📉 손익분기점 · 고정비 절감</button>
       </div>
 
       <div class="tool-panel" id="calcPanelGlass" data-panel="glass">
@@ -3839,6 +4011,39 @@
           <div class="tr-warn" id="bWarn" hidden></div>
         </div>
       </div>
+
+      <div class="tool-panel" id="calcPanelBep" data-panel="bep" hidden>
+        <div class="tool-card">
+          <div class="tool-card-title">우리 매장 손익분기점 <small>월 고정비·평균 객단가·원가율</small></div>
+          <div class="tool-grid2">
+            <label class="tool-field"><span>월 고정비 (원)</span><input class="tool-input" id="beFixed" type="number" inputmode="numeric" min="0" step="10000" value="12000000" /></label>
+            <label class="tool-field"><span>평균 객단가 (원)</span><input class="tool-input" id="bePrice" type="number" inputmode="numeric" min="0" step="1000" value="25000" /></label>
+            <label class="tool-field"><span>원가율 (%)</span><input class="tool-input" id="beRate" type="number" inputmode="numeric" min="0" max="100" step="1" value="35" /></label>
+            <label class="tool-field"><span>월 절감액 (원)</span><input class="tool-input" id="beSave" type="number" inputmode="numeric" min="0" step="10000" value="350000" /></label>
+          </div>
+          <div class="tool-hint">월 고정비는 임대료·인건비·공과금 등 매출과 상관없이 매달 나가는 비용, 월 절감액은 통신·포스기·렌탈 등 절감 가능한 월 비용입니다.</div>
+        </div>
+        <div class="tool-result" aria-live="polite">
+          <div class="tr-month">
+            <span>손익분기 월 매출</span>
+            <b id="beMonthly">-</b>
+            <small id="beMonthlyNote">월 고정비 ÷ (1 − 원가율)</small>
+          </div>
+          <div class="tr-grid">
+            <div class="tr-item"><span>하루 손익분기 매출</span><b id="beDaily">-</b></div>
+            <div class="tr-item"><span>하루 필요 테이블 수</span><b id="beTables">-</b></div>
+            <div class="tr-item"><span>객단가당 공헌이익</span><b id="beContrib">-</b></div>
+            <div class="tr-item"><span>절감 후 필요 테이블 수</span><b id="beTablesAfter">-</b></div>
+          </div>
+          <div class="tr-sim">
+            <span class="tr-sim-badge">💰 고정비 절감 시뮬레이션</span>
+            <b id="beSaveYear">연간 순이익 +0원</b>
+            <small id="beSaveNote">월 절감액 × 12개월</small>
+          </div>
+          <div class="tr-warn" id="beWarn" hidden></div>
+        </div>
+        <div class="tool-hint">하루 필요 테이블 수는 하루 손익분기 매출을 평균 객단가로 나눠 올림한 값입니다. 절감 후 필요 테이블 수는 월 절감액을 고정비에서 뺀 뒤 다시 계산합니다.</div>
+      </div>
     </div>
   </section>
 
@@ -3850,7 +4055,7 @@
     <div class="view-body tool-body">
       <div class="tool-head">
         <h2>🔧 관청소·장비·판촉물 신청</h2>
-        <p>동림주류 거래처·신규 매장 사장님이 자주 요청하시는 현장 지원 4종입니다. 필요한 항목을 고르고 매장 정보를 채워 문자로 바로 보내주세요.</p>
+        <p>동림주류 거래처·신규 매장 사장님이 자주 요청하시는 현장 지원 5종입니다. 필요한 항목을 고르고 매장 정보를 채워 문자로 바로 보내주세요.</p>
       </div>
       <div class="tool-card">
         <div class="tool-card-title">신청 항목 <small>여러 개 선택 가능</small></div>
@@ -3859,6 +4064,7 @@
           <button type="button" class="toggle-chip" data-req="냉장고·디스펜서 점검" aria-pressed="false"><span aria-hidden="true">❄️</span> 냉장고·디스펜서 점검</button>
           <button type="button" class="toggle-chip" data-req="주류 판촉물(잔·코스터·앞치마)" aria-pressed="false"><span aria-hidden="true">🎁</span> 주류 판촉물(잔·코스터·앞치마)</button>
           <button type="button" class="toggle-chip" data-req="신상 주류 샘플 신청" aria-pressed="false"><span aria-hidden="true">🆕</span> 신상 주류 샘플 신청</button>
+          <button type="button" class="toggle-chip" data-req="장비 고장·AS 접수" aria-pressed="false"><span aria-hidden="true">⚠️</span> 장비 고장·AS 접수</button>
         </div>
         <div class="tool-hint" id="reqHint">위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.</div>
       </div>
@@ -3890,11 +4096,11 @@
     <div class="view-body tool-body">
       <div class="tool-head">
         <h2>📣 무료 매장 홍보진단 &amp; 문구 생성기</h2>
-        <p>우리 가게 홍보 상태를 8문항으로 점검하고, 인스타그램·블로그에 바로 올릴 문구까지 만들어 드립니다.</p>
+        <p>우리 가게 홍보 상태를 8문항으로 점검하고, 인스타 감성글·플레이스·블로그·메뉴판·리뷰 답글·모집·이벤트까지 5가지 문구를 만들어 드립니다.</p>
       </div>
       <div class="tool-tabs" role="tablist" aria-label="홍보 도구 종류">
         <button type="button" class="tool-tab on" data-tab="check" role="tab" aria-selected="true">① 홍보 자가진단</button>
-        <button type="button" class="tool-tab" data-tab="text" role="tab" aria-selected="false">② 홍보문구 생성기</button>
+        <button type="button" class="tool-tab" data-tab="text" role="tab" aria-selected="false">② 사장님 AI 문구 비서</button>
       </div>
 
       <div class="tool-panel" id="promoPanelCheck" data-panel="check">
@@ -3971,19 +4177,50 @@
             </div>
           </div>
         </div>
-        <button type="button" class="tool-cta" id="pgGenerate">✨ 홍보문구 만들기</button>
+        <div class="tool-card">
+          <div class="tool-card-title">만들 문구 선택 <small>5가지 중 하나를 골라 주세요</small></div>
+          <div class="seg-row" data-group="pgmode" role="group" aria-label="문구 종류 선택">
+            <button type="button" class="seg-chip on" data-val="insta" aria-pressed="true">① 인스타 감성글</button>
+            <button type="button" class="seg-chip" data-val="blog" aria-pressed="false">② 플레이스·블로그 소개</button>
+            <button type="button" class="seg-chip" data-val="menu" aria-pressed="false">③ 메뉴판 주류·안주 설명</button>
+            <button type="button" class="seg-chip" data-val="review" aria-pressed="false">④ 고객 리뷰 답글</button>
+            <button type="button" class="seg-chip" data-val="notice" aria-pressed="false">⑤ 직원 모집·이벤트 안내</button>
+          </div>
+        </div>
+        <div class="tool-card" id="pgExtraReview" hidden>
+          <div class="tool-card-title">고객 리뷰 답글 <small>리뷰 유형과 핵심 내용을 알려 주세요</small></div>
+          <div class="tool-field-block">
+            <span class="tool-field-label">리뷰 유형</span>
+            <div class="seg-row" data-group="reviewKind" role="group" aria-label="리뷰 유형 선택">
+              <button type="button" class="seg-chip on" data-val="칭찬" aria-pressed="true">😊 칭찬 리뷰</button>
+              <button type="button" class="seg-chip" data-val="아쉬움" aria-pressed="false">🙏 아쉬운 점 리뷰</button>
+            </div>
+          </div>
+          <div class="tool-field-block">
+            <label class="tool-field"><span>리뷰에서 인용할 내용 (선택)</span><input class="tool-input" id="pgReview" type="text" placeholder="예: 고기 맛있고 직원이 친절했어요" /></label>
+          </div>
+        </div>
+        <div class="tool-card" id="pgExtraNotice" hidden>
+          <div class="tool-card-title">직원 모집공고 · 이벤트 안내 <small>알릴 내용을 알려 주세요</small></div>
+          <div class="tool-field-block">
+            <span class="tool-field-label">공지 종류</span>
+            <div class="seg-row" data-group="noticeKind" role="group" aria-label="공지 종류 선택">
+              <button type="button" class="seg-chip on" data-val="직원 모집공고" aria-pressed="true">🙋 직원 모집공고</button>
+              <button type="button" class="seg-chip" data-val="이벤트 안내" aria-pressed="false">🎉 이벤트 안내</button>
+            </div>
+          </div>
+          <div class="tool-field-block">
+            <label class="tool-field"><span>모집·이벤트 내용 (선택)</span><input class="tool-input" id="pgNotice" type="text" placeholder="예: 홀 서빙 주말 오후 / 첫 잔 서비스 이벤트" /></label>
+          </div>
+        </div>
+        <button type="button" class="tool-cta" id="pgGenerate">✨ 문구 만들기</button>
         <div class="pg-out" id="pgOut" hidden>
           <div class="pg-block">
-            <div class="pg-block-head"><span>📸 인스타그램용 감성 글 + 해시태그</span><button type="button" class="pg-copy" data-copy="insta">📋 복사</button></div>
-            <pre class="pg-text" id="pgInsta"></pre>
+            <div class="pg-block-head"><span id="pgOutTitle">📸 인스타그램 감성 글 + 해시태그</span><button type="button" class="pg-copy" data-copy="current">📋 복사</button></div>
+            <pre class="pg-text" id="pgText"></pre>
           </div>
-          <div class="pg-block">
-            <div class="pg-block-head"><span>📍 플레이스·블로그 소개글</span><button type="button" class="pg-copy" data-copy="blog">📋 복사</button></div>
-            <pre class="pg-text" id="pgBlog"></pre>
-          </div>
-          <button type="button" class="tool-cta tool-cta-sub" id="pgCopyAll">📋 문구 전체 복사하기</button>
         </div>
-        <div class="tool-hint" id="pgHint">가게 이름·대표 안주를 넣고 <b>✨ 홍보문구 만들기</b>를 누르면 인스타그램 글과 플레이스·블로그 소개글이 한 번에 만들어집니다.</div>
+        <div class="tool-hint" id="pgHint">가게 정보를 채우고 ✨ 문구 만들기를 누르면 선택한 종류의 문구가 만들어집니다.</div>
       </div>
     </div>
   </section>
@@ -4248,6 +4485,208 @@
 </article>
 
       </div>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-catalog-order" data-view="catalog-order" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">📦 간편 발주·카탈로그</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>📦 동림주류 디지털 카탈로그 &amp; 간편 주문 요청</h2>
+        <p>주요 주종별 인기 품목을 한눈에 보고, 필요한 품목·수량·희망 배송일을 적어 문자로 간편 발주·재고·샘플 문의를 보내실 수 있습니다.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">🍾 주요 주종별 인기 품목 <small>가격은 거래처별 견적으로 안내해 드립니다</small></div>
+        <div class="co-cats">
+          <article class="co-cat">
+            <span class="co-ic" aria-hidden="true">🍶</span>
+            <div class="co-tx"><b>소주</b><p>참이슬 후레쉬 · 처음처럼 · 진로 · 새로 · 화요 25 · 일품진로</p></div>
+          </article>
+          <article class="co-cat">
+            <span class="co-ic" aria-hidden="true">🍺</span>
+            <div class="co-tx"><b>맥주</b><p>테라 · 카스 · 클라우드 · 아사히 수퍼드라이 · 기네스 · 코로나 엑스트라</p></div>
+          </article>
+          <article class="co-cat">
+            <span class="co-ic" aria-hidden="true">🏺</span>
+            <div class="co-tx"><b>전통주</b><p>화요 41 · 안동소주 · 문경바람 40 · 청하 · 백세주 · 복분자</p></div>
+          </article>
+          <article class="co-cat">
+            <span class="co-ic" aria-hidden="true">🍹</span>
+            <div class="co-tx"><b>하이볼</b><p>효민사와 라임·레몬·자몽 펌프볼 · 순하리 레몬진 · 톡소다 · 버니니 블러쉬</p></div>
+          </article>
+          <article class="co-cat">
+            <span class="co-ic" aria-hidden="true">🥃</span>
+            <div class="co-tx"><b>위스키</b><p>맥캘란 12년 더블 캐스크 · 발베니 12년 더블 우드 · 글렌피딕 12년 · 라가불린 16년</p></div>
+          </article>
+          <article class="co-cat">
+            <span class="co-ic" aria-hidden="true">🍶</span>
+            <div class="co-tx"><b>사케</b><p>닷사이 45 · 하쿠쯔루 준마이 · 기자쿠라 준마이긴죠 · 후쿠쥬 준마이긴죠 · 센노유메</p></div>
+          </article>
+          <article class="co-cat">
+            <span class="co-ic" aria-hidden="true">🫧</span>
+            <div class="co-tx"><b>무알코올</b><p>테라 제로 · 카스 제로 · 클라우드 논알콜릭 · 하이네켄 0.0 · 하이트 제로</p></div>
+          </article>
+        </div>
+        <div class="tool-hint">와인·리큐르·진·보드카·고량주 등 다른 주종도 문의해 주시면 매장에 맞춰 안내해 드립니다.</div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">간편 발주 · 문의 입력 <small>문의 유형을 고르고 내용을 적어 주세요</small></div>
+        <div class="tool-field-block">
+          <span class="tool-field-label">문의 유형</span>
+          <div class="seg-row" data-group="orderType" role="group" aria-label="문의 유형 선택">
+            <button type="button" class="seg-chip on" data-val="간편 발주" aria-pressed="true">📦 간편 발주</button>
+            <button type="button" class="seg-chip" data-val="재고 문의" aria-pressed="false">📊 재고 문의</button>
+            <button type="button" class="seg-chip" data-val="샘플 문의" aria-pressed="false">🎁 샘플 문의</button>
+          </div>
+        </div>
+        <div class="tool-grid2 tool-gap-top">
+          <label class="tool-field"><span>희망 품목</span><input class="tool-input" id="coItem" type="text" placeholder="예: 테라 500ml, 화요 25" /></label>
+          <label class="tool-field"><span>수량</span><input class="tool-input" id="coQty" type="text" placeholder="예: 2박스(24병)" /></label>
+          <label class="tool-field tool-span2"><span>희망 배송일 (선택)</span><input class="tool-input" id="coDate" type="date" /></label>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">매장 정보 입력</div>
+        <div class="tool-grid2">
+          <label class="tool-field"><span>가게 상호</span><input class="tool-input" id="coShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
+          <label class="tool-field"><span>지역 (예: 부산, 창원)</span><input class="tool-input" id="coArea" type="text" placeholder="예: 부산 해운대" autocomplete="address-level2" /></label>
+          <label class="tool-field tool-span2"><span>연락처</span><input class="tool-input" id="coPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
+          <label class="tool-field tool-span2"><span>요청 메모 (선택)</span><textarea class="tool-input tool-textarea" id="coMemo" rows="3" placeholder="예: 화요일 오전 배송 희망, 사케 2종 샘플 함께"></textarea></label>
+        </div>
+      </div>
+
+      <div class="req-actions">
+        <a class="req-btn req-btn-sms" id="coSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B0%84%ED%8E%B8%20%EB%B0%9C%EC%A3%BC%C2%B7%EB%AC%B8%EC%9D%98%5D%0A%E2%80%A2%20%EB%AC%B8%EC%9D%98%20%EC%9C%A0%ED%98%95%20%3A%20%EA%B0%84%ED%8E%B8%20%EB%B0%9C%EC%A3%BC%0A%E2%80%A2%20%ED%9D%AC%EB%A7%9D%20%ED%92%88%EB%AA%A9%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%88%98%EB%9F%89%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%ED%9D%AC%EB%A7%9D%20%EB%B0%B0%EC%86%A1%EC%9D%BC%20%3A%20(%EB%AF%B8%EC%A0%95)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 문자로 간편 발주·문의 보내기</a>
+        <button type="button" class="req-btn req-btn-copy" id="coCopyBtn">📋 주문·문의 내용 복사하기</button>
+        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+      <div class="tool-hint">문자 앱이 열리지 않는 환경에서는 <b>📋 주문·문의 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
+      <div class="req-preview-label">보내질 내용 미리보기</div>
+      <pre class="req-preview" id="coPreview" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-benefit-mall" data-view="benefit-mall" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">🎁 거래처 전용 혜택몰</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>🎁 거래처 전용 혜택몰 &amp; 맞춤 성장 리포트</h2>
+        <p>동림주류 거래처 사장님께 드리는 핵심 혜택을 한곳에 모았습니다. 받고 싶은 혜택을 눌러 고르고 문자로 신청해 주세요.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">받고 싶은 혜택 선택 <small>여러 개 선택 가능 · 눌러서 선택</small></div>
+        <div class="bn-grid" id="bnChips" role="group" aria-label="받고 싶은 혜택 선택">
+          <button type="button" class="bn-item" data-req="장비 지원" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">🍺</span>
+            <span class="bn-tx"><b>장비 지원</b><small>생맥주 디스펜서·냉장고 등 매장 장비 지원</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bn-item" data-req="생맥주 관청소" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">🧼</span>
+            <span class="bn-tx"><b>생맥주 관청소</b><small>생맥주 관·거품 라인 정기 세척 지원</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bn-item" data-req="판촉물" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">🎁</span>
+            <span class="bn-tx"><b>판촉물</b><small>전용 잔·코스터·앞치마 등 판촉물 지원</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bn-item" data-req="무료 홍보진단" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">📣</span>
+            <span class="bn-tx"><b>무료 홍보진단</b><small>8문항 홍보 자가진단 + 맞춤 문구 무료 제작</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bn-item" data-req="신상 주류 샘플" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">🆕</span>
+            <span class="bn-tx"><b>신상 주류 샘플</b><small>신제품 시음·입점 샘플 지원</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bn-item" data-req="운영비 절감 진단" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">💼</span>
+            <span class="bn-tx"><b>운영비 절감 진단</b><small>인터넷·포스기·단말기·CCTV·정수기 렌탈·화재보험 절감 진단</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bn-item" data-req="월간 우리 가게 성장 리포트" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">📊</span>
+            <span class="bn-tx"><b>월간 우리 가게 성장 리포트</b><small>매월 우리 가게 주류 구성·추천 라인업·개선 포인트를 담은 맞춤 리포트 안내</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="tool-hint" id="bnHint">혜택을 누르면 선택 표시가 되고, 아래 신청 내용에 그대로 담깁니다.</div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">매장 정보 입력</div>
+        <div class="tool-grid2">
+          <label class="tool-field"><span>가게 상호</span><input class="tool-input" id="bnShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
+          <label class="tool-field"><span>지역 (예: 부산, 창원)</span><input class="tool-input" id="bnArea" type="text" placeholder="예: 부산 해운대" autocomplete="address-level2" /></label>
+          <label class="tool-field tool-span2"><span>연락처</span><input class="tool-input" id="bnPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
+          <label class="tool-field tool-span2"><span>요청 메모 (선택)</span><textarea class="tool-input tool-textarea" id="bnMemo" rows="3" placeholder="예: 생맥주 2라인 관청소 희망, 신제품 사케 샘플"></textarea></label>
+        </div>
+      </div>
+
+      <div class="req-actions">
+        <a class="req-btn req-btn-sms" id="bnSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B1%B0%EB%9E%98%EC%B2%98%20%EC%A0%84%EC%9A%A9%20%ED%98%9C%ED%83%9D%EB%AA%B0%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EC%8B%A0%EC%B2%AD%20%ED%98%9C%ED%83%9D%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 혜택 신청하기</a>
+        <button type="button" class="req-btn req-btn-copy" id="bnCopyBtn">📋 신청 내용 복사하기</button>
+        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+      <div class="tool-hint">문자 앱이 열리지 않는 환경에서는 <b>📋 신청 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
+      <div class="req-preview-label">보내질 내용 미리보기</div>
+      <pre class="req-preview" id="bnPreview" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-ask-sangmu" data-view="ask-sangmu" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">💬 상무님께 물어보세요</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>💬 주상돈 상무에게 물어보세요</h2>
+        <p>주류 매출·신규 창업·업종 변경·운영비 절감·홍보·장비까지, 혼자 고민하지 말고 편하게 물어보세요. 내용을 적어 문자로 보내시면 상무님이 직접 답변드립니다.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">고민 분야 <small>여러 개 선택 가능</small></div>
+        <div class="chip-grid" id="askChips" role="group" aria-label="고민 분야 선택">
+          <button type="button" class="toggle-chip" data-req="주류 매출" aria-pressed="false"><span aria-hidden="true">🍶</span> 주류 매출</button>
+          <button type="button" class="toggle-chip" data-req="신규 창업" aria-pressed="false"><span aria-hidden="true">🚀</span> 신규 창업</button>
+          <button type="button" class="toggle-chip" data-req="업종 변경" aria-pressed="false"><span aria-hidden="true">🏪</span> 업종 변경</button>
+          <button type="button" class="toggle-chip" data-req="운영비 절감" aria-pressed="false"><span aria-hidden="true">💼</span> 운영비 절감</button>
+          <button type="button" class="toggle-chip" data-req="홍보" aria-pressed="false"><span aria-hidden="true">📣</span> 홍보</button>
+          <button type="button" class="toggle-chip" data-req="장비" aria-pressed="false"><span aria-hidden="true">🔧</span> 장비</button>
+        </div>
+        <div class="tool-hint" id="askHint">고민 분야를 고르고 아래에 질문 내용을 적어 주세요.</div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">질문 내용 작성</div>
+        <div class="tool-grid2">
+          <label class="tool-field tool-span2"><span>질문 내용</span><textarea class="tool-input tool-textarea" id="askBody" rows="4" placeholder="예: 여름 시즌 하이볼 메뉴를 늘리고 싶은데 어떤 구성이 좋을까요?"></textarea></label>
+          <label class="tool-field"><span>가게 상호 (선택)</span><input class="tool-input" id="askShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
+          <label class="tool-field"><span>연락처 (선택)</span><input class="tool-input" id="askPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
+        </div>
+      </div>
+
+      <div class="req-actions">
+        <a class="req-btn req-btn-sms" id="askSmsBtn" href="sms:01045544145?body=%5B%EC%A3%BC%EC%83%81%EB%8F%88%20%EC%83%81%EB%AC%B4%EC%97%90%EA%B2%8C%20%EB%AC%BC%EC%96%B4%EB%B3%B4%EC%84%B8%EC%9A%94%5D%0A%E2%80%A2%20%EA%B3%A0%EB%AF%BC%20%EB%B6%84%EC%95%BC%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EC%A7%88%EB%AC%B8%20%EB%82%B4%EC%9A%A9%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)">💬 문자로 질문 접수하기</a>
+        <button type="button" class="req-btn req-btn-copy" id="askCopyBtn">📋 질문 내용 복사하기</button>
+        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+      <div class="tool-hint">문자 앱이 열리지 않는 환경에서는 <b>📋 질문 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
+      <div class="req-preview-label">보내질 내용 미리보기</div>
+      <pre class="req-preview" id="askPreview" aria-live="polite"></pre>
     </div>
   </section>
 
@@ -6595,7 +7034,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "promo-tool": "#promo-tool",
       "callback-trial": "#callback-trial",
       "cost-consulting": "#cost-consulting",
-      "growth-mind": "#growth-mind"
+      "growth-mind": "#growth-mind",
+      "catalog-order": "#catalog-order",
+      "benefit-mall": "#benefit-mall",
+      "ask-sangmu": "#ask-sangmu"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -6609,9 +7051,12 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "promo-tool": document.getElementById("view-promo-tool"),
       "callback-trial": document.getElementById("view-callback-trial"),
       "cost-consulting": document.getElementById("view-cost-consulting"),
-      "growth-mind": document.getElementById("view-growth-mind")
+      "growth-mind": document.getElementById("view-growth-mind"),
+      "catalog-order": document.getElementById("view-catalog-order"),
+      "benefit-mall": document.getElementById("view-benefit-mall"),
+      "ask-sangmu": document.getElementById("view-ask-sangmu")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "catalog-order", "benefit-mall", "ask-sangmu"];
     var current = null;
 
     function viewFromHash() {
@@ -6978,7 +7423,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 🛠️ 거래처 사장님 실전 도구 3종 (수익·원가 계산기 / 관청소·장비·판촉물 신청 / 무료 매장 홍보진단·문구 생성기) */
+  /* 🛠️ 거래처 사장님 실전 도구 6종 (수익·원가·손익분기 계산기 / 관청소·장비·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 간편 발주·카탈로그 / 거래처 전용 혜택몰 / 상무님께 물어보세요) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function num(id) {
@@ -7049,6 +7494,24 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
       if (legacyCopy(text)) ok(); else fail();
     }
+    function selectNode(el) {
+      if (!el) return;
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    }
+    function uaIsIOS() {
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) return true;
+      return (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+    function smsHref(body) {
+      return "sms:01045544145" + (uaIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body);
+    }
 
     /* ── 전용 창 탭 전환 (계산기 · 홍보 도구) ────────────────── */
     function initToolTabs(viewId) {
@@ -7074,6 +7537,45 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     initToolTabs("view-calc");
     initToolTabs("view-promo-tool");
+
+    /* ── 한 줄 선택 칩(.seg-row) ─────────────────────────────── */
+    function initSegRows(rootSel) {
+      var rows = document.querySelectorAll(rootSel + " .seg-row");
+      for (var i = 0; i < rows.length; i++) {
+        (function (row) {
+          row.addEventListener("click", function (e) {
+            var chip = e.target.closest ? e.target.closest(".seg-chip") : null;
+            if (!chip) return;
+            var chips = row.querySelectorAll(".seg-chip");
+            for (var c = 0; c < chips.length; c++) {
+              var on = chips[c] === chip;
+              chips[c].classList.toggle("on", on);
+              chips[c].setAttribute("aria-pressed", on ? "true" : "false");
+            }
+          });
+        })(rows[i]);
+      }
+    }
+    initSegRows("#view-promo-tool");
+    initSegRows("#view-catalog-order");
+    function segValue(group) {
+      var el = document.querySelector('.seg-row[data-group="' + group + '"] .seg-chip.on');
+      return el ? el.getAttribute("data-val") : "";
+    }
+
+    /* ── 토글 칩 공통 ────────────────────────────────────────── */
+    function togglePressed(chip) {
+      var on = chip.getAttribute("aria-pressed") === "true";
+      chip.setAttribute("aria-pressed", on ? "false" : "true");
+      return !on;
+    }
+    function selectedReqs(chips) {
+      var items = [];
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].getAttribute("aria-pressed") === "true") items.push(chips[i].getAttribute("data-req"));
+      }
+      return items;
+    }
 
     /* ══════════════════════════════════════════════════════════
        ① 🧮 주류 수익·하이볼 원가 계산기
@@ -7123,7 +7625,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       elMargin.textContent = won(margin);
       elMargin.classList.toggle("neg", margin < 0);
       elRate.textContent = rate === null ? "-" : rate.toFixed(1) + "%";
-      elRec.textContent = price > 0 ? comma(rec30) + " ~ " + comma(rec25) + "원" : comma(rec30) + " ~ " + comma(rec25) + "원";
+      elRec.textContent = comma(rec30) + " ~ " + comma(rec25) + "원";
       if (price > 0) {
         elMonthly.textContent = won(monthly);
         elNote.textContent = "1잔 마진 " + won(margin) + " × 일 " + qty + "잔 × 30일";
@@ -7231,8 +7733,69 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       })(BOTTLE_IDS[bi]);
     }
 
+    /* ── ③ 손익분기점 · 고정비 절감 ──────────────────────────── */
+    var BEP_IDS = ["beFixed", "bePrice", "beRate", "beSave"];
+    function calcBep() {
+      var fixed = num("beFixed"), price = num("bePrice"), rate = num("beRate"), save = num("beSave");
+      var elMonthly = $("beMonthly"), elNote = $("beMonthlyNote"), elDaily = $("beDaily");
+      var elTables = $("beTables"), elContrib = $("beContrib"), elAfter = $("beTablesAfter");
+      var elYear = $("beSaveYear"), elSaveNote = $("beSaveNote"), elWarn = $("beWarn");
+      if (!elMonthly) return;
+      if (fixed <= 0 || price <= 0 || rate >= 100) {
+        elMonthly.textContent = "-";
+        elDaily.textContent = "-";
+        elTables.textContent = "-";
+        elContrib.textContent = "-";
+        elAfter.textContent = "-";
+        elYear.textContent = "연간 순이익 +0원";
+        elNote.textContent = "월 고정비·평균 객단가·원가율을 입력하면 손익분기점을 계산해 드립니다.";
+        elSaveNote.textContent = "월 절감액 × 12개월";
+        if (elWarn) {
+          elWarn.textContent = rate >= 100
+            ? "원가율은 100% 미만으로 입력해 주세요."
+            : "월 고정비와 평균 객단가를 입력하면 손익분기점을 계산해 드립니다.";
+          elWarn.hidden = false;
+        }
+        return;
+      }
+      var contribRate = 1 - rate / 100;
+      var monthly = fixed / contribRate;
+      var daily = monthly / 30;
+      var tables = Math.ceil(daily / price);
+      var perTable = price * contribRate;
+      var fixedAfter = Math.max(0, fixed - save);
+      var monthlyAfter = fixedAfter / contribRate;
+      var tablesAfter = Math.ceil((monthlyAfter / 30) / price);
+      var yearSave = save * 12;
+
+      elMonthly.textContent = won(monthly);
+      elNote.textContent = "월 고정비 " + won(fixed) + " ÷ (1 − 원가율 " + rate + "%)";
+      elDaily.textContent = won(daily);
+      elTables.textContent = comma(tables) + "테이블";
+      elContrib.textContent = won(perTable);
+      elAfter.textContent = comma(tablesAfter) + "테이블";
+      elYear.textContent = "연간 순이익 +" + won(yearSave);
+      elSaveNote.textContent = save > 0
+        ? "월 " + won(save) + " 절감 × 12개월 · 하루 필요 테이블 " + tables + " → " + tablesAfter + "개"
+        : "월 절감액을 입력하면 연간 순이익 증가액을 계산해 드립니다.";
+      if (elWarn) {
+        if (save > fixed) {
+          elWarn.textContent = "월 절감액이 월 고정비보다 커서 절감 후 고정비를 0원으로 계산했습니다.";
+          elWarn.hidden = false;
+        } else {
+          elWarn.hidden = true;
+        }
+      }
+    }
+    for (var bp = 0; bp < BEP_IDS.length; bp++) {
+      (function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", calcBep);
+      })(BEP_IDS[bp]);
+    }
+
     /* ══════════════════════════════════════════════════════════
-       ② 🔧 관청소·장비·판촉물 신청
+       ④ 🔧 관청소·장비·판촉물·AS 신청
        ══════════════════════════════════════════════════════════ */
     var reqChips = document.querySelectorAll("#reqChips .toggle-chip");
     var reqSmsBtn = $("reqSmsBtn");
@@ -7240,17 +7803,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var reqHint = $("reqHint");
     var REQ_HINT_DEFAULT = "위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.";
 
-    function uaIsIOS() {
-      var ua = navigator.userAgent || "";
-      if (/iPhone|iPad|iPod/i.test(ua)) return true;
-      return (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    }
     function reqSelected() {
-      var items = [];
-      for (var i = 0; i < reqChips.length; i++) {
-        if (reqChips[i].getAttribute("aria-pressed") === "true") items.push(reqChips[i].getAttribute("data-req"));
-      }
-      return items;
+      return selectedReqs(reqChips);
     }
     function reqBody() {
       var items = reqSelected();
@@ -7267,9 +7821,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     function refreshReq() {
       var body = reqBody();
       if (reqPreview) reqPreview.textContent = body;
-      if (reqSmsBtn) {
-        reqSmsBtn.setAttribute("href", "sms:01045544145" + (uaIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body));
-      }
+      if (reqSmsBtn) reqSmsBtn.setAttribute("href", smsHref(body));
       var items = reqSelected();
       if (reqHint) {
         reqHint.textContent = items.length
@@ -7280,8 +7832,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     for (var ci = 0; ci < reqChips.length; ci++) {
       (function (chip) {
         chip.addEventListener("click", function () {
-          var on = chip.getAttribute("aria-pressed") === "true";
-          chip.setAttribute("aria-pressed", on ? "false" : "true");
+          togglePressed(chip);
           refreshReq();
         });
       })(reqChips[ci]);
@@ -7305,21 +7856,13 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           "📋 신청 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
           "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
         );
-        if (reqPreview) {
-          try {
-            var range = document.createRange();
-            range.selectNodeContents(reqPreview);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-          } catch (e) {}
-        }
+        selectNode(reqPreview);
       });
     }
     refreshReq();
 
     /* ══════════════════════════════════════════════════════════
-       ③ 📣 무료 매장 홍보진단 & 문구 생성기
+       ⑤ 📣 무료 매장 홍보진단 & 사장님 AI 문구 비서 (5종)
        ══════════════════════════════════════════════════════════ */
     var PROMO_ITEMS = {
       photo:   { p: 1, short: "🖼️ 네이버 플레이스 대표사진 교체", tip: "외관·내부·대표 메뉴 사진 3장 이상을 밝고 선명하게 다시 찍어 대표사진으로 올려 보세요." },
@@ -7374,7 +7917,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     updatePromoScore();
 
-    /* ── 홍보문구 생성기 ─────────────────────────────────────── */
+    /* ── 사장님 AI 문구 비서 (5가지 모드) ─────────────────────── */
     var PG_BIZ = {
       "고기집": {
         line: "숯불 위에서 노릇하게 구워낸 고기에 한 잔의 여유를 더하는 곳",
@@ -7450,25 +7993,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
     };
     function tagify(s) { return String(s || "").replace(/[^0-9A-Za-z가-힣]/g, ""); }
-    function segValue(group) {
-      var el = document.querySelector('.seg-row[data-group="' + group + '"] .seg-chip.on');
-      return el ? el.getAttribute("data-val") : "";
-    }
-    var segRows = document.querySelectorAll("#view-promo-tool .seg-row");
-    for (var si = 0; si < segRows.length; si++) {
-      (function (row) {
-        row.addEventListener("click", function (e) {
-          var chip = e.target.closest ? e.target.closest(".seg-chip") : null;
-          if (!chip) return;
-          var chips = row.querySelectorAll(".seg-chip");
-          for (var c = 0; c < chips.length; c++) {
-            var on = chips[c] === chip;
-            chips[c].classList.toggle("on", on);
-            chips[c].setAttribute("aria-pressed", on ? "true" : "false");
-          }
-        });
-      })(segRows[si]);
-    }
+
     function pgData() {
       var bizKey = segValue("biz") || "고기집";
       var liqKey = segValue("liquor") || "생맥주";
@@ -7516,49 +8041,289 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         "📞 예약·단체 문의 : 매장 전화 / DM\n" +
         "📍 위치 : " + d.area;
     }
+    function buildMenu(d) {
+      return "🍶 " + d.liquorKey + " · " + d.liq.line + "\n" +
+        d.liq.desc + "\n\n" +
+        "🍽️ " + d.food + "\n" +
+        d.biz.line + ". " + d.mood.desc + "\n\n" +
+        "👉 추천 조합 : " + d.liq.line + " 한 잔 × " + d.food + "\n" +
+        "— " + d.name + " (" + d.area + ")";
+    }
+    function buildReview(d) {
+      var quote = val("pgReview");
+      var kind = segValue("reviewKind") || "칭찬";
+      if (kind === "아쉬움") {
+        return "안녕하세요, " + d.name + "입니다. 🙇\n\n" +
+          "저희 " + d.name + "을 찾아 주셨는데 기대에 못 미친 부분이 있어 죄송합니다.\n" +
+          (quote ? "\"" + quote + "\"라고 남겨 주신 의견은 놓치지 않고 바로 점검해 개선하겠습니다.\n" : "남겨 주신 의견은 놓치지 않고 바로 점검해 개선하겠습니다.\n") +
+          "\n" + d.liq.line + " 한 잔과 " + d.food + ", 더 나은 모습으로 보답드리겠습니다.\n" +
+          "불편하셨던 점은 매장 전화나 문자로 편하게 말씀해 주시면 적극 반영하겠습니다.\n" +
+          "다음에 다시 찾아 주시면 더 정성껏 모시겠습니다. 감사합니다.";
+      }
+      return "안녕하세요, " + d.name + "입니다. 🍻\n\n" +
+        d.name + "을 찾아 주시고 소중한 후기를 남겨 주셔서 진심으로 감사드립니다.\n" +
+        (quote ? "\"" + quote + "\"라고 남겨 주신 말씀, 큰 힘이 됐습니다.\n" : "") +
+        "\n앞으로도 " + d.liq.line + " 한 잔과 " + d.food + ", 정성을 다해 준비하겠습니다.\n" +
+        "다음에 오실 때도 기분 좋은 한 잔으로 보답드리겠습니다.\n" +
+        "편하게 예약·문의 주세요. 다시 뵙겠습니다!";
+    }
+    function buildNotice(d) {
+      var kind = segValue("noticeKind") || "직원 모집공고";
+      var detail = val("pgNotice");
+      if (kind === "이벤트 안내") {
+        return "🎉 " + d.name + " 이벤트 안내\n\n" +
+          (detail ? detail : "첫 잔 서비스 · 단골 재방문 혜택") + "\n\n" +
+          d.name + "(" + d.area + ")에서 준비한 특별한 이벤트입니다.\n" +
+          "• 주력 주류 : " + d.liq.line + "\n" +
+          "• 대표 안주 : " + d.food + "\n" +
+          "• 기간·조건 : 매장 안내문과 공지 참고\n" +
+          "• 문의 : DM 또는 매장 전화\n\n" +
+          d.mood.cta;
+      }
+      return "📢 " + d.name + " 직원 모집공고\n\n" +
+        d.name + "(" + d.area + ")에서 함께할 팀원을 모집합니다.\n" +
+        "• 모집 내용 : " + (detail ? detail : "홀 서빙 · 주방 보조 (협의 가능)") + "\n" +
+        "• 근무 조건 : 근무 요일·시간·급여는 면담 후 협의\n" +
+        "• 우대 사항 : 장기 근무 가능자, 주말·저녁 시간 가능자\n" +
+        "• 지원 방법 : DM 또는 매장 전화로 문의\n\n" +
+        d.biz.line + "인 " + d.name + "에서 함께 성장해요!";
+    }
+    var PG_MODES = {
+      insta:  { label: "📸 인스타그램 감성 글 + 해시태그", done: "✨ 인스타그램 감성 글을 만들었어요." },
+      blog:   { label: "📍 플레이스·블로그 소개글", done: "✨ 플레이스·블로그 소개글을 만들었어요." },
+      menu:   { label: "📋 메뉴판 주류·안주 설명문", done: "✨ 메뉴판 주류·안주 설명문을 만들었어요." },
+      review: { label: "💬 고객 리뷰 답글", done: "✨ 고객 리뷰 답글을 만들었어요." },
+      notice: { label: "📢 직원 모집공고 · 이벤트 안내", done: "✨ 직원 모집·이벤트 안내문을 만들었어요." }
+    };
+    function currentPgMode() {
+      var m = segValue("pgmode") || "insta";
+      return PG_MODES[m] ? m : "insta";
+    }
+    function refreshPgMode() {
+      var mode = currentPgMode();
+      var extraReview = $("pgExtraReview"), extraNotice = $("pgExtraNotice");
+      if (extraReview) extraReview.hidden = mode !== "review";
+      if (extraNotice) extraNotice.hidden = mode !== "notice";
+      var out = $("pgOut");
+      if (out) out.hidden = true;
+      var hint = $("pgHint");
+      if (hint) hint.textContent = "가게 정보를 채우고 ✨ 문구 만들기를 누르면 선택한 종류의 문구가 만들어집니다.";
+    }
+    var pgModeRow = document.querySelector('.seg-row[data-group="pgmode"]');
+    if (pgModeRow) pgModeRow.addEventListener("click", function () { refreshPgMode(); });
+
     var pgGenerate = $("pgGenerate");
     if (pgGenerate) {
       pgGenerate.addEventListener("click", function () {
         var d = pgData();
-        var insta = buildInsta(d);
-        var blog = buildBlog(d);
-        var elInsta = $("pgInsta"), elBlog = $("pgBlog"), out = $("pgOut"), hint = $("pgHint");
-        if (elInsta) elInsta.textContent = insta;
-        if (elBlog) elBlog.textContent = blog;
+        var mode = currentPgMode();
+        var text = "";
+        if (mode === "blog") text = buildBlog(d);
+        else if (mode === "menu") text = buildMenu(d);
+        else if (mode === "review") text = buildReview(d);
+        else if (mode === "notice") text = buildNotice(d);
+        else text = buildInsta(d);
+        var elText = $("pgText"), elTitle = $("pgOutTitle"), out = $("pgOut"), hint = $("pgHint");
+        if (elTitle) elTitle.textContent = PG_MODES[mode].label;
+        if (elText) elText.textContent = text;
         if (out) out.hidden = false;
-        if (hint) hint.textContent = "마음에 들면 각 글의 📋 복사 버튼이나 아래 전체 복사 버튼으로 바로 복사해 붙여넣으세요.";
+        if (hint) hint.textContent = "마음에 들면 📋 복사 버튼으로 복사해 바로 붙여넣으세요.";
         try { out.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
-        toast("✨ 인스타그램 글과 플레이스·블로그 소개글을 만들었어요.");
+        toast(PG_MODES[mode].done);
       });
     }
-    var pgCopies = document.querySelectorAll("#view-promo-tool .pg-copy");
-    for (var pci = 0; pci < pgCopies.length; pci++) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          var which = btn.getAttribute("data-copy");
-          var el = $(which === "insta" ? "pgInsta" : "pgBlog");
-          if (!el || !el.textContent) { toast("먼저 ✨ 홍보문구 만들기를 눌러 주세요."); return; }
-          copyText(
-            el.textContent,
-            which === "insta" ? "📋 인스타그램 문구를 복사했어요." : "📋 플레이스·블로그 소개글을 복사했어요.",
-            "복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요."
-          );
+    var pgCopy = document.querySelector("#view-promo-tool .pg-copy");
+    if (pgCopy) {
+      pgCopy.addEventListener("click", function () {
+        var el = $("pgText");
+        if (!el || !el.textContent) { toast("먼저 ✨ 문구 만들기를 눌러 주세요."); return; }
+        copyText(
+          el.textContent,
+          "📋 문구를 복사했어요.",
+          "복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요."
+        );
+      });
+    }
+    refreshPgMode();
+
+    /* ══════════════════════════════════════════════════════════
+       ⑥ 📦 간편 발주·카탈로그
+       ══════════════════════════════════════════════════════════ */
+    function formatDateKo(v) {
+      if (!v) return "(미정)";
+      var p = String(v).split("-");
+      if (p.length === 3) return p[0] + "년 " + parseInt(p[1], 10) + "월 " + parseInt(p[2], 10) + "일";
+      return v;
+    }
+    var coFields = ["coItem", "coQty", "coDate", "coShop", "coArea", "coPhone", "coMemo"];
+    function coBody() {
+      var type = segValue("orderType") || "간편 발주";
+      return [
+        "[동림주류 간편 발주·문의]",
+        "• 문의 유형 : " + type,
+        "• 희망 품목 : " + (val("coItem") || "(미입력)"),
+        "• 수량 : " + (val("coQty") || "(미입력)"),
+        "• 희망 배송일 : " + formatDateKo(val("coDate")),
+        "• 가게 상호 : " + (val("coShop") || "(미입력)"),
+        "• 지역 : " + (val("coArea") || "(미입력)"),
+        "• 연락처 : " + (val("coPhone") || "(미입력)"),
+        "• 요청 메모 : " + (val("coMemo") || "(없음)")
+      ].join("\n");
+    }
+    function refreshCo() {
+      var body = coBody();
+      var pv = $("coPreview");
+      if (pv) pv.textContent = body;
+      var btn = $("coSmsBtn");
+      if (btn) btn.setAttribute("href", smsHref(body));
+    }
+    for (var coi = 0; coi < coFields.length; coi++) {
+      (function (id) {
+        var el = $(id);
+        if (el) {
+          el.addEventListener("input", refreshCo);
+          el.addEventListener("change", refreshCo);
+        }
+      })(coFields[coi]);
+    }
+    var coTypeRow = document.querySelector('.seg-row[data-group="orderType"]');
+    if (coTypeRow) coTypeRow.addEventListener("click", refreshCo);
+    var coCopyBtn = $("coCopyBtn");
+    if (coCopyBtn) {
+      coCopyBtn.addEventListener("click", function () {
+        copyText(
+          coBody(),
+          "📋 주문·문의 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
+          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
+        );
+        selectNode($("coPreview"));
+      });
+    }
+    var coSmsBtn = $("coSmsBtn");
+    if (coSmsBtn) coSmsBtn.addEventListener("click", refreshCo);
+    refreshCo();
+
+    /* ══════════════════════════════════════════════════════════
+       ⑦ 🎁 거래처 전용 혜택몰
+       ══════════════════════════════════════════════════════════ */
+    var bnChips = document.querySelectorAll("#bnChips .bn-item");
+    var bnFields = ["bnShop", "bnArea", "bnPhone", "bnMemo"];
+    function bnBody() {
+      var items = selectedReqs(bnChips);
+      return [
+        "[동림주류 거래처 전용 혜택몰 신청]",
+        "• 신청 혜택 : " + (items.length ? items.join(", ") : "(선택 없음)"),
+        "• 가게 상호 : " + (val("bnShop") || "(미입력)"),
+        "• 지역 : " + (val("bnArea") || "(미입력)"),
+        "• 연락처 : " + (val("bnPhone") || "(미입력)"),
+        "• 요청 메모 : " + (val("bnMemo") || "(없음)")
+      ].join("\n");
+    }
+    function refreshBn() {
+      var body = bnBody();
+      var pv = $("bnPreview");
+      if (pv) pv.textContent = body;
+      var btn = $("bnSmsBtn");
+      if (btn) btn.setAttribute("href", smsHref(body));
+      var hint = $("bnHint");
+      if (hint) {
+        var items = selectedReqs(bnChips);
+        hint.textContent = items.length
+          ? "선택된 혜택 " + items.length + "개 : " + items.join(", ")
+          : "혜택을 누르면 선택 표시가 되고, 아래 신청 내용에 그대로 담깁니다.";
+      }
+    }
+    for (var bni = 0; bni < bnChips.length; bni++) {
+      (function (chip) {
+        chip.addEventListener("click", function () {
+          togglePressed(chip);
+          refreshBn();
         });
-      })(pgCopies[pci]);
+      })(bnChips[bni]);
     }
-    var pgCopyAll = $("pgCopyAll");
-    if (pgCopyAll) {
-      pgCopyAll.addEventListener("click", function () {
-        var a = $("pgInsta"), b = $("pgBlog");
-        if (!a || !a.textContent) { toast("먼저 ✨ 홍보문구 만들기를 눌러 주세요."); return; }
-        var all = "【인스타그램용】\n" + a.textContent + "\n\n【플레이스·블로그 소개글】\n" + (b ? b.textContent : "");
-        copyText(all, "📋 홍보문구 전체를 복사했어요.", "복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요.");
+    for (var bfi = 0; bfi < bnFields.length; bfi++) {
+      (function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", refreshBn);
+      })(bnFields[bfi]);
+    }
+    var bnCopyBtn = $("bnCopyBtn");
+    if (bnCopyBtn) {
+      bnCopyBtn.addEventListener("click", function () {
+        copyText(
+          bnBody(),
+          "📋 신청 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
+          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
+        );
+        selectNode($("bnPreview"));
       });
     }
+    var bnSmsBtn = $("bnSmsBtn");
+    if (bnSmsBtn) bnSmsBtn.addEventListener("click", refreshBn);
+    refreshBn();
+
+    /* ══════════════════════════════════════════════════════════
+       ⑧ 💬 주상돈 상무에게 물어보세요
+       ══════════════════════════════════════════════════════════ */
+    var askChips = document.querySelectorAll("#askChips .toggle-chip");
+    var askFields = ["askBody", "askShop", "askPhone"];
+    function askBody() {
+      var items = selectedReqs(askChips);
+      return [
+        "[주상돈 상무에게 물어보세요]",
+        "• 고민 분야 : " + (items.length ? items.join(", ") : "(선택 없음)"),
+        "• 질문 내용 : " + (val("askBody") || "(미입력)"),
+        "• 가게 상호 : " + (val("askShop") || "(미입력)"),
+        "• 연락처 : " + (val("askPhone") || "(미입력)")
+      ].join("\n");
+    }
+    function refreshAsk() {
+      var body = askBody();
+      var pv = $("askPreview");
+      if (pv) pv.textContent = body;
+      var btn = $("askSmsBtn");
+      if (btn) btn.setAttribute("href", smsHref(body));
+      var hint = $("askHint");
+      if (hint) {
+        var items = selectedReqs(askChips);
+        hint.textContent = items.length
+          ? "선택된 고민 분야 : " + items.join(", ") + " — 아래에 질문 내용을 적어 주세요."
+          : "고민 분야를 고르고 아래에 질문 내용을 적어 주세요.";
+      }
+    }
+    for (var asi = 0; asi < askChips.length; asi++) {
+      (function (chip) {
+        chip.addEventListener("click", function () {
+          togglePressed(chip);
+          refreshAsk();
+        });
+      })(askChips[asi]);
+    }
+    for (var afi = 0; afi < askFields.length; afi++) {
+      (function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", refreshAsk);
+      })(askFields[afi]);
+    }
+    var askCopyBtn = $("askCopyBtn");
+    if (askCopyBtn) {
+      askCopyBtn.addEventListener("click", function () {
+        copyText(
+          askBody(),
+          "📋 질문 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
+          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
+        );
+        selectNode($("askPreview"));
+      });
+    }
+    var askSmsBtn = $("askSmsBtn");
+    if (askSmsBtn) askSmsBtn.addEventListener("click", refreshAsk);
+    refreshAsk();
 
     /* 초기 계산 */
     calcGlass();
     calcBottle();
+    calcBep();
   })();
   </script>
 
