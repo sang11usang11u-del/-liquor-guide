@@ -191,6 +191,12 @@ def main():
     # 미니앱(오프라인 웹뷰) 전용 data URI 사진 모음 lineup_imgs.js는 배포본(웹)에서는 쓰지 않는다.
     # 배포본은 lineup_imgs/*.webp 파일을 상대 주소로 불러온다.
     deploy_html = deploy_html.replace('  <script src="lineup_imgs.js"></script>\n', '')
+    # 미니앱(오프라인 웹뷰) 전용 만화 data URI 모음 comics_imgs.js 도 배포본(웹)에서는 쓰지 않는다.
+    # 배포본은 gm_*/mz_* .jpg 파일을 상대 주소로 직접 불러온다.
+    deploy_html = re.sub(r'[ \t]*<script src="comics_imgs\.js"></script>[ \t]*\r?\n?', '', deploy_html, count=1)
+    deploy_html = re.sub(r'[ \t]*<script id="comicsImgInit">.*?</script>[ \t]*\r?\n?', '', deploy_html, count=1, flags=re.S)
+    # 미니앱 원본의 data-comic="gm_10_1.jpg" 속성은 배포본(웹)에서 실제 상대 주소 src="gm_10_1.jpg" 로 바꿔 직접 불러온다.
+    deploy_html = deploy_html.replace('data-comic="', 'src="')
     deploy_html = deploy_html.replace('<script src="data.js"></script>', f"<script>\n{deploy_data}\n</script>")
     deploy_html = deploy_html.replace('<script src="app.js"></script>', f"<script>\n{deploy_app}\n</script>")
     if deploy_area:
