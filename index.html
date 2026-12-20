@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v3.jpg" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v4.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v3.jpg" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v4.jpg" />
   <style>
     :root {
       --bg: #111214;
@@ -3277,6 +3277,23 @@
       .bm-move { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
       .bm-move .cb-card, .bm-move .cost-card { height: 100%; }
     }
+    /* ── 🏠 부름 렌탈샵 포스터 카드 (혜택몰 · 💼 매장 운영비 절감 컨설팅 바로 아래) ── */
+    .booreum-poster-card {
+      grid-column: 1 / -1;
+      display: block;
+      width: 100%;
+      margin: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(96, 165, 250, 0.6);
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease;
+    }
+    .booreum-poster-card:active { transform: translateY(1px) scale(0.995); }
+    .booreum-poster-card img { display: block; width: 100%; height: auto; }
 
     /* 📚 라인업 전용 창 안 🆕 신상 주류 · ⭐ 추천 주류 2열 카드 */
     .lineup-subtiles {
@@ -5118,6 +5135,9 @@
             <span class="cost-card-sub">인터넷 · 포스기 · 단말기 · CCTV · 정수기 렌탈 · 화재보험<br>기본 이용료 절감 컨설팅을 도와드립니다.</span>
             <span class="cost-card-btn">👉 무료 절감 진단·자료 받기</span>
           </button>
+          <a class="booreum-poster-card" href="https://gpl-rental.kr/?shopid=jsd1315" target="_blank" rel="noopener noreferrer" aria-label="부름 렌탈샵 — 필요한 모든 것을, 부르면 바로. 매장·생활 가전 및 업소용 설비 맞춤 렌탈. 눌러서 부름 렌탈샵 바로가기">
+            <img src="booreum_rental_poster.webp" alt="부름 렌탈샵 포스터 — 필요한 모든 것을, 부르면 바로. 매장·생활 가전 및 업소용 설비 맞춤 렌탈. 주요 렌탈 품목: 업소용 냉난방기·에어컨, 정수기·주방·냉장·세탁가전, 생활가전. 눌러서 부름 렌탈샵 바로가기." />
+          </a>
         </div>
       </div>
 
