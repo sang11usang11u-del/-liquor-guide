@@ -4,10 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#111214" />
-  <title>주류 소비 증대 매장 실전 가이드 · 주류해결사</title>
+  <title>동림주류 사장님 라운지 · 주류해결사</title>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="주류 소비 증대 매장 실전 가이드 · 주류해결사" />
-  <meta property="og:description" content="동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
+  <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
+  <meta property="og:site_name" content="동림주류 사장님 라운지" />
+  <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
   <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_preview.jpg?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -227,14 +228,14 @@
       height: auto;
       border-radius: 12px;
     }
-    .hero h1 {
+    .hero .hero-headline {
       margin: 0 0 22px;
       font-size: clamp(28px, 6vw, 44px);
       font-weight: 900;
       line-height: 1.15;
       letter-spacing: -0.03em;
     }
-    .hero h1 .hl { color: var(--gold); }
+    .hero .hero-headline .hl { color: var(--gold); }
     .hero-lead {
       margin: 0 0 24px;
       font-size: 15px;
@@ -615,12 +616,30 @@
     }
     .liquor-track {
       display: flex;
+      align-items: stretch;
       gap: 16px;
       overflow-x: auto;
+      overflow-y: hidden;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding-bottom: 10px;
+      scroll-padding-left: 4px;
+      padding: 8px 4px 22px;
+      margin: 0 -4px;
+      overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 169, 60, 0.45) transparent;
+    }
+    .liquor-track > .liquor-card {
+      flex: 0 0 calc(100% - 44px);
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .liquor-track > .empty { flex: 1 0 100%; }
+    @media (min-width: 721px) {
+      .liquor-track { gap: 22px; }
+      .liquor-track > .liquor-card { flex: 0 0 min(600px, calc(100% - 80px)); }
     }
     .liquor-track::-webkit-scrollbar { height: 6px; }
     .liquor-track::-webkit-scrollbar-thumb {
@@ -628,8 +647,7 @@
       border-radius: 999px;
     }
     .liquor-card {
-      flex: 0 0 min(340px, 86vw);
-      scroll-snap-align: start;
+      min-width: 0;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -987,10 +1005,34 @@
       font-weight: 700;
       color: var(--muted);
     }
-    .fr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 13px;
+    .fr-track {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scroll-padding-left: 4px;
+      padding: 8px 4px 22px;
+      margin: 0 -4px;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 169, 60, 0.45) transparent;
+    }
+    .fr-track > .fr-card {
+      flex: 0 0 calc(100% - 44px);
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .fr-track.is-single > .fr-card { flex-basis: 100%; }
+    .fr-track > .empty { flex: 1 0 100%; }
+    @media (min-width: 721px) {
+      .fr-track { gap: 22px; }
+      .fr-track > .fr-card { flex: 0 0 min(520px, calc(100% - 80px)); }
+      .fr-track.is-single > .fr-card { flex-basis: 100%; }
     }
     .fr-card {
       display: flex;
@@ -1162,7 +1204,6 @@
       .fr-cta-title { font-size: 18px; }
       .fr-cta-go { font-size: 14px; padding: 13px 12px; }
       .fr-hero h2 { font-size: 21px; }
-      .fr-grid { grid-template-columns: 1fr; }
     }
 
     /* 명함 다운로드 & 지인 소개 샘플 주류 혜택 섹션 */
@@ -1320,11 +1361,34 @@
       border-radius: 22px;
       padding: 20px 18px;
     }
-    .rec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
+    .rec-track {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scroll-padding-left: 4px;
+      padding: 8px 4px 22px;
+      margin: 8px -4px 0;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 183, 39, 0.45) transparent;
+    }
+    .rec-track > .rec-card {
+      flex: 0 0 calc(100% - 44px);
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .rec-track.is-single > .rec-card { flex-basis: 100%; }
+    .rec-track > .empty { flex: 1 0 100%; }
+    @media (min-width: 721px) {
+      .rec-track { gap: 22px; }
+      .rec-track > .rec-card { flex: 0 0 min(600px, calc(100% - 80px)); }
+      .rec-track.is-single > .rec-card { flex-basis: 100%; }
     }
     .rec-card {
       background: var(--card);
@@ -1550,7 +1614,7 @@
     .home-foot-note { margin-top: 2px; font-size: 12px; }
     @media (max-width: 759px) {
       .hero { padding: 34px 16px 24px; }
-      .hero h1 { margin-bottom: 16px; }
+      .hero .hero-headline { margin-bottom: 16px; }
       .hero-in { gap: 18px; }
       .hero-art { max-width: 340px; }
     }
@@ -1995,11 +2059,37 @@
     }
     .mz-list {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
-      max-width: 640px;
-      margin: 0 auto;
+      align-items: stretch;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scroll-padding-left: 4px;
+      padding: 8px 4px 22px;
+      margin: 0 -4px;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(239, 68, 68, 0.45) transparent;
     }
+    .mz-list::-webkit-scrollbar { height: 6px; }
+    .mz-list::-webkit-scrollbar-track { background: transparent; }
+    .mz-list::-webkit-scrollbar-thumb {
+      background: rgba(239, 68, 68, 0.45);
+      border-radius: 999px;
+    }
+    .mz-list > .mz-card {
+      flex: 0 0 calc(100% - 44px);
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    @media (min-width: 721px) {
+      .mz-list { gap: 22px; }
+      .mz-list > .mz-card { flex: 0 0 min(600px, calc(100% - 80px)); }
+    }
+    .mz-list > .empty { flex: 1 0 100%; }
     .mz-card { scroll-margin-top: 78px; }
     .mz-card h2 { font-size: 18.5px; }
     .mz-card .num { background: linear-gradient(135deg, #EF4444, #B91C1C); }
@@ -2015,6 +2105,100 @@
     .card h2 { text-wrap: wrap; }
     /* 해시 주소(#archive 등)로 바로 열 때 제목이 상단 바 아래로 가리지 않게 */
     #archive, #new-liquors, #recommended-liquors, #commercial-area, #namecard-share { scroll-margin-top: 78px; }
+
+    /* ── 🍶 동림주류 사장님 라운지 (메인 상단 대제목) ─────────────── */
+    .lounge-head {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      margin: 0 0 2px;
+    }
+    .lounge-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(245, 183, 39, 0.24), rgba(232, 111, 44, 0.12));
+      border: 1px solid rgba(245, 183, 39, 0.6);
+      color: #ffe4ad;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .lounge-badge i { font-style: normal; font-size: 8px; color: var(--gold); letter-spacing: 0; }
+    .lounge-title {
+      margin: 0;
+      font-size: clamp(29px, 8vw, 52px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: #f8d47e;
+      word-break: keep-all;
+      text-shadow: 0 6px 24px rgba(229, 169, 60, 0.2);
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .lounge-title {
+        background: linear-gradient(100deg, #fff4d2 0%, #f8d27a 34%, #e5a93c 68%, #f6cb6a 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 6px 22px rgba(229, 169, 60, 0.22));
+      }
+    }
+    .lounge-rule {
+      display: block;
+      width: min(210px, 52%);
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f7c54f 0%, #e86f2c 62%, rgba(232, 111, 44, 0) 100%);
+      box-shadow: 0 0 12px rgba(245, 183, 39, 0.35);
+    }
+    @media (max-width: 400px) {
+      .lounge-badge { font-size: 9.5px; letter-spacing: 0.11em; padding: 5px 11px 5px 9px; gap: 6px; }
+    }
+
+    /* ── 카탈로그 공통 좌우 넘김 안내 막대 ───────────────────────── */
+    .catalog-nav { margin: 2px 2px 8px; }
+    .guide-nav[hidden], .ca-dnav[hidden] { display: none; }
+    .fr-navrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 14px 2px 6px;
+    }
+    .fr-navrow .fr-count { margin: 0; }
+    .fr-navright { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+    /* ── 📍 상권 상세 좌우 넘김 막대 ─────────────────────────────── */
+    .ca-detailbox { touch-action: pan-y; }
+    .ca-dnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 8px;
+      padding: 8px 10px 8px 12px;
+      border-radius: 12px;
+      background: rgba(245, 183, 39, 0.08);
+      border: 1.5px solid rgba(245, 183, 39, 0.42);
+    }
+    .ca-detail.on.ca-in-next { animation: caDetailNext 0.26s ease; }
+    .ca-detail.on.ca-in-prev { animation: caDetailPrev 0.26s ease; }
+    @keyframes caDetailNext { from { opacity: 0.35; transform: translateX(34px); } to { opacity: 1; transform: none; } }
+    @keyframes caDetailPrev { from { opacity: 0.35; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ca-detail.on.ca-in-next, .ca-detail.on.ca-in-prev { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -2023,8 +2207,13 @@
   <div class="home-view" id="homeView">
     <section class="hero" id="top">
       <div class="hero-in">
+        <header class="lounge-head">
+          <span class="lounge-badge"><i aria-hidden="true">◆</i> DONGLIM LIQUOR · OWNER'S LOUNGE</span>
+          <h1 class="lounge-title">동림주류 사장님 라운지</h1>
+          <span class="lounge-rule" aria-hidden="true"></span>
+        </header>
         <div>
-          <h1>첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h1>
+          <h2 class="hero-headline">첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h2>
           <div class="hero-tiles" role="navigation" aria-label="주류 가이드 메뉴">
             <button type="button" class="home-tile tile-primary" data-open="archive"><span class="tile-ul">오늘의 실전 가이드</span></button>
             <button type="button" class="home-tile" data-open="new-liquors">🆕 신상 주류 브리핑</button>
@@ -2198,6 +2387,14 @@
           <h2>🆕 신상 주류 브리핑</h2>
           <p class="sec-sub">새롭게 출시된 주류 포스터와 용량·도수·특징을 좌우로 넘겨 보실 수 있습니다.</p>
         </div>
+      </div>
+
+      <div class="guide-nav catalog-nav" id="liquorNav">
+        <div class="guide-nav-label">
+          🆕 <span>신상 주류</span>
+          <span class="guide-counter" id="liquorCounter">1 / 1</span>
+          <span class="guide-hint">좌우로 넘겨 보세요</span>
+        </div>
         <div class="nav-btns">
           <button type="button" class="nav-btn" id="liquorPrev" aria-label="이전 신상 주류">‹</button>
           <button type="button" class="nav-btn" id="liquorNext" aria-label="다음 신상 주류">›</button>
@@ -2223,7 +2420,19 @@
         </div>
       </div>
 
-      <div class="rec-grid" id="recGrid"></div>
+      <div class="guide-nav catalog-nav" id="recNav">
+        <div class="guide-nav-label">
+          ⭐ <span>추천 주류</span>
+          <span class="guide-counter" id="recCounter">1 / 1</span>
+          <span class="guide-hint">좌우로 넘겨 보세요</span>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="nav-btn" id="recPrev" aria-label="이전 추천 주류">‹</button>
+          <button type="button" class="nav-btn" id="recNext" aria-label="다음 추천 주류">›</button>
+        </div>
+      </div>
+
+      <div class="rec-track" id="recGrid"></div>
     </section>
     </div>
   </section>
@@ -2259,6 +2468,17 @@
       <div class="mz-intro">
         <h2>🎯 MZ세대를 위한 영업 전략</h2>
         <p>MZ세대(2030)의 주류·외식 소비 흐름에 맞춰 거래처 매장과 주류 영업에 바로 써먹는 전략 가이드입니다.</p>
+      </div>
+      <div class="guide-nav catalog-nav" id="mzNav">
+        <div class="guide-nav-label">
+          🎯 <span>MZ 영업 전략</span>
+          <span class="guide-counter" id="mzCounter">1 / 3</span>
+          <span class="guide-hint">좌우로 넘겨 보세요</span>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="nav-btn" id="mzPrev" aria-label="이전 영업 전략">‹</button>
+          <button type="button" class="nav-btn" id="mzNext" aria-label="다음 영업 전략">›</button>
+        </div>
       </div>
       <div class="mz-list" id="mzStrategyList">
 
@@ -2346,6 +2566,17 @@
           <div class="ca-nearby" id="caNearby" hidden></div>
           <div class="ca-chips-label" id="caChipsLabel">전체 상권</div>
           <div class="ca-chips" id="caChips"></div>
+          <div class="ca-dnav" id="caDNav" hidden>
+            <div class="guide-nav-label">
+              📍 <span>상권 상세</span>
+              <span class="guide-counter" id="caDCounter">1 / 1</span>
+              <span class="guide-hint">좌우로 넘겨 보세요</span>
+            </div>
+            <div class="nav-btns">
+              <button type="button" class="nav-btn" id="caPrev" aria-label="이전 상권">‹</button>
+              <button type="button" class="nav-btn" id="caNext" aria-label="다음 상권">›</button>
+            </div>
+          </div>
           <div class="ca-detailbox" id="caDetail">
             <!-- caDetails -->
 <article class="ca-detail ca-placeholder on" data-area="">
@@ -2682,8 +2913,18 @@
 
       <div class="fr-tabs" id="frTabs" role="tablist" aria-label="업종 필터"></div>
 
-      <div class="fr-count" id="frCount"></div>
-      <div class="fr-grid" id="frGrid"></div>
+      <div class="fr-navrow">
+        <div class="fr-count" id="frCount"></div>
+        <div class="fr-navright">
+          <span class="guide-counter" id="frCounter">1 / 1</span>
+          <span class="guide-hint">좌우로 넘겨 보세요</span>
+          <div class="nav-btns">
+            <button type="button" class="nav-btn" id="frPrev" aria-label="이전 프랜차이즈">‹</button>
+            <button type="button" class="nav-btn" id="frNext" aria-label="다음 프랜차이즈">›</button>
+          </div>
+        </div>
+      </div>
+      <div class="fr-track" id="frGrid"></div>
 
       <div class="fr-tail"></div>
     </div>
@@ -4188,7 +4429,65 @@ window.GUIDE_DATA = {
     updateGuideNav();
   }
 
-  // --- 신상·최신 주류 가로 스크롤 ---
+  // --- 공통 카탈로그 캐러셀(카드 1건씩 좌우 넘김: 스와이프 + ‹ › + n / N) ---
+  function setupCatalogCarousel(track, prev, next, counter, itemSelector) {
+    if (!track) return null;
+    function items() {
+      return Array.prototype.slice.call(track.querySelectorAll(itemSelector));
+    }
+    function step() {
+      var it = items();
+      if (!it.length) return 0;
+      var cs = window.getComputedStyle(track);
+      var g = parseFloat(cs.columnGap || cs.gap);
+      if (isNaN(g)) g = 0;
+      return it[0].getBoundingClientRect().width + g;
+    }
+    function index() {
+      var it = items();
+      if (!it.length) return 0;
+      var st = step();
+      if (!st) return 0;
+      var i = Math.round(track.scrollLeft / st);
+      return Math.max(0, Math.min(it.length - 1, i));
+    }
+    function update() {
+      var it = items();
+      if (counter) counter.textContent = it.length ? (index() + 1) + " / " + it.length : "0 / 0";
+      var maxLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (prev) prev.disabled = !it.length || track.scrollLeft <= 1;
+      if (next) next.disabled = !it.length || track.scrollLeft >= maxLeft - 1;
+    }
+    function goTo(i) {
+      var it = items();
+      if (!it.length) return;
+      i = Math.max(0, Math.min(it.length - 1, i));
+      var cs = window.getComputedStyle(track);
+      var padLeft = parseFloat(cs.paddingLeft) || 0;
+      var left = it[i].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - padLeft;
+      try {
+        track.scrollTo({ left: Math.round(left), behavior: "smooth" });
+      } catch (err) {
+        track.scrollLeft = Math.round(left);
+      }
+    }
+    function reset() {
+      track.scrollLeft = 0;
+      update();
+    }
+    if (prev) prev.addEventListener("click", function () { goTo(index() - 1); });
+    if (next) next.addEventListener("click", function () { goTo(index() + 1); });
+    var raf = null;
+    track.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () { raf = null; update(); });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    return { update: update, goTo: goTo, index: index, reset: reset };
+  }
+
+  // --- 신상·최신 주류 가로 슬라이드 ---
   var liquors = Array.isArray(data.newLiquors) ? data.newLiquors : [];
   var trackEl = document.getElementById("liquorTrack");
   var prevBtn = document.getElementById("liquorPrev");
@@ -4224,25 +4523,20 @@ window.GUIDE_DATA = {
     }).join("");
   }
 
-  if (prevBtn && trackEl) {
-    prevBtn.addEventListener("click", function () {
-      trackEl.scrollBy({ left: -340, behavior: "smooth" });
-    });
-  }
-  if (nextBtn && trackEl) {
-    nextBtn.addEventListener("click", function () {
-      trackEl.scrollBy({ left: 340, behavior: "smooth" });
-    });
-  }
-
   renderLiquors();
+
+  var liquorNav = document.getElementById("liquorNav");
+  if (liquorNav) liquorNav.hidden = !liquors.length;
+  if (liquors.length) {
+    setupCatalogCarousel(trackEl, prevBtn, nextBtn, document.getElementById("liquorCounter"), ".liquor-card");
+  }
 
   // --- 추천 주류 라인업 ---
   var recGrid = document.getElementById("recGrid");
   var recs = Array.isArray(data.recommendedLiquors) ? data.recommendedLiquors : [];
   if (recGrid) {
     if (recs.length === 0) {
-      recGrid.innerHTML = '<div class="empty" style="grid-column:1/-1;margin:0;">주상돈 상무님이 직접 선별해 올리시는 추천 주류가 이곳에 표시됩니다.</div>';
+      recGrid.innerHTML = '<div class="empty" style="margin:0;">주상돈 상무님이 직접 선별해 올리시는 추천 주류가 이곳에 표시됩니다.</div>';
     } else {
       recGrid.innerHTML = recs.map(function (r) {
         var specsHtml = (r.specs || []).map(function (sp) {
@@ -4286,6 +4580,24 @@ window.GUIDE_DATA = {
         });
       });
     }
+    var recNav = document.getElementById("recNav");
+    if (recNav) recNav.hidden = recs.length === 0;
+    recGrid.classList.toggle("is-single", recs.length <= 1);
+    if (recs.length) {
+      setupCatalogCarousel(recGrid, document.getElementById("recPrev"), document.getElementById("recNext"), document.getElementById("recCounter"), ".rec-card");
+    }
+  }
+
+  // --- 🎯 MZ세대를 위한 영업 전략 좌우 슬라이드(정적 카드 3장) ---
+  var mzTrack = document.getElementById("mzStrategyList");
+  if (mzTrack) {
+    setupCatalogCarousel(
+      mzTrack,
+      document.getElementById("mzPrev"),
+      document.getElementById("mzNext"),
+      document.getElementById("mzCounter"),
+      ".mz-card"
+    );
   }
 
   // --- 상단 공유 버튼 (브라우저: OS 공유 시트 / 카톡 인앱: 주소 자동 복사+외부 브라우저 열기 / 미니앱: 웹 주소 이동) ---
@@ -4319,7 +4631,7 @@ window.GUIDE_DATA = {
       if (navigator.share) {
         e.preventDefault();
         navigator.share({
-          title: "주류 소비 증대 매장 실전 가이드 · 주류해결사",
+          title: "동림주류 사장님 라운지 · 주류해결사",
           url: PUBLIC_URL
         }).catch(function () {});
         return;
@@ -4494,6 +4806,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   var zoomInBtn = document.getElementById("caZoomIn");
   var zoomOutBtn = document.getElementById("caZoomOut");
   var zoomAllBtn = document.getElementById("caZoomAll");
+  var dnavEl = document.getElementById("caDNav");
+  var dCounterEl = document.getElementById("caDCounter");
+  var dPrevBtn = document.getElementById("caPrev");
+  var dNextBtn = document.getElementById("caNext");
   if (!svg || !pinsG) return;
 
   var detailBlocks = detailBox ? detailBox.querySelectorAll(".ca-detail") : [];
@@ -4703,6 +5019,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     if (!list.length) html = '<div class="ca-noresult">검색 결과가 없어요. 다른 상권명·구군으로 검색해 보세요.</div>';
     chipsEl.innerHTML = html;
     if (chipsLabel) chipsLabel.textContent = (state.tab === "전체" ? "전체" : state.tab) + " 상권 " + list.length + "곳";
+    updateDetailNav();
   }
 
   function markChips() {
@@ -4713,9 +5030,45 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
 
   function clearSelection() {
     state.sel = null;
-    for (var k = 0; k < detailBlocks.length; k++) detailBlocks[k].classList.toggle("on", detailBlocks[k].getAttribute("data-area") === "");
+    for (var k = 0; k < detailBlocks.length; k++) {
+      detailBlocks[k].classList.remove("ca-in-next", "ca-in-prev");
+      detailBlocks[k].classList.toggle("on", detailBlocks[k].getAttribute("data-area") === "");
+    }
     markChips();
+    updateDetailNav();
     syncSizes();
+  }
+
+  /* ---------------- 상세 카드 좌우 넘김(상권 리스트 순서) ---------------- */
+  function orderListFor(id) {
+    var list = filtered();
+    for (var k = 0; k < list.length; k++) if (list[k].id === id) return { list: list, idx: k };
+    for (var j = 0; j < AREAS.length; j++) if (AREAS[j].id === id) return { list: AREAS, idx: j };
+    return { list: list, idx: -1 };
+  }
+
+  function updateDetailNav() {
+    if (!dnavEl) return;
+    if (!state.sel) { dnavEl.hidden = true; return; }
+    var pos = orderListFor(state.sel);
+    if (pos.idx === -1) { dnavEl.hidden = true; return; }
+    dnavEl.hidden = false;
+    if (dCounterEl) dCounterEl.textContent = (pos.idx + 1) + " / " + pos.list.length;
+    if (dPrevBtn) dPrevBtn.disabled = pos.idx <= 0;
+    if (dNextBtn) dNextBtn.disabled = pos.idx >= pos.list.length - 1;
+  }
+
+  function stepArea(dir) {
+    if (!state.sel) {
+      var first = filtered()[0] || AREAS[0];
+      if (first) selectArea(first.id, { dir: dir });
+      return;
+    }
+    var pos = orderListFor(state.sel);
+    if (pos.idx === -1) return;
+    var n = pos.idx + dir;
+    if (n < 0 || n >= pos.list.length) return;
+    selectArea(pos.list[n].id, { scroll: false, dir: dir });
   }
 
   function revealDetail() {
@@ -4732,7 +5085,14 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     opts = opts || {};
     state.sel = id;
     for (var k = 0; k < detailBlocks.length; k++) {
-      detailBlocks[k].classList.toggle("on", detailBlocks[k].getAttribute("data-area") === id);
+      var blk = detailBlocks[k];
+      var on = blk.getAttribute("data-area") === id;
+      blk.classList.remove("ca-in-next", "ca-in-prev");
+      blk.classList.toggle("on", on);
+      if (on && opts.dir) {
+        void blk.offsetWidth; // 애니메이션 재생을 위한 레이아웃 읽기
+        blk.classList.add(opts.dir > 0 ? "ca-in-next" : "ca-in-prev");
+      }
     }
     if (state.tab !== "전체" && state.tab !== a.region) {
       state.tab = "전체";
@@ -4741,6 +5101,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     markChips();
     focusArea(a, opts.zoom || 3.4);
+    updateDetailNav();
     if (opts.scroll !== false) revealDetail();
   }
 
@@ -4847,6 +5208,29 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     zoomToPoint(curZoom() / 1.7, state.view.x + state.view.w / 2, state.view.y + state.view.h / 2);
   });
   if (zoomAllBtn) zoomAllBtn.addEventListener("click", function () { setView(viewForTab()); });
+
+  /* ---------------- 상세 카드 ‹ › 버튼·좌우 스와이프 ---------------- */
+  if (dPrevBtn) dPrevBtn.addEventListener("click", function () { stepArea(-1); });
+  if (dNextBtn) dNextBtn.addEventListener("click", function () { stepArea(1); });
+  if (detailBox) {
+    var swX = 0, swY = 0, swOn = false;
+    detailBox.addEventListener("touchstart", function (e) {
+      if (!state.sel || !e.touches || e.touches.length !== 1) { swOn = false; return; }
+      swOn = true;
+      swX = e.touches[0].clientX;
+      swY = e.touches[0].clientY;
+    }, { passive: true });
+    detailBox.addEventListener("touchend", function (e) {
+      if (!swOn || !e.changedTouches || !e.changedTouches.length) return;
+      swOn = false;
+      var dx = e.changedTouches[0].clientX - swX;
+      var dy = e.changedTouches[0].clientY - swY;
+      if (Math.abs(dx) < 48) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      stepArea(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    detailBox.addEventListener("touchcancel", function () { swOn = false; }, { passive: true });
+  }
 
   /* ---------------- 내 위치 주변 상권 찾기 ---------------- */
   function haversine(aLat, aLng, bLat, bLng) {
@@ -5092,6 +5476,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var countEl = document.getElementById("frCount");
     var tabs = document.getElementById("frTabs");
     var openBtn = document.getElementById("frOpenBtn");
+    var frPrevBtn = document.getElementById("frPrev");
+    var frNextBtn = document.getElementById("frNext");
+    var frCounterEl = document.getElementById("frCounter");
     var curCat = "전체";
     var lastFocus = null;
 
@@ -5150,6 +5537,47 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         "</div></article>";
     }
 
+    /* 프랜차이즈 카드 1건씩 좌우로 넘겨 보기(캐러셀) */
+    function frItems() {
+      return Array.prototype.slice.call(grid.querySelectorAll(".fr-card"));
+    }
+    function frStep() {
+      var it = frItems();
+      if (!it.length) return 0;
+      var cs = window.getComputedStyle(grid);
+      var g = parseFloat(cs.columnGap || cs.gap);
+      if (isNaN(g)) g = 0;
+      return it[0].getBoundingClientRect().width + g;
+    }
+    function frIndex() {
+      var it = frItems();
+      if (!it.length) return 0;
+      var st = frStep();
+      if (!st) return 0;
+      var i = Math.round(grid.scrollLeft / st);
+      return Math.max(0, Math.min(it.length - 1, i));
+    }
+    function updateFrNav() {
+      var it = frItems();
+      if (frCounterEl) frCounterEl.textContent = it.length ? (frIndex() + 1) + " / " + it.length : "0 / 0";
+      var maxLeft = Math.max(0, grid.scrollWidth - grid.clientWidth);
+      if (frPrevBtn) frPrevBtn.disabled = !it.length || grid.scrollLeft <= 1;
+      if (frNextBtn) frNextBtn.disabled = !it.length || grid.scrollLeft >= maxLeft - 1;
+    }
+    function goToFr(i) {
+      var it = frItems();
+      if (!it.length) return;
+      i = Math.max(0, Math.min(it.length - 1, i));
+      var cs = window.getComputedStyle(grid);
+      var padLeft = parseFloat(cs.paddingLeft) || 0;
+      var left = it[i].getBoundingClientRect().left - grid.getBoundingClientRect().left + grid.scrollLeft - padLeft;
+      try {
+        grid.scrollTo({ left: Math.round(left), behavior: "smooth" });
+      } catch (err) {
+        grid.scrollLeft = Math.round(left);
+      }
+    }
+
     function render() {
       var list = [];
       for (var i = 0; i < FR_BRANDS.length; i++) {
@@ -5158,6 +5586,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var html = "";
       for (var k = 0; k < list.length; k++) html += cardHTML(list[k]);
       grid.innerHTML = html;
+      grid.classList.toggle("is-single", list.length <= 1);
+      grid.scrollLeft = 0;
+      updateFrNav();
       countEl.textContent = (curCat === "전체" ? "전체 " : curCat + " ") + list.length + "개 브랜드";
       var btns = tabs.querySelectorAll(".fr-tab");
       for (var t = 0; t < btns.length; t++) {
@@ -5175,6 +5606,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       win.setAttribute("aria-hidden", "false");
       document.documentElement.classList.add("fr-open");
       win.scrollTop = 0;
+      updateFrNav();
       var c = document.getElementById("frCloseBtn");
       if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
     }
@@ -5211,6 +5643,15 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       render();
       win.scrollTop = 0;
     });
+
+    if (frPrevBtn) frPrevBtn.addEventListener("click", function () { goToFr(frIndex() - 1); });
+    if (frNextBtn) frNextBtn.addEventListener("click", function () { goToFr(frIndex() + 1); });
+    var frRaf = null;
+    grid.addEventListener("scroll", function () {
+      if (frRaf) return;
+      frRaf = window.requestAnimationFrame(function () { frRaf = null; updateFrNav(); });
+    }, { passive: true });
+    window.addEventListener("resize", updateFrNav);
 
     document.getElementById("frCloseBtn").addEventListener("click", requestClose);
     document.getElementById("frBackBtn").addEventListener("click", requestClose);
