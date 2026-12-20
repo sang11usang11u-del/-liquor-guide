@@ -9,10 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_preview.jpg?v=6" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v2.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v2.jpg" />
   <style>
     :root {
       --bg: #111214;
@@ -2152,7 +2154,7 @@
       .ca-detail.on.ca-in-next, .ca-detail.on.ca-in-prev { animation: none; }
     }
 
-    /* ── 🛠️ 매장 운영 실전 도구함 (홈 2칸 + 전용 창 공통) ──────── */
+    /* ── 🛠️ 매장 운영 실전 도구함 (홈 3칸 + 전용 창 공통) ──────── */
     .hero-tools {
       margin-top: 12px;
       padding: 12px 11px 11px;
@@ -2173,7 +2175,7 @@
     }
     .tool-tiles {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
     }
     .tool-tile {
@@ -3641,6 +3643,121 @@
     .ln-lb-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
     .ln-lb-desc { margin: 10px 2px 0; font-size: 14px; line-height: 1.62; color: #cfd4de; word-break: keep-all; }
     .ln-lb-hint { margin: 10px 2px 0; font-size: 11.5px; color: #8d95a5; }
+
+    /* ── 🔍 내 매장 네이버 순위 확인 ─────────────────────────── */
+    .pr-req {
+      display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #ffb4b4; font-size: 10.5px; font-weight: 800; vertical-align: middle; letter-spacing: -0.01em;
+    }
+    .pr-fields { display: grid; gap: 10px; }
+    .pr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .pr-chip {
+      min-height: 42px; padding: 7px 12px; border-radius: 999px;
+      border: 1.5px solid rgba(245, 183, 39, 0.45); background: rgba(245, 183, 39, 0.08);
+      color: #ffe9bd; font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25;
+      cursor: pointer; -webkit-tap-highlight-color: transparent; word-break: keep-all;
+    }
+    .pr-chip:active { transform: translateY(1px); }
+    .pr-chip:hover { background: rgba(245, 183, 39, 0.16); }
+    .pr-status { margin: 0 2px 11px; font-size: 13px; line-height: 1.55; font-weight: 700; color: #c9cedb; word-break: keep-all; }
+    .pr-status:empty { display: none; }
+    .pr-status.load { color: #ffe1a3; }
+    .pr-status.err {
+      padding: 11px 12px; border-radius: 12px; background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45); color: #ffd7d7;
+    }
+    #prResult[hidden] { display: none; }
+    .pr-summary { margin: 0 2px 10px; font-size: 12.5px; line-height: 1.55; color: #c9cedb; word-break: keep-all; }
+    .pr-summary b { color: #ffe1a3; font-weight: 900; }
+    .pr-target {
+      position: relative; margin-bottom: 12px; padding: 14px 14px 13px; border-radius: 16px;
+      background: linear-gradient(155deg, rgba(245, 183, 39, 0.2), rgba(30, 30, 30, 0.96) 62%);
+      border: 1.5px solid rgba(245, 183, 39, 0.66);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+      min-width: 0;
+    }
+    .pr-target.pr-target-miss {
+      background: linear-gradient(155deg, rgba(239, 68, 68, 0.15), rgba(30, 30, 30, 0.96) 62%);
+      border-color: rgba(239, 68, 68, 0.52);
+    }
+    .pr-target-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pr-target-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #f3ca74, #e5a93c); color: #17130c;
+      font-size: 11.5px; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .pr-target-when { font-size: 11.5px; font-weight: 700; color: #c9cedb; }
+    .pr-target-rank { margin-top: 10px; font-size: 19px; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1.2; }
+    .pr-target-rank b { font-size: 38px; color: #ffd166; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .pr-target-rank.miss { font-size: 25px; color: #ffb4b4; margin-top: 12px; }
+    .pr-target-sub { margin-top: 4px; font-size: 13px; font-weight: 700; line-height: 1.5; color: #ffe9bd; word-break: keep-all; }
+    .pr-target-name { margin-top: 9px; font-size: 17px; font-weight: 900; color: #fff; letter-spacing: -0.02em; word-break: keep-all; }
+    .pr-target-name span { margin-left: 5px; font-size: 12.5px; font-weight: 700; color: #c9cedb; }
+    .pr-target-addr { margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: #c9cedb; word-break: keep-all; overflow-wrap: anywhere; }
+    .pr-target-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .pr-tstat {
+      display: inline-flex; align-items: baseline; gap: 4px; padding: 8px 10px; border-radius: 11px;
+      background: rgba(15, 17, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px; font-weight: 700; color: #c9cedb; white-space: nowrap;
+    }
+    .pr-tstat b { font-size: 16px; font-weight: 900; color: #ffd166; font-variant-numeric: tabular-nums; }
+    .pr-tstat b.pr-wait { font-size: 11.5px; font-weight: 700; color: #ffe1a3; }
+    .pr-tstat b.pr-none, .pr-rev b.pr-none { color: #c9cedb; }
+    .pr-tstat b.pr-fail { font-size: 11.5px; font-weight: 700; color: #ff9c9c; }
+    .pr-target-tip { margin-top: 9px; font-size: 12.5px; line-height: 1.55; color: #c9cedb; word-break: keep-all; }
+    .pr-board { padding-bottom: 14px; }
+    .pr-board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pr-board-head .tool-card-title { margin-bottom: 8px; }
+    .pr-list { display: grid; gap: 0; }
+    .pr-row {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 11px 2px 10px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+    .pr-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .pr-row[hidden] { display: none; }
+    .pr-row.is-me {
+      margin: 4px -6px; padding-left: 8px; padding-right: 8px;
+      border-radius: 12px; background: rgba(245, 183, 39, 0.11);
+      border-top: 1px solid rgba(245, 183, 39, 0.34); border-bottom: 1px solid rgba(245, 183, 39, 0.34);
+    }
+    .pr-rank {
+      flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px;
+      border-radius: 9px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13.5px; font-weight: 900; color: #e6e8ee; font-variant-numeric: tabular-nums;
+    }
+    .pr-rank.top { background: linear-gradient(135deg, #f3ca74, #e5a93c); border-color: transparent; color: #17130c; }
+    .pr-main { flex: 1 1 auto; min-width: 0; }
+    .pr-name { font-size: 14.5px; font-weight: 900; color: #fff; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+    .pr-me-tag {
+      display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px;
+      background: #e5a93c; color: #17130c; font-size: 10.5px; font-weight: 900; vertical-align: 1px; letter-spacing: -0.01em;
+    }
+    .pr-cat { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: #ffe1a3; }
+    .pr-addr { margin-top: 2px; font-size: 12px; line-height: 1.5; color: #b8bdc9; word-break: keep-all; overflow-wrap: anywhere; }
+    .pr-revs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
+    .pr-rev {
+      display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 8px; border-radius: 999px;
+      background: rgba(15, 17, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px; font-weight: 700; color: #c9cedb; white-space: nowrap;
+    }
+    .pr-rev b { font-size: 12.5px; font-weight: 900; color: #ffd166; font-variant-numeric: tabular-nums; }
+    .pr-rev b.pr-wait { font-size: 11.5px; font-weight: 700; color: #ffe1a3; }
+    .pr-rev b.pr-fail { font-size: 11.5px; font-weight: 700; color: #ff9c9c; }
+    .pr-expand { margin: 10px 0 0; }
+    .pr-more { margin: 0 0 12px; }
+    .pr-expand[hidden], .pr-more[hidden] { display: none; }
+    .tool-cta[disabled] { opacity: 0.72; cursor: progress; }
+    .pr-note {
+      margin: 2px 2px 12px; padding: 10px 11px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px; line-height: 1.55; color: #9aa1af; word-break: keep-all;
+    }
+    @media (max-width: 360px) {
+      .pr-target-rank b { font-size: 33px; }
+      .pr-target-rank.miss { font-size: 22px; }
+      .pr-tstat { padding: 7px 8px; font-size: 11.5px; }
+    }
   </style>
 </head>
 <body>
@@ -3697,6 +3814,11 @@
               <span class="tt-ic" aria-hidden="true">📣</span>
               <span class="tt-l1">홍보진단</span>
               <span class="tt-l2">&amp; 문구생성</span>
+            </button>
+            <button type="button" class="tool-tile" data-open="place-rank" aria-label="내 매장 네이버 순위 확인">
+              <span class="tt-ic" aria-hidden="true">🔍</span>
+              <span class="tt-l1">내 매장</span>
+              <span class="tt-l2">순위 확인</span>
             </button>
           </div>
         </section>
@@ -4659,6 +4781,39 @@
         </div>
         <div class="tool-hint" id="pgHint">가게 정보를 채우고 ✨ 문구 만들기를 누르면 선택한 종류의 문구가 만들어집니다.</div>
       </div>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-place-rank" data-view="place-rank" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">🔍 내 매장 네이버 순위 확인</span>
+    </div>
+    <div class="view-body tool-body" id="place-rank">
+      <div class="tool-head">
+        <h2>🔍 내 매장 네이버 순위 확인</h2>
+        <p>손님이 네이버 지도에 검색할 키워드를 넣으면 우리 매장이 몇 위에 뜨는지 실시간으로 알려 드립니다. 매장 이름을 함께 넣으면 내 매장 순위를 맨 위에 강조해 드려요.</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-title">검색 조건 <small>키워드는 60자 이내</small></div>
+        <div class="pr-fields">
+          <label class="tool-field" for="prQuery"><span>검색 키워드 <span class="pr-req">필수</span></span>
+            <input class="tool-input" id="prQuery" type="search" placeholder="예: 마산 주류도매, 창원 가포동 맛집" autocomplete="off" enterkeyhint="search" maxlength="60" />
+          </label>
+          <label class="tool-field" for="prName"><span>내 매장 이름 (선택)</span>
+            <input class="tool-input" id="prName" type="text" placeholder="예: 동림주류 — 비워두면 전체 상위 목록만" autocomplete="off" maxlength="40" />
+          </label>
+        </div>
+        <div class="pr-chips" role="group" aria-label="빠른 테스트">
+          <button type="button" class="pr-chip" data-pr-quick="마산 주류도매|동림주류">마산 주류도매 / 동림주류</button>
+          <button type="button" class="pr-chip" data-pr-quick="창원 가포동 맛집|">창원 가포동 맛집</button>
+        </div>
+      </div>
+      <button type="button" class="tool-cta" id="prSearchBtn">🔍 실시간 순위 조회하기</button>
+      <div class="pr-status" id="prStatus" role="status" aria-live="polite"></div>
+      <div id="prResult" hidden></div>
+      <div class="pr-note">※ 네이버 지도 모바일 검색 정확도순(최대 75위) 기준입니다. 저장수는 네이버 정책상 외부 공개가 제한되어 방문자·블로그 리뷰 수를 제공합니다.</div>
+      <button type="button" class="tool-cta tool-cta-sub" data-open="promo-tool">📣 홍보진단 &amp; 문구생성으로 순위 올리기</button>
     </div>
   </section>
 
@@ -7723,7 +7878,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "benefit-mall": "#benefit-mall",
       "liquor-lineup": "#liquor-lineup",
       "sales-upgrade": "#sales-upgrade",
-      "beer-manager": "#beer-manager"
+      "beer-manager": "#beer-manager",
+      "place-rank": "#place-rank"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -7740,9 +7896,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "benefit-mall": document.getElementById("view-benefit-mall"),
       "liquor-lineup": document.getElementById("view-liquor-lineup"),
       "sales-upgrade": document.getElementById("view-sales-upgrade"),
-      "beer-manager": document.getElementById("view-beer-manager")
+      "beer-manager": document.getElementById("view-beer-manager"),
+      "place-rank": document.getElementById("view-place-rank")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "promo-tool", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
@@ -8129,7 +8286,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 🛠️ 매장 운영 실전 도구함 2종 (수익·원가·손익분기 계산기 / 무료 매장 홍보진단·AI 문구 비서) */
+  /* 🛠️ 매장 운영 실전 도구함 3종 (수익·원가·손익분기 계산기 / 무료 매장 홍보진단·AI 문구 비서 / 내 매장 네이버 순위 확인) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function num(id) {
@@ -8864,6 +9021,437 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     calcGlass();
     calcBottle();
     calcBep();
+  })();
+  </script>
+
+  <script>
+  /* 🔍 내 매장 네이버 순위 확인 (Vercel 무료 중계 서버 실시간 조회) */
+  (function () {
+    var API = "https://donglim-liquor-guide.vercel.app";
+    var $ = function (id) { return document.getElementById(id); };
+    var state = {
+      seq: 0,
+      query: "",
+      name: "",
+      items: [],
+      totalCount: 0,
+      returned: 0,
+      searchedAt: "",
+      target: null,
+      details: {},
+      loadingIds: {},
+      visibleLimit: 10,
+      moreClicked: false,
+      loadingMore: false,
+      searching: false
+    };
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function normName(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+    function fmtNum(n) {
+      if (typeof n !== "number" || !isFinite(n)) return null;
+      try { return n.toLocaleString("ko-KR"); } catch (e) { return String(n); }
+    }
+    function fmtClock(iso) {
+      try {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        var h = d.getHours(), m = d.getMinutes();
+        return (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + ":" + (m < 10 ? "0" + m : m);
+      } catch (e) { return ""; }
+    }
+
+    function setStatus(msg, type) {
+      var el = $("prStatus");
+      if (!el) return;
+      el.textContent = msg || "";
+      el.className = "pr-status" + (type ? " " + type : "");
+    }
+    function setBtnLoading(on) {
+      var btn = $("prSearchBtn");
+      if (!btn) return;
+      btn.disabled = !!on;
+      btn.textContent = on ? "🔎 네이버 지도에서 확인 중…" : "🔍 실시간 순위 조회하기";
+    }
+
+    function errorMsg(err, kind) {
+      var code = (err && err.message) || "";
+      if (err && err.name === "AbortError") return "응답이 늦어 조회를 멈췄어요. 잠시 후 다시 시도해 주세요.";
+      if (code === "query_required_or_too_long") return "검색 키워드는 60자 이내로 입력해 주세요.";
+      if (code === "naver_failed") return "네이버 지도 응답이 잠시 지연되고 있어요. 잠시 후 다시 시도해 주세요.";
+      if (code === "id_required") return "매장 정보를 확인하지 못했어요. 다시 조회해 주세요.";
+      if (err && err.name === "TypeError") return "실시간 조회 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 잠시 후 다시 시도해 주세요.";
+      return kind === "place"
+        ? "리뷰 정보를 불러오지 못했어요. 잠시 후 버튼을 다시 눌러 주세요."
+        : "순위를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+    }
+
+    function fetchJSON(url, timeoutMs) {
+      var opts = { cache: "no-store", headers: { "Accept": "application/json" } };
+      var ctrl = null, timer = null;
+      if (typeof AbortController !== "undefined") {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs || 20000);
+      }
+      return fetch(url, opts).then(function (res) {
+        return res.text().then(function (txt) {
+          var data = null;
+          try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+          if (!res.ok) {
+            var err = new Error((data && data.error) || ("http_" + res.status));
+            err.status = res.status; err.data = data;
+            throw err;
+          }
+          if (!data || data.ok === false) {
+            var err2 = new Error((data && data.error) || "bad_response");
+            err2.data = data;
+            throw err2;
+          }
+          return data;
+        });
+      }).catch(function (err) {
+        throw err;
+      }).then(function (data) {
+        if (timer) clearTimeout(timer);
+        return data;
+      }, function (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      });
+    }
+
+    function findTarget(items, name) {
+      if (!name) return null;
+      var n = normName(name);
+      if (!n) return null;
+      var i, it;
+      for (i = 0; i < items.length; i++) if (normName(items[i].name) === n) return items[i];
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        var inn = normName(it.name);
+        if (inn && (inn.indexOf(n) !== -1 || (n.length >= 2 && inn.length >= 2 && n.indexOf(inn) !== -1))) return it;
+      }
+      return null;
+    }
+
+    function rowHtml(it) {
+      var isMe = !!(state.target && state.target.id === it.id);
+      var hiddenAttr = it.rank > state.visibleLimit ? " hidden" : "";
+      return '<div class="pr-row' + (isMe ? " is-me" : "") + '" data-pr-row="' + esc(it.id) + '" data-pr-rank="' + esc(it.rank) + '"' + hiddenAttr + '>' +
+        '<div class="pr-rank' + (it.rank <= 3 ? " top" : "") + '">' + esc(it.rank) + "</div>" +
+        '<div class="pr-main">' +
+          '<div class="pr-name">' + esc(it.name) + (isMe ? '<span class="pr-me-tag">내 매장</span>' : "") + "</div>" +
+          '<div class="pr-cat">' + esc(it.category || "카테고리 정보 없음") + "</div>" +
+          '<div class="pr-addr">' + esc(it.roadAddress || it.address || "주소 정보 없음") + "</div>" +
+          '<div class="pr-revs">' +
+            '<span class="pr-rev">방문자 리뷰 <b data-pr-vis="' + esc(it.id) + '">–</b></span>' +
+            '<span class="pr-rev">블로그 리뷰 <b data-pr-blog="' + esc(it.id) + '">–</b></span>' +
+            '<span class="pr-rev">평점 <b data-pr-rate="' + esc(it.id) + '">–</b></span>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }
+
+    function targetHtml() {
+      var t = state.target, clock = fmtClock(state.searchedAt);
+      var when = "실시간 조회" + (clock ? " · " + clock : "");
+      var total = fmtNum(state.totalCount) || String(state.totalCount || 0);
+      if (!t) {
+        if (!state.name) return "";
+        return '<div class="pr-target pr-target-miss">' +
+          '<div class="pr-target-top"><span class="pr-target-badge">내 매장 순위</span><span class="pr-target-when">' + esc(when) + "</span></div>" +
+          '<div class="pr-target-rank miss">75위 내 미노출</div>' +
+          '<div class="pr-target-sub">‘' + esc(state.query) + "’ 검색 결과 상위 " + esc(state.returned) + "곳 안에 ‘" + esc(state.name) + "’ 매장이 없습니다.</div>" +
+          '<div class="pr-target-tip">매장 이름을 정확히 입력했는지 확인하거나, 손님이 실제로 검색할 다른 키워드로 다시 조회해 보세요.</div>' +
+        "</div>";
+      }
+      return '<div class="pr-target">' +
+        '<div class="pr-target-top"><span class="pr-target-badge">내 매장 순위</span><span class="pr-target-when">' + esc(when) + "</span></div>" +
+        '<div class="pr-target-rank">🏆 <b>' + esc(t.rank) + "</b>위</div>" +
+        '<div class="pr-target-sub">‘' + esc(state.query) + "’ 검색 결과 전체 " + esc(total) + "곳 중 " + esc(t.rank) + "위</div>" +
+        '<div class="pr-target-name">' + esc(t.name) + "<span>" + esc(t.category || "") + "</span></div>" +
+        '<div class="pr-target-addr">' + esc(t.roadAddress || t.address || "주소 정보 없음") + "</div>" +
+        '<div class="pr-target-stats">' +
+          '<div class="pr-tstat">방문자(영수증) 리뷰 <b data-pr-stat="vis">확인 중…</b></div>' +
+          '<div class="pr-tstat">블로그 리뷰 <b data-pr-stat="blog">확인 중…</b></div>' +
+          '<div class="pr-tstat">평점 <b data-pr-stat="rate">확인 중…</b></div>' +
+        "</div>" +
+      "</div>";
+    }
+
+    function setAll(sel, text, cls) {
+      var els = document.querySelectorAll(sel);
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = text;
+        els[i].className = cls || "";
+      }
+    }
+
+    function applyDetail(p) {
+      if (!p || !p.id) return;
+      var id = String(p.id);
+      var vis = fmtNum(p.visitorReviewsTotal);
+      var blog = fmtNum(p.cafeBlogReviewsTotal);
+      var rate = (typeof p.avgRating === "number" && isFinite(p.avgRating)) ? Number(p.avgRating).toFixed(1) : null;
+      setAll('[data-pr-vis="' + id + '"]', vis === null ? "–" : vis, vis === null ? "pr-none" : "");
+      setAll('[data-pr-blog="' + id + '"]', blog === null ? "–" : blog, blog === null ? "pr-none" : "");
+      setAll('[data-pr-rate="' + id + '"]', rate === null ? "–" : rate, rate === null ? "pr-none" : "");
+      if (state.target && state.target.id === id) {
+        setAll('[data-pr-stat="vis"]', vis === null ? "–" : vis, vis === null ? "pr-none" : "");
+        setAll('[data-pr-stat="blog"]', blog === null ? "–" : blog, blog === null ? "pr-none" : "");
+        setAll('[data-pr-stat="rate"]', rate === null ? "–" : rate, rate === null ? "pr-none" : "");
+      }
+    }
+
+    function markPending(ids) {
+      for (var i = 0; i < ids.length; i++) {
+        var id = String(ids[i]);
+        if (state.details[id]) continue;
+        var sels = ['[data-pr-vis="' + id + '"]', '[data-pr-blog="' + id + '"]', '[data-pr-rate="' + id + '"]'];
+        for (var s = 0; s < sels.length; s++) {
+          var els = document.querySelectorAll(sels[s]);
+          for (var k = 0; k < els.length; k++) { els[k].textContent = "확인 중…"; els[k].className = "pr-wait"; }
+        }
+        if (state.target && state.target.id === id) {
+          var stats = document.querySelectorAll("[data-pr-stat]");
+          for (var q = 0; q < stats.length; q++) { stats[q].textContent = "확인 중…"; stats[q].className = "pr-wait"; }
+        }
+      }
+    }
+
+    function markFailed(ids) {
+      for (var i = 0; i < ids.length; i++) {
+        var id = String(ids[i]);
+        if (state.details[id]) continue;
+        var sels = ['[data-pr-vis="' + id + '"]', '[data-pr-blog="' + id + '"]', '[data-pr-rate="' + id + '"]'];
+        for (var s = 0; s < sels.length; s++) {
+          var els = document.querySelectorAll(sels[s]);
+          for (var k = 0; k < els.length; k++) { els[k].textContent = "실패"; els[k].className = "pr-fail"; }
+        }
+        if (state.target && state.target.id === id) {
+          var stats = document.querySelectorAll("[data-pr-stat]");
+          for (var q = 0; q < stats.length; q++) { stats[q].textContent = "조회 실패"; stats[q].className = "pr-fail"; }
+        }
+      }
+    }
+
+    function pendingVisible() {
+      var out = [];
+      for (var i = 0; i < state.items.length; i++) {
+        var it = state.items[i];
+        if (it.rank > state.visibleLimit) continue;
+        if (state.details[it.id]) continue;
+        if (state.loadingIds[it.id]) continue;
+        out.push(it);
+      }
+      return out;
+    }
+
+    function updateMoreBtn() {
+      var btn = $("prMoreBtn");
+      if (!btn) return;
+      var pend = pendingVisible();
+      if (!pend.length) { btn.hidden = true; btn.disabled = false; return; }
+      btn.hidden = false;
+      if (state.loadingMore) { btn.disabled = true; btn.textContent = "리뷰 불러오는 중…"; return; }
+      btn.disabled = false;
+      var first = pend[0].rank;
+      if (!state.moreClicked || first <= 3) {
+        btn.textContent = first <= 3 ? "리뷰 다시 불러오기" : "상위 4~10위 리뷰 더 보기";
+      } else {
+        var chunk = pend.slice(0, 5);
+        btn.textContent = "다음 " + chunk[0].rank + "~" + chunk[chunk.length - 1].rank + "위 리뷰 더 보기";
+      }
+    }
+
+    function loadDetails(ids, seq, isMore) {
+      var uniq = [];
+      for (var u = 0; u < ids.length; u++) {
+        var sid = String(ids[u]);
+        if (sid && uniq.indexOf(sid) === -1) uniq.push(sid);
+      }
+      ids = uniq.slice(0, 5);
+      if (!ids.length) { updateMoreBtn(); return; }
+      for (var i = 0; i < ids.length; i++) state.loadingIds[ids[i]] = true;
+      if (isMore) state.loadingMore = true;
+      markPending(ids);
+      updateMoreBtn();
+      fetchJSON(API + "/place?ids=" + encodeURIComponent(ids.join(",")), 25000).then(function (data) {
+        if (seq !== state.seq) return;
+        var places = (data && data.places) || [];
+        var byId = {};
+        for (var j = 0; j < places.length; j++) if (places[j] && places[j].id) byId[String(places[j].id)] = places[j];
+        var failed = [];
+        for (var k = 0; k < ids.length; k++) {
+          var id = ids[k], p = byId[id];
+          delete state.loadingIds[id];
+          if (p && p.ok !== false && !p.error) { state.details[id] = p; applyDetail(p); }
+          else failed.push(id);
+        }
+        if (failed.length) markFailed(failed);
+        if (isMore) state.loadingMore = false;
+        if (failed.length) {
+          setStatus(isMore ? "추가 리뷰 일부를 불러오지 못했어요. 버튼을 다시 눌러 주세요." : "순위는 확인했어요. 상위 매장 리뷰 일부를 불러오지 못했어요. 버튼을 다시 눌러 주세요.", "err");
+        } else if (isMore) {
+          setStatus("", "");
+        }
+        updateMoreBtn();
+      }).catch(function (err) {
+        if (seq !== state.seq) return;
+        for (var m = 0; m < ids.length; m++) delete state.loadingIds[ids[m]];
+        if (isMore) state.loadingMore = false;
+        markFailed(ids);
+        setStatus(errorMsg(err, "place"), "err");
+        updateMoreBtn();
+      });
+    }
+
+    function renderResults() {
+      var box = $("prResult");
+      if (!box) return;
+      var total = fmtNum(state.totalCount) || String(state.totalCount || 0);
+      var returned = state.returned;
+      var shown = Math.min(state.visibleLimit, returned);
+      var rows = "";
+      for (var i = 0; i < state.items.length; i++) rows += rowHtml(state.items[i]);
+      var clock = fmtClock(state.searchedAt);
+      box.innerHTML =
+        '<div class="pr-summary">‘<b>' + esc(state.query) + "</b>’ 검색 결과 전체 <b>" + esc(total) + "곳</b>" +
+          " · 정확도순" + (clock ? " · " + esc(clock) + " 조회" : "") + "</div>" +
+        targetHtml() +
+        '<div class="tool-card pr-board">' +
+          '<div class="pr-board-head"><div class="tool-card-title">상위 매장 순위 <small id="prShown">상위 ' + esc(shown) + "곳 표시 중 · 검색 결과 " + esc(returned) + "곳</small></div></div>" +
+          '<div class="pr-list" id="prList">' + rows + "</div>" +
+          '<button type="button" class="tool-cta tool-cta-sub pr-expand" id="prExpandBtn"' + (returned > 10 ? "" : " hidden") + ">전체 75위까지 더 보기</button>" +
+        "</div>" +
+        '<button type="button" class="tool-cta tool-cta-sub pr-more" id="prMoreBtn" hidden>상위 4~10위 리뷰 더 보기</button>';
+      box.hidden = false;
+      for (var id in state.details) if (Object.prototype.hasOwnProperty.call(state.details, id)) applyDetail(state.details[id]);
+      updateMoreBtn();
+    }
+
+    function expandAll() {
+      state.visibleLimit = state.items.length;
+      var rows = document.querySelectorAll("#prList .pr-row");
+      for (var i = 0; i < rows.length; i++) rows[i].hidden = false;
+      var btn = $("prExpandBtn");
+      if (btn) btn.hidden = true;
+      var shown = $("prShown");
+      if (shown) shown.textContent = "전체 " + state.returned + "곳 표시 중";
+      updateMoreBtn();
+    }
+
+    function loadMoreDetails() {
+      if (state.loadingMore || state.searching) return;
+      var pend = pendingVisible();
+      if (!pend.length) return;
+      state.moreClicked = true;
+      var ids = [];
+      for (var i = 0; i < pend.length && ids.length < 5; i++) ids.push(pend[i].id);
+      loadDetails(ids, state.seq, true);
+    }
+
+    function doSearch() {
+      var qEl = $("prQuery"), nEl = $("prName");
+      var q = qEl ? qEl.value.replace(/\s+/g, " ").trim() : "";
+      var nm = nEl ? nEl.value.replace(/\s+/g, " ").trim() : "";
+      if (!q) {
+        setStatus("검색 키워드를 먼저 입력해 주세요. 예: 마산 주류도매", "err");
+        if (qEl) { try { qEl.focus(); } catch (e) {} }
+        return;
+      }
+      if (q.length > 60) { setStatus("검색 키워드는 60자 이내로 입력해 주세요.", "err"); return; }
+      if (state.searching) return;
+      state.seq++;
+      var seq = state.seq;
+      state.searching = true;
+      state.details = {}; state.loadingIds = {}; state.loadingMore = false; state.moreClicked = false;
+      state.visibleLimit = 10; state.items = []; state.target = null;
+      var box = $("prResult");
+      if (box) { box.hidden = true; box.innerHTML = ""; }
+      setBtnLoading(true);
+      setStatus("🔎 네이버 지도에서 ‘" + q + "’ 검색 결과를 확인하고 있어요…", "load");
+      fetchJSON(API + "/search?query=" + encodeURIComponent(q), 20000).then(function (data) {
+        if (seq !== state.seq) return;
+        state.searching = false;
+        setBtnLoading(false);
+        var raw = (data && data.items) || [];
+        var items = [];
+        for (var i = 0; i < raw.length; i++) {
+          var it = raw[i];
+          if (!it || !it.id || !/^\d{3,15}$/.test(String(it.id))) continue;
+          items.push({
+            rank: Number(it.rank) || i + 1,
+            id: String(it.id),
+            name: it.name || "(이름 없음)",
+            category: it.category || "",
+            roadAddress: it.roadAddress || "",
+            address: it.address || "",
+            tel: it.tel || ""
+          });
+        }
+        state.query = q; state.name = nm;
+        state.items = items;
+        state.totalCount = (typeof data.totalCount === "number" ? data.totalCount : items.length);
+        state.returned = items.length;
+        state.searchedAt = data.searchedAt || "";
+        state.target = findTarget(items, nm);
+        if (!items.length) {
+          setStatus("‘" + q + "’ 검색 결과가 없어요. 키워드를 조금 바꿔 다시 시도해 주세요.", "err");
+          return;
+        }
+        setStatus("", "");
+        renderResults();
+        var ids = [];
+        if (state.target) ids.push(state.target.id);
+        for (var k = 0; k < Math.min(3, items.length); k++) if (ids.indexOf(items[k].id) === -1) ids.push(items[k].id);
+        if (ids.length) loadDetails(ids, seq, false);
+      }).catch(function (err) {
+        if (seq !== state.seq) return;
+        state.searching = false;
+        setBtnLoading(false);
+        setStatus(errorMsg(err, "search"), "err");
+      });
+    }
+
+    var searchBtn = $("prSearchBtn");
+    if (searchBtn) searchBtn.addEventListener("click", doSearch);
+    var enterEls = ["prQuery", "prName"];
+    for (var ei = 0; ei < enterEls.length; ei++) {
+      (function (id) {
+        var el = $(id);
+        if (!el) return;
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); doSearch(); }
+        });
+      })(enterEls[ei]);
+    }
+    var quickChips = document.querySelectorAll(".pr-chip[data-pr-quick]");
+    for (var ci = 0; ci < quickChips.length; ci++) {
+      (function (chip) {
+        chip.addEventListener("click", function () {
+          var parts = String(chip.getAttribute("data-pr-quick") || "").split("|");
+          var qEl = $("prQuery"), nEl = $("prName");
+          if (qEl) qEl.value = parts[0] || "";
+          if (nEl) nEl.value = parts[1] || "";
+          doSearch();
+        });
+      })(quickChips[ci]);
+    }
+    var resultBox = $("prResult");
+    if (resultBox) {
+      resultBox.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("#prExpandBtn, #prMoreBtn") : null;
+        if (!t) return;
+        if (t.id === "prExpandBtn") expandAll();
+        else if (t.id === "prMoreBtn") loadMoreDetails();
+      });
+    }
   })();
   </script>
 
