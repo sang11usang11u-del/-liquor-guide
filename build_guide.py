@@ -184,6 +184,10 @@ def main():
         deploy_data = deploy_data.replace(f'"{img}"', f'"{RAW_BASE}{img}"')
         deploy_app = deploy_app.replace(f'"{img}"', f'"{RAW_BASE}{img}"')
 
+    lineup_path = ROOT / "lineup_data.js"
+    if lineup_path.exists():
+        lineup_js = lineup_path.read_text(encoding="utf-8")
+        deploy_html = deploy_html.replace('<script src="lineup_data.js"></script>', f"<script>\n{lineup_js}\n</script>")
     deploy_html = deploy_html.replace('<script src="data.js"></script>', f"<script>\n{deploy_data}\n</script>")
     deploy_html = deploy_html.replace('<script src="app.js"></script>', f"<script>\n{deploy_app}\n</script>")
     if deploy_area:
