@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/health", "destination": "/api/place-rank?action=health" },
+    { "source": "/search", "destination": "/api/place-rank?action=search" },
+    { "source": "/place", "destination": "/api/place-rank?action=place" },
+    { "source": "/check", "destination": "/api/place-rank?action=check" }
+  ]
+}
