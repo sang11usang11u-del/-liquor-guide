@@ -228,14 +228,6 @@
       height: auto;
       border-radius: 12px;
     }
-    .hero .hero-headline {
-      margin: 0 0 22px;
-      font-size: clamp(28px, 6vw, 44px);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-    }
-    .hero .hero-headline .hl { color: var(--gold); }
     .hero-lead {
       margin: 0 0 24px;
       font-size: 15px;
@@ -1592,29 +1584,8 @@
       line-height: 1.35;
       padding: 12px 6px;
     }
-    .home-footer {
-      margin-top: 0;
-      text-align: center;
-      padding: 20px 16px calc(26px + env(safe-area-inset-bottom));
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      border-top: 1px solid var(--line);
-      background: var(--bg);
-    }
-    .home-footer b { color: var(--cream); }
-    .home-tel {
-      display: inline-block;
-      margin-left: 6px;
-      color: var(--gold);
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .home-foot-note { margin-top: 2px; font-size: 12px; }
     @media (max-width: 759px) {
       .hero { padding: 34px 16px 24px; }
-      .hero .hero-headline { margin-bottom: 16px; }
       .hero-in { gap: 18px; }
       .hero-art { max-width: 340px; }
     }
@@ -2106,43 +2077,93 @@
     /* 해시 주소(#archive 등)로 바로 열 때 제목이 상단 바 아래로 가리지 않게 */
     #archive, #new-liquors, #recommended-liquors, #commercial-area, #namecard-share { scroll-margin-top: 78px; }
 
-    /* ── 🍶 동림주류 사장님 라운지 (메인 상단 대제목) ─────────────── */
+    /* ── 🍶 동림주류 사장님 라운지 (메인 상단 헤더 블록 · 2026-12-20 참고 이미지 구성) ── */
     .lounge-head {
       grid-column: 1 / -1;
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: stretch;
       min-width: 0;
-      margin: 0 0 2px;
+      margin: 0;
+      padding: clamp(20px, 5vw, 32px) clamp(18px, 4.5vw, 34px) clamp(18px, 4vw, 28px);
+      border-radius: 20px;
+      background:
+        radial-gradient(120% 150% at 100% 0%, rgba(245, 183, 39, 0.16), transparent 56%),
+        linear-gradient(158deg, #153352 0%, #102640 52%, #0b1c31 100%);
+      border: 1.5px solid rgba(245, 183, 39, 0.42);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 235, 190, 0.08);
+    }
+    .lounge-head::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(245, 183, 39, 0), #f5c453 50%, rgba(245, 183, 39, 0));
+      opacity: 0.85;
     }
     .lounge-title {
       margin: 0;
-      font-size: clamp(29px, 8vw, 52px);
+      font-size: clamp(24px, 6.4vw, 40px);
       font-weight: 900;
-      line-height: 1.12;
+      line-height: 1.14;
       letter-spacing: -0.035em;
-      color: #f8d47e;
+      color: #ffffff;
       word-break: keep-all;
-      text-shadow: 0 6px 24px rgba(229, 169, 60, 0.2);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
-    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-      .lounge-title {
-        background: linear-gradient(100deg, #fff4d2 0%, #f8d27a 34%, #e5a93c 68%, #f6cb6a 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-shadow: none;
-        filter: drop-shadow(0 6px 22px rgba(229, 169, 60, 0.22));
-      }
+    .lounge-sub {
+      margin: 12px 0 0;
+      font-size: clamp(15px, 3.9vw, 19px);
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+      color: #c9d7ea;
+      word-break: keep-all;
     }
-    .lounge-rule {
+    .lounge-divider {
       display: block;
-      width: min(210px, 52%);
-      height: 3px;
+      width: 100%;
+      height: 1.5px;
+      margin: 18px 0 16px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #f7c54f 0%, #e86f2c 62%, rgba(232, 111, 44, 0) 100%);
-      box-shadow: 0 0 12px rgba(245, 183, 39, 0.35);
+      background: linear-gradient(90deg, rgba(245, 183, 39, 0.7) 0%, rgba(148, 176, 212, 0.42) 42%, rgba(148, 176, 212, 0.28) 100%);
+    }
+    .lounge-sign {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+    .lounge-sign-text { min-width: 0; }
+    .lounge-owner {
+      font-size: clamp(17px, 4.5vw, 22px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      word-break: keep-all;
+    }
+    .lounge-role {
+      margin-top: 3px;
+      font-size: clamp(13px, 3.3vw, 15px);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: #9fb4cf;
+      word-break: keep-all;
+    }
+    .lounge-handshake {
+      flex: none;
+      width: clamp(38px, 10vw, 48px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(245, 183, 39, 0.28));
     }
 
     /* ── 카탈로그 공통 좌우 넘김 안내 막대 ───────────────────────── */
@@ -3034,80 +3055,9 @@
     @media (min-width: 760px) { .home-tile.tile-growth { font-size: 15.5px; } }
     .gm-card h2 { font-size: 18.5px; }
 
-    /* ── 🍶 2026-12-20 라운지 통합 업그레이드 (도구 6칸 · 운영 철학 박스 · 신규 전용 창) ── */
+    /* ── 🍶 2026-12-20 라운지 통합 업그레이드 (도구 6칸 · 신규 전용 창) ── */
     /* 계산기 탭이 3개일 때 마지막 홀수 탭은 한 줄 전체 사용 */
     #view-calc .tool-tabs .tool-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-    /* 홈 최하단 운영 철학 박스 (다크 네이비 + 골드) */
-    .lounge-philosophy-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 18px 16px 30px;
-      background: var(--bg);
-    }
-    .lounge-philosophy {
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      padding: 24px 18px 21px;
-      text-align: center;
-      background:
-        radial-gradient(120% 150% at 50% 0%, rgba(245, 183, 39, 0.18), transparent 58%),
-        linear-gradient(160deg, #0d1b3a 0%, #0a1530 52%, #070f24 100%);
-      border: 1.5px solid rgba(245, 183, 39, 0.62);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 235, 190, 0.08);
-    }
-    .lounge-philosophy::before {
-      content: "";
-      position: absolute;
-      left: 14%;
-      right: 14%;
-      top: 0;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(245, 183, 39, 0), #f5c453 50%, rgba(245, 183, 39, 0));
-      opacity: 0.85;
-    }
-    .lp-mark {
-      font-size: 12px;
-      color: #e5a93c;
-      letter-spacing: 0.42em;
-      line-height: 1;
-      opacity: 0.9;
-    }
-    .lp-quote {
-      margin: 10px 0 0;
-      font-size: clamp(20px, 5.7vw, 26px);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.3;
-      color: #ffe9b8;
-      text-wrap: balance;
-      text-shadow: 0 4px 18px rgba(245, 183, 39, 0.2);
-    }
-    .lp-line {
-      margin: 10px auto 0;
-      max-width: 560px;
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.65;
-      color: #dfe6f5;
-      text-wrap: balance;
-    }
-    .lp-line b { color: #f5c453; font-weight: 900; }
-    .lp-divider {
-      width: 56px;
-      height: 2px;
-      margin: 14px auto 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(245, 183, 39, 0), #f5b727, rgba(245, 183, 39, 0));
-    }
-    .lp-sign {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #a9b5cf;
-      letter-spacing: 0.02em;
-    }
 
     /* 📦 간편 발주·카탈로그 : 주종별 인기 품목 */
     .co-cats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
@@ -3189,10 +3139,32 @@
       <div class="hero-in">
         <header class="lounge-head">
           <h1 class="lounge-title">동림주류 사장님 라운지</h1>
-          <span class="lounge-rule" aria-hidden="true"></span>
+          <p class="lounge-sub">주류 공급을 넘어 사장님의 성공을<br>함께합니다.</p>
+          <span class="lounge-divider" aria-hidden="true"></span>
+          <div class="lounge-sign">
+            <div class="lounge-sign-text">
+              <div class="lounge-owner">주류해결사 주상돈 상무</div>
+              <div class="lounge-role">거래처 전용 경영지원 플랫폼</div>
+            </div>
+            <svg class="lounge-handshake" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="악수">
+              <defs>
+                <linearGradient id="loungeHandGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffd577"/>
+                  <stop offset="0.55" stop-color="#f5b727"/>
+                  <stop offset="1" stop-color="#e8762a"/>
+                </linearGradient>
+              </defs>
+              <g stroke="url(#loungeHandGold)">
+                <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+                <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
+                <path d="m21 3 1 11h-2"/>
+                <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+                <path d="M3 4h8"/>
+              </g>
+            </svg>
+          </div>
         </header>
         <div>
-          <h2 class="hero-headline">첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h2>
           <div class="hero-tiles" role="navigation" aria-label="주류 가이드 메뉴">
             <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 가볍게 보는 만화 카드뉴스"><span class="tile-ul">📖 가볍게 보는 만화 카드뉴스</span></button>
             <button type="button" class="home-tile" data-open="new-liquors">🆕 신상 주류 브리핑</button>
@@ -3268,21 +3240,6 @@
       </div>
     </section>
 
-    <div class="lounge-philosophy-wrap">
-      <section class="lounge-philosophy" aria-label="동림주류 사장님 라운지 운영 철학">
-        <div class="lp-mark" aria-hidden="true">◆ ◆ ◆</div>
-        <p class="lp-quote">“사장님의 성공이 우리의 성공입니다”</p>
-        <p class="lp-line">술만 납품하지 않고 <b>매출</b> · <b>지출</b> · <b>홍보</b> · <b>장비</b>까지 함께 해결합니다.</p>
-        <div class="lp-divider" aria-hidden="true"></div>
-        <div class="lp-sign">동림주류 · 주류해결사 주상돈 상무</div>
-      </section>
-    </div>
-
-    <footer class="home-footer">
-      <b>주류해결사 동림주류 · 주상돈 상무</b>
-      <a class="home-tel" href="tel:01045544145">📞 010-4554-4145</a>
-      <div class="home-foot-note">검증된 국내 기사·데이터 기반 주류 매출 실전 가이드</div>
-    </footer>
   </div>
 
   <section class="view-window" id="view-archive" data-view="archive" hidden aria-hidden="true">
