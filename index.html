@@ -1904,9 +1904,11 @@
       justify-self: center;
       width: 100%;
       max-width: 560px;
+      min-height: 224px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 22px 18px 20px;
       border-radius: 20px;
@@ -2160,6 +2162,7 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
       min-width: 0;
     }
+    .hero-in > .hero-tools { margin-top: 0; }
     .hero-tools-title {
       margin: 0 2px 9px;
       font-size: 13.5px;
@@ -2170,7 +2173,7 @@
     }
     .tool-tiles {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
     }
     .tool-tile {
@@ -3151,6 +3154,116 @@
       background: linear-gradient(135deg, #ffb36b, #e86f2c 60%, #c9531a);
       color: #1a0e06;
     }
+    /* ── ☀️ 홈 상단 가로 배너 3종(라인업·업그레이드 노트·혜택몰)은 모두 같은 크기 ── */
+    .lineup-banner { min-height: 110px; }
+    .mall-banner {
+      border-color: rgba(245, 183, 39, 0.82);
+      background: linear-gradient(135deg, rgba(78, 34, 42, 0.96), rgba(28, 19, 21, 0.98));
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 214, 170, 0.16);
+    }
+    .mall-banner .lb-ic {
+      background: rgba(245, 183, 39, 0.2);
+      border-color: rgba(245, 183, 39, 0.6);
+    }
+    .mall-banner .lb-title { color: #ffe9bd; }
+    .mall-banner .lb-sub { color: #f0d8cf; }
+
+    /* ── 💬 상무님께 물어보세요 (홈 최하단 파란 배너 — 소개하기 이벤트와 같은 크기) ── */
+    .ask-card {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 100%;
+      max-width: 560px;
+      min-height: 224px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 22px 18px 20px;
+      border-radius: 20px;
+      background:
+        radial-gradient(120% 140% at 86% 0%, rgba(147, 197, 253, 0.34), transparent 56%),
+        linear-gradient(155deg, #2563EB 0%, #1D4ED8 48%, #1E3A8A 100%);
+      border: 2px solid rgba(191, 219, 254, 0.85);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(96, 165, 250, 0.35) inset, 0 0 30px rgba(37, 99, 235, 0.4);
+      color: #f2f7ff;
+      text-align: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .ask-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 22px rgba(37, 99, 235, 0.32);
+    }
+    .ask-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(219, 234, 254, 0.78);
+      color: #eff6ff;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .ask-card-title {
+      display: block;
+      margin: 2px 0 0;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(10, 22, 58, 0.5);
+      text-wrap: balance;
+    }
+    .ask-card-sub {
+      display: block;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #dbeafe;
+      text-wrap: balance;
+    }
+    .ask-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 420px;
+      min-height: 54px;
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffffff, #dbeafe);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: #1D4ED8;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      box-shadow: 0 10px 24px rgba(8, 18, 52, 0.4);
+    }
+    @media (max-width: 480px) {
+      .ask-card { padding: 19px 14px 17px; border-radius: 18px; }
+      .ask-card-title { font-size: 23px; }
+      .ask-card-sub { font-size: 13.5px; }
+      .ask-card-btn { font-size: 16px; }
+      .ask-card-badge { font-size: 10px; letter-spacing: 0.05em; }
+    }
+
+    .view-window .upgrade-body { padding-top: 16px; }
     .upg-body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
     .upg-head { margin: 2px 2px 14px; }
     .upg-head h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1.25; }
@@ -3513,51 +3626,47 @@
           </span>
           <span class="lb-go" aria-hidden="true">보기 ›</span>
         </button>
-        <div>
-          <button type="button" class="lineup-banner upgrade-banner" data-open="sales-upgrade" aria-label="📈 매장 매출 업그레이드 노트 — 만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경 보기">
-            <span class="lb-ic" aria-hidden="true">📈</span>
-            <span class="lb-tx">
-              <span class="lb-title">매장 매출 업그레이드 노트</span>
-              <span class="lb-sub">만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경</span>
-            </span>
-            <span class="lb-go" aria-hidden="true">보기 ›</span>
-          </button>
-          <section class="hero-tools" aria-label="거래처 사장님 실전 도구">
-            <div class="hero-tools-title">🛠️ 거래처 사장님 실전 도구</div>
-            <div class="tool-tiles">
-              <button type="button" class="tool-tile tool-tile-hot" data-open="calc" aria-label="주류 수익·하이볼 원가 계산기">
-                <span class="tt-ic" aria-hidden="true">🧮</span>
-                <span class="tt-l1">주류 수익</span>
-                <span class="tt-l2">계산기</span>
-              </button>
-              <button type="button" class="tool-tile" data-open="service-req" aria-label="관청소·판촉물·AS 신청">
-                <span class="tt-ic" aria-hidden="true">🔧</span>
-                <span class="tt-l1">관청소·판촉물</span>
-                <span class="tt-l2">AS 신청</span>
-              </button>
-              <button type="button" class="tool-tile" data-open="promo-tool" aria-label="무료 매장 홍보진단 및 문구 생성기">
-                <span class="tt-ic" aria-hidden="true">📣</span>
-                <span class="tt-l1">홍보진단</span>
-                <span class="tt-l2">&amp; 문구생성</span>
-              </button>
-              <button type="button" class="tool-tile" data-open="catalog-order" aria-label="🥂 주류 추가·취급 문의">
-                <span class="tt-ic" aria-hidden="true">🥂</span>
-                <span class="tt-l1">주류 추가</span>
-                <span class="tt-l2">· 취급 문의</span>
-              </button>
-              <button type="button" class="tool-tile" data-open="benefit-mall" aria-label="🎁 거래처 전용 혜택몰">
-                <span class="tt-ic" aria-hidden="true">🎁</span>
-                <span class="tt-l1">거래처 전용</span>
-                <span class="tt-l2">혜택몰</span>
-              </button>
-              <button type="button" class="tool-tile" data-open="ask-sangmu" aria-label="💬 상무님께 물어보세요">
-                <span class="tt-ic" aria-hidden="true">💬</span>
-                <span class="tt-l1">상무님께</span>
-                <span class="tt-l2">물어보세요</span>
-              </button>
-            </div>
-          </section>
-        </div>
+        <button type="button" class="lineup-banner upgrade-banner" data-open="sales-upgrade" aria-label="📈 매장 매출 업그레이드 노트 — 만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경 보기">
+          <span class="lb-ic" aria-hidden="true">📈</span>
+          <span class="lb-tx">
+            <span class="lb-title">매장 매출 업그레이드 노트</span>
+            <span class="lb-sub">만화 최신 기사 · 성장 인사이트 · MZ 영업 전략 · 상권 분석 · 프랜차이즈 업종 변경</span>
+          </span>
+          <span class="lb-go" aria-hidden="true">보기 ›</span>
+        </button>
+        <button type="button" class="lineup-banner mall-banner" data-open="benefit-mall" aria-label="🎁 거래처 전용 혜택몰 — 장비 점검·AS · 관청소 · 판촉물 · 운영비 절감 · 콜백 무료 체험 보기">
+          <span class="lb-ic" aria-hidden="true">🎁</span>
+          <span class="lb-tx">
+            <span class="lb-title">거래처 전용 혜택몰</span>
+            <span class="lb-sub">장비 점검·AS · 관청소 · 판촉물 · 운영비 절감 · 콜백 무료 체험</span>
+          </span>
+          <span class="lb-go" aria-hidden="true">보기 ›</span>
+        </button>
+        <section class="hero-tools" aria-label="거래처 사장님 실전 도구">
+          <div class="hero-tools-title">🛠️ 거래처 사장님 실전 도구</div>
+          <div class="tool-tiles">
+            <button type="button" class="tool-tile tool-tile-hot" data-open="calc" aria-label="주류 수익·하이볼 원가 계산기">
+              <span class="tt-ic" aria-hidden="true">🧮</span>
+              <span class="tt-l1">주류 수익</span>
+              <span class="tt-l2">계산기</span>
+            </button>
+            <button type="button" class="tool-tile" data-open="service-req" aria-label="관청소·판촉물·AS 신청">
+              <span class="tt-ic" aria-hidden="true">🔧</span>
+              <span class="tt-l1">관청소·판촉물</span>
+              <span class="tt-l2">AS 신청</span>
+            </button>
+            <button type="button" class="tool-tile" data-open="promo-tool" aria-label="무료 매장 홍보진단 및 문구 생성기">
+              <span class="tt-ic" aria-hidden="true">📣</span>
+              <span class="tt-l1">홍보진단</span>
+              <span class="tt-l2">&amp; 문구생성</span>
+            </button>
+            <button type="button" class="tool-tile" data-open="catalog-order" aria-label="🥂 주류 추가·취급 문의">
+              <span class="tt-ic" aria-hidden="true">🥂</span>
+              <span class="tt-l1">주류 추가</span>
+              <span class="tt-l2">· 취급 문의</span>
+            </button>
+          </div>
+        </section>
         <div class="hero-art">
           <img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무" />
         </div>
@@ -3573,6 +3682,12 @@
           <p class="naver-card-sub">외식업 사장님을 위한 6페이지 실전 세팅 가이드 (PDF)</p>
           <a class="naver-card-btn" href="https://sang11usang11u-del.github.io/-liquor-guide/naver_place_guide.pdf" download="동림주류_주상돈상무_네이버플레이스_핵심가이드.pdf">📥 PDF 무료 다운로드</a>
         </div>
+        <button type="button" class="ask-card" data-open="ask-sangmu" aria-label="💬 상무님께 물어보세요 — 주류 매출·창업·업종 변경·운영비·홍보 문의하기">
+          <span class="ask-card-badge">ASK SANGMU · 주류해결사 직통 상담</span>
+          <span class="ask-card-title">💬 상무님께 물어보세요</span>
+          <span class="ask-card-sub">주류 매출·창업·업종 변경·운영비·홍보·장비까지<br>혼자 고민하지 말고 편하게 물어보세요.</span>
+          <span class="ask-card-btn">👉 문의하기 ›</span>
+        </button>
       </div>
     </section>
 
@@ -8041,7 +8156,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 🛠️ 거래처 사장님 실전 도구 6종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 주류 추가·취급 문의 / 거래처 전용 혜택몰 / 상무님께 물어보세요) */
+  /* 🛠️ 거래처 사장님 실전 도구 4종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 주류 추가·취급 문의) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function num(id) {
