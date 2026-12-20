@@ -3159,6 +3159,15 @@
     .upg-tiles .home-tile { min-height: 86px; }
     @media (min-width: 760px) { .upg-tiles .home-tile { min-height: 96px; } }
 
+    /* ── 🎁 거래처 전용 혜택몰 안으로 옮긴 📱 콜백 체험 · 💼 운영비 절감 카드 ── */
+    .bm-move-card { margin: 0 0 12px; }
+    .bm-move { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .bm-move .cb-card, .bm-move .cost-card { grid-column: auto; justify-self: stretch; width: 100%; max-width: none; margin: 0; }
+    @media (min-width: 760px) {
+      .bm-move { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+      .bm-move .cb-card, .bm-move .cost-card { height: 100%; }
+    }
+
     /* 📚 라인업 전용 창 안 🆕 신상 주류 · ⭐ 추천 주류 2열 카드 */
     .lineup-subtiles {
       display: grid;
@@ -3564,18 +3573,6 @@
           <p class="naver-card-sub">외식업 사장님을 위한 6페이지 실전 세팅 가이드 (PDF)</p>
           <a class="naver-card-btn" href="https://sang11usang11u-del.github.io/-liquor-guide/naver_place_guide.pdf" download="동림주류_주상돈상무_네이버플레이스_핵심가이드.pdf">📥 PDF 무료 다운로드</a>
         </div>
-        <button type="button" class="cb-card" data-open="callback-trial" aria-label="📱 개인 프로필 페이지 + 콜백 서비스 한 달 무료 체험 신청">
-          <span class="cb-card-badge">1 MONTH FREE TRIAL</span>
-          <span class="cb-card-title">📱 개인 프로필 페이지 + 콜백 서비스</span>
-          <span class="cb-card-sub">한 달 무료 체험 · 놓치는 전화를 단골로!</span>
-          <span class="cb-card-btn">👉 한 달 무료 체험 신청하기</span>
-        </button>
-        <button type="button" class="cost-card" data-open="cost-consulting" aria-label="💼 매장 운영비 절감 컨설팅 무료 절감 진단·자료 받기">
-          <span class="cost-card-badge">COST REDUCTION CONSULTING</span>
-          <span class="cost-card-title">💼 매장 운영비 절감 컨설팅</span>
-          <span class="cost-card-sub">인터넷 · 포스기 · 단말기 · CCTV · 정수기 렌탈 · 화재보험<br>기본 이용료 절감 컨설팅을 도와드립니다.</span>
-          <span class="cost-card-btn">👉 무료 절감 진단·자료 받기</span>
-        </button>
       </div>
     </section>
 
@@ -4906,6 +4903,24 @@
       <div class="tool-head">
         <h2>🎁 거래처 전용 혜택몰 &amp; 맞춤 성장 리포트</h2>
         <p>동림주류 거래처 사장님께 드리는 핵심 혜택을 한곳에 모았습니다. 받고 싶은 혜택을 눌러 고르고 문자로 신청해 주세요.</p>
+      </div>
+
+      <div class="tool-card bm-move-card">
+        <div class="tool-card-title">🎁 바로 이용하는 추가 혜택 <small>카드를 누르면 신청 창이 열립니다</small></div>
+        <div class="bm-move">
+          <button type="button" class="cb-card" data-open="callback-trial" aria-label="📱 개인 프로필 페이지 + 콜백 서비스 한 달 무료 체험 신청">
+            <span class="cb-card-badge">1 MONTH FREE TRIAL</span>
+            <span class="cb-card-title">📱 개인 프로필 페이지 + 콜백 서비스</span>
+            <span class="cb-card-sub">한 달 무료 체험 · 놓치는 전화를 단골로!</span>
+            <span class="cb-card-btn">👉 한 달 무료 체험 신청하기</span>
+          </button>
+          <button type="button" class="cost-card" data-open="cost-consulting" aria-label="💼 매장 운영비 절감 컨설팅 무료 절감 진단·자료 받기">
+            <span class="cost-card-badge">COST REDUCTION CONSULTING</span>
+            <span class="cost-card-title">💼 매장 운영비 절감 컨설팅</span>
+            <span class="cost-card-sub">인터넷 · 포스기 · 단말기 · CCTV · 정수기 렌탈 · 화재보험<br>기본 이용료 절감 컨설팅을 도와드립니다.</span>
+            <span class="cost-card-btn">👉 무료 절감 진단·자료 받기</span>
+          </button>
+        </div>
       </div>
 
       <div class="tool-card">
@@ -7641,6 +7656,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     };
     var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "catalog-order", "benefit-mall", "ask-sangmu", "liquor-lineup", "sales-upgrade"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1 };
+    var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
 
     function viewFromHash() {
@@ -7674,7 +7690,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         if (back) {
           var fromLineup = cameFrom === "liquor-lineup" && (key === "new-liquors" || key === "recommended-liquors");
           var fromUpgrade = cameFrom === "sales-upgrade" && !!UPGRADE_CATS[key];
-          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : "← 홈으로");
+          var fromBenefit = cameFrom === "benefit-mall" && !!BENEFIT_CATS[key];
+          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : "← 홈으로"));
         }
         // 창이 화면에 붙은 뒤 캐러셀 위치·카운터를 다시 계산하게 한다.
         try { window.dispatchEvent(new Event("resize")); } catch (e) {}
