@@ -159,9 +159,11 @@ def main():
         flags=re.S,
     )
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    area_js = (ROOT / "area.js").read_text(encoding="utf-8") if (ROOT / "area.js").exists() else ""
     deploy_html = deploy_index
     deploy_data = data_raw
     deploy_app = app_js
+    deploy_area = area_js
 
     imgs = {"donglim_logo.jpg", "hero_truck.jpg", "liquor_wok_oneshot.jpg", "namecard_joosangdon.jpg"}
     for it in data.get("items", []):
@@ -184,6 +186,8 @@ def main():
 
     deploy_html = deploy_html.replace('<script src="data.js"></script>', f"<script>\n{deploy_data}\n</script>")
     deploy_html = deploy_html.replace('<script src="app.js"></script>', f"<script>\n{deploy_app}\n</script>")
+    if deploy_area:
+        deploy_html = deploy_html.replace('<script src="area.js"></script>', f"<script>\n{deploy_area}\n</script>")
     (DEPLOY / "index.html").write_text(deploy_html, encoding="utf-8")
     print(f"Built static index.html ({len(new_index)} bytes) and deploy index.html ({len(deploy_html)} bytes)")
 
