@@ -5010,12 +5010,12 @@
         <p>생맥주 디스펜서 관 청소 전문 · 비어매니저</p>
       </div>
       <figure class="beer-poster">
-        <img src="beer_manager_poster.jpg" alt="비어매니저 — 생맥주 디스펜서 관 청소 전문 포스터. 기본 1라인 5만원·라인 추가당 1만 5천원, 월 1회 방문 기준, 세정제 세척으로 오염물질 100% 제거, 회원 매장 혜택 3종 제공, 방문 하루 전 안내 문자 발송, 클리닝 후 작업 완료 걸이 부착. 주류해결사·동림주류 주상돈 상무 010-4554-4145." />
+        <img src="beer_manager_poster.jpg" alt="비어매니저 — 생맥주 디스펜서 관 청소 전문 포스터. 기본 1라인 5만원·라인 추가당 1만 5천원, 월 1회 방문 기준, 세정제 세척으로 오염물질 100% 제거, 위생 등급 스티커·인증현판·클리닝 작업 완료 걸이 제공, 방문 하루 전 안내 문자 발송, 클리닝 후 작업 완료 걸이 부착. 주류해결사·동림주류 주상돈 상무 010-4554-4145." />
       </figure>
-      <h3 class="beer-benefits-title">🎁 회원 매장 제공 혜택</h3>
+      <h3 class="beer-benefits-title">📋 비어매니저 이용 시 기본 제공 항목</h3>
       <div class="beer-benefits">
         <figure class="beer-benefit">
-          <figcaption class="beer-benefit-cap"><span class="beer-benefit-no" aria-hidden="true">①</span>출입구 위생 등급 스티커 — 매우 우수</figcaption>
+          <figcaption class="beer-benefit-cap"><span class="beer-benefit-no" aria-hidden="true">①</span>출입구 위생 등급 스티커</figcaption>
           <img src="beer_manager_sticker.jpg" alt="비어매니저 생맥주 시스템 위생 등급 스티커 — 별 다섯 개 매우 우수" />
         </figure>
         <figure class="beer-benefit">
@@ -5028,10 +5028,10 @@
         </figure>
       </div>
       <div class="beer-actions">
-        <button type="button" class="beer-btn beer-btn-main" data-open="service-req">🔧 관청소 바로 신청하기</button>
-        <a class="beer-btn beer-btn-call" href="tel:01045544145">📞 010-4554-4145 문의</a>
+        <a class="beer-btn beer-btn-main" id="beerSmsBtn" href="sms:01045544145?body=%5B%EB%B9%84%EC%96%B4%EB%A7%A4%EB%8B%88%EC%A0%80%20%EC%95%BD%ED%92%88%20%EA%B4%80%EC%B2%AD%EC%86%8C%20%EB%AC%B8%EC%9D%98%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20%0A%E2%80%A2%20%EB%9D%BC%EC%9D%B8%20%EC%88%98%20%2F%20%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%20%3A%20">💬 약품 관청소 문의하기</a>
+        <a class="beer-btn beer-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
-      <div class="tool-hint">🔧 관청소 바로 신청하기를 누르면 동림주류 관청소·판촉물·AS 신청 창으로 이동합니다. 전화 문의는 010-4554-4145로 바로 연결됩니다.</div>
+      <div class="tool-hint">💬 약품 관청소 문의하기를 누르면 가게 상호·지역·라인 수·문의 내용을 적는 문자 양식이 그대로 채워집니다. 전화 문의는 010-4554-4145로 바로 연결됩니다.</div>
     </div>
   </section>
 
@@ -7078,6 +7078,23 @@ window.GUIDE_DATA = {
       smsOpenBtn.setAttribute("href", smsBuildUrl());
     });
   }
+
+  // --- 💬 비어매니저 약품 관청소 문자 문의 (원클릭: 문자 앱 바로 열기) ---
+  var beerSmsBtn = document.getElementById("beerSmsBtn");
+  var BEER_SMS_BODY =
+    "[비어매니저 약품 관청소 문의]\n" +
+    "• 가게 상호 : \n" +
+    "• 지역 : \n" +
+    "• 라인 수 / 문의 내용 : ";
+  function beerSmsBuildUrl() {
+    return "sms:" + SMS_TO + (smsIsIOS ? "&body=" : "?body=") + encodeURIComponent(BEER_SMS_BODY);
+  }
+  if (beerSmsBtn) {
+    beerSmsBtn.setAttribute("href", beerSmsBuildUrl());
+    beerSmsBtn.addEventListener("click", function () {
+      beerSmsBtn.setAttribute("href", beerSmsBuildUrl());
+    });
+  }
 })();
 
 </script>
@@ -7685,8 +7702,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           var fromLineup = cameFrom === "liquor-lineup" && (key === "new-liquors" || key === "recommended-liquors");
           var fromUpgrade = cameFrom === "sales-upgrade" && !!UPGRADE_CATS[key];
           var fromBenefit = cameFrom === "benefit-mall" && !!BENEFIT_CATS[key];
-          var fromBeer = cameFrom === "beer-manager" && key === "service-req";
-          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : (fromBeer ? "← 비어매니저로" : "← 홈으로")));
+          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : "← 홈으로"));
         }
         // 창이 화면에 붙은 뒤 캐러셀 위치·카운터를 다시 계산하게 한다.
         try { window.dispatchEvent(new Event("resize")); } catch (e) {}
