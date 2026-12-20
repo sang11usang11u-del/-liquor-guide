@@ -3693,7 +3693,7 @@
     .pr-target-rank.miss { font-size: 25px; color: #ffb4b4; margin-top: 12px; }
     .pr-target-sub { margin-top: 4px; font-size: 13px; font-weight: 700; line-height: 1.5; color: #ffe9bd; word-break: keep-all; }
     .pr-target-name { margin-top: 9px; font-size: 17px; font-weight: 900; color: #fff; letter-spacing: -0.02em; word-break: keep-all; }
-    .pr-target-name span { margin-left: 5px; font-size: 12.5px; font-weight: 700; color: #c9cedb; }
+    .pr-target-name span { margin-left: 0; font-size: 12.5px; font-weight: 700; color: #c9cedb; }
     .pr-target-addr { margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: #c9cedb; word-break: keep-all; overflow-wrap: anywhere; }
     .pr-target-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
     .pr-tstat {
@@ -3730,7 +3730,7 @@
     .pr-main { flex: 1 1 auto; min-width: 0; }
     .pr-name { font-size: 14.5px; font-weight: 900; color: #fff; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
     .pr-me-tag {
-      display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px;
+      display: inline-block; margin-left: 0; padding: 1px 7px; border-radius: 999px;
       background: #e5a93c; color: #17130c; font-size: 10.5px; font-weight: 900; vertical-align: 1px; letter-spacing: -0.01em;
     }
     .pr-cat { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: #ffe1a3; }
@@ -9145,7 +9145,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       return '<div class="pr-row' + (isMe ? " is-me" : "") + '" data-pr-row="' + esc(it.id) + '" data-pr-rank="' + esc(it.rank) + '"' + hiddenAttr + '>' +
         '<div class="pr-rank' + (it.rank <= 3 ? " top" : "") + '">' + esc(it.rank) + "</div>" +
         '<div class="pr-main">' +
-          '<div class="pr-name">' + esc(it.name) + (isMe ? '<span class="pr-me-tag">내 매장</span>' : "") + "</div>" +
+          '<div class="pr-name">' + esc(it.name) + (isMe ? ' <span class="pr-me-tag">내 매장</span>' : "") + "</div>" +
           '<div class="pr-cat">' + esc(it.category || "카테고리 정보 없음") + "</div>" +
           '<div class="pr-addr">' + esc(it.roadAddress || it.address || "주소 정보 없음") + "</div>" +
           '<div class="pr-revs">' +
@@ -9174,7 +9174,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         '<div class="pr-target-top"><span class="pr-target-badge">내 매장 순위</span><span class="pr-target-when">' + esc(when) + "</span></div>" +
         '<div class="pr-target-rank">🏆 <b>' + esc(t.rank) + "</b>위</div>" +
         '<div class="pr-target-sub">‘' + esc(state.query) + "’ 검색 결과 전체 " + esc(total) + "곳 중 " + esc(t.rank) + "위</div>" +
-        '<div class="pr-target-name">' + esc(t.name) + "<span>" + esc(t.category || "") + "</span></div>" +
+        '<div class="pr-target-name">' + esc(t.name) + " <span>" + esc(t.category || "") + "</span></div>" +
         '<div class="pr-target-addr">' + esc(t.roadAddress || t.address || "주소 정보 없음") + "</div>" +
         '<div class="pr-target-stats">' +
           '<div class="pr-tstat">방문자(영수증) 리뷰 <b data-pr-stat="vis">확인 중…</b></div>' +
