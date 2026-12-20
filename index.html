@@ -1271,6 +1271,199 @@
       color: var(--muted);
       text-align: center;
     }
+    .btn-sms { border: 0; cursor: pointer; font-family: inherit; }
+    .namecard-tip b { color: #f0c065; font-weight: 800; }
+    .namecard-capture {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 169, 60, 0.42);
+      background: rgba(229, 169, 60, 0.1);
+      color: #f7e7c4;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.55;
+      text-align: center;
+    }
+    /* ── 💬 공유 인증 문자 보내기 입력 양식 팝업 ─────────────────── */
+    .sms-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      background: rgba(8, 9, 12, 0.78);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .sms-modal.open { display: flex; }
+    @media (min-width: 560px) {
+      .sms-modal { align-items: center; }
+    }
+    .sms-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      max-height: 88vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #1c1f26;
+      border: 1px solid rgba(229, 169, 60, 0.5);
+      border-radius: 20px;
+      padding: 22px 18px 18px;
+      color: #f5f2eb;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .sms-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #d8dce5;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sms-modal-title {
+      margin: 0 48px 6px 0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #e5a93c;
+    }
+    .sms-modal-sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #c3c8d3;
+      word-break: keep-all;
+    }
+    .sms-modal-sub b { color: #f5f2eb; }
+    .sms-notice {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin: 0 0 14px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 169, 60, 0.42);
+      background: rgba(229, 169, 60, 0.1);
+      color: #f7e7c4;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .sms-notice b { color: #ffffff; }
+    .sms-field { display: block; margin: 0 0 12px; }
+    .sms-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f5f2eb;
+    }
+    .sms-label em { font-style: normal; color: #ff8a7a; margin-left: 2px; }
+    .sms-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: #111214;
+      color: #f5f2eb;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .sms-input::placeholder { color: #6e7381; }
+    .sms-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.2); }
+    .sms-input.invalid { border-color: #ff6b5e; }
+    .sms-error {
+      min-height: 20px;
+      margin: 2px 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff8a7a;
+      line-height: 1.5;
+    }
+    .sms-actions { display: flex; gap: 8px; }
+    .sms-btn-cancel, .sms-btn-send {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .sms-btn-cancel {
+      flex: 0 0 34%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #d8dce5;
+    }
+    .sms-btn-send {
+      flex: 1;
+      border: 0;
+      background: linear-gradient(135deg, #1fa463, #0b6e48);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(11, 110, 72, 0.32);
+    }
+    .sms-btn-cancel:active, .sms-btn-send:active { transform: translateY(1px); }
+    .sms-copy-row {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      text-align: center;
+    }
+    .sms-btn-copy {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      background: rgba(229, 169, 60, 0.1);
+      color: #f0c065;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .sms-copy-note {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #a6aab5;
+      word-break: keep-all;
+    }
+    .sms-preview {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #111214;
+      color: #f5f2eb;
+      font-size: 13px;
+      line-height: 1.5;
+      font-family: inherit;
+      resize: none;
+    }
     .rec-sec {
       margin-top: 26px;
       background: linear-gradient(160deg, rgba(32, 36, 46, 0.96), rgba(20, 22, 27, 0.98));
@@ -1985,9 +2178,10 @@
       <div class="namecard-actions">
         <a class="btn-download" id="downloadNamecardBtn" href="#" download="동림주류_주상돈상무_명함.jpg">📤 명함 공유하기 (카톡·문자)</a>
         <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-        <a class="btn-sms" href="sms:01045544145">💬 공유 인증 문자 보내기 (쿠폰 신청)</a>
+        <button type="button" class="btn-sms" id="smsFormOpenBtn" aria-haspopup="dialog" aria-controls="smsFormModal">💬 공유 인증 문자 보내기 (쿠폰 신청)</button>
       </div>
-      <div class="namecard-tip">위 버튼을 눌러 카톡·문자로 가볍게 공유해 주세요. 공유 화면 캡처와 받으실 번호를 010-4554-4145로 보내주시면 확인 후 쿠폰을 발송해 드립니다! (명함 이미지를 누르면 크게 볼 수 있어요)</div>
+      <div class="namecard-capture">📸 문자나 카톡으로 <b>공유한 화면 캡처본</b>도 문자 보낼 때 함께 첨부해 주세요!</div>
+      <div class="namecard-tip"><b>공유 인증 문자 보내기</b> 버튼을 누르면 상대방 가게의 <b>상호·주소·전화번호</b> 입력 양식이 뜨고, <b>문자 보내기</b>를 누르면 010-4554-4145로 접수 문자가 바로 열립니다. 문자나 카톡으로 공유한 화면 캡처본도 문자 보낼 때 함께 첨부해 주세요! (명함 이미지를 누르면 크게 볼 수 있어요)</div>
     </section>
     </div>
   </section>
@@ -2351,6 +2545,40 @@
         <a id="kakaoOpenExternalBtn" href="https://sang11usang11u-del.github.io/-liquor-guide/" style="display:block;text-decoration:none;padding:12px 14px;border-radius:11px;border:none;background:linear-gradient(135deg,#e5a93c,#d48920);color:#111214;font-weight:900;font-size:14px;cursor:pointer;">🌐 외부 브라우저로 열어 바로 공유</a>
         <button type="button" id="kakaoShareCloseBtn" style="padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#d8dce5;font-weight:700;font-size:13px;cursor:pointer;">닫기</button>
       </div>
+    </div>
+  </div>
+
+  <div class="sms-modal" id="smsFormModal" role="dialog" aria-modal="true" aria-labelledby="smsModalTitle" aria-hidden="true">
+    <div class="sms-modal-card">
+      <button type="button" class="sms-modal-close" id="smsFormCloseBtn" aria-label="닫기">×</button>
+      <div class="sms-modal-title" id="smsModalTitle">💬 공유 인증 문자 보내기</div>
+      <p class="sms-modal-sub">소개해 주실 <b>상대방 가게 정보</b>를 입력하면 접수 문자 양식이 자동으로 만들어집니다.<br />받는 번호 <b>010-4554-4145</b> (동림주류 주상돈 상무)</p>
+      <div class="sms-notice" role="note">
+        <span aria-hidden="true">📸</span>
+        <span>문자나 카톡으로 <b>공유한 화면 캡처본</b>도 문자 보낼 때 함께 첨부해 주세요.</span>
+      </div>
+      <div class="sms-field">
+        <label class="sms-label" for="smsShopName">상대방 가게 상호 <em>*</em></label>
+        <input id="smsShopName" class="sms-input" type="text" placeholder="예) 해운대 고깃집" autocomplete="off" enterkeyhint="next" />
+      </div>
+      <div class="sms-field">
+        <label class="sms-label" for="smsShopAddr">상대방 가게 주소 <em>*</em></label>
+        <input id="smsShopAddr" class="sms-input" type="text" placeholder="예) 부산 해운대구 ..." autocomplete="off" enterkeyhint="next" />
+      </div>
+      <div class="sms-field">
+        <label class="sms-label" for="smsShopTel">상대방 가게 전화번호 <em>*</em></label>
+        <input id="smsShopTel" class="sms-input" type="tel" inputmode="tel" placeholder="예) 010-1234-5678" autocomplete="off" enterkeyhint="done" />
+      </div>
+      <div class="sms-error" id="smsFormError" role="alert" aria-live="polite"></div>
+      <div class="sms-actions">
+        <button type="button" class="sms-btn-cancel" id="smsFormCancelBtn">취소</button>
+        <a class="sms-btn-send" id="smsSendBtn" href="#" role="button">문자 보내기</a>
+      </div>
+      <div class="sms-copy-row">
+        <button type="button" class="sms-btn-copy" id="smsCopyBtn">📋 양식 복사</button>
+        <span class="sms-copy-note" id="smsCopyNote">문자 앱이 열리지 않으면 양식을 복사해 010-4554-4145로 보내주세요. 공유 화면 캡처본도 함께 첨부해 주세요!</span>
+      </div>
+      <textarea class="sms-preview" id="smsPreview" readonly rows="5" aria-label="문자 양식 미리보기" hidden></textarea>
     </div>
   </div>
 
@@ -4122,6 +4350,201 @@ window.GUIDE_DATA = {
         copyPublicUrl();
         kakaoShareModal.classList.add("open");
       }
+    });
+  }
+  // --- 💬 공유 인증 문자 보내기 양식 팝업 ---
+  var SMS_TO = "01045544145";
+  var smsOpenBtn = document.getElementById("smsFormOpenBtn");
+  var smsModal = document.getElementById("smsFormModal");
+  var smsCloseBtn = document.getElementById("smsFormCloseBtn");
+  var smsCancelBtn = document.getElementById("smsFormCancelBtn");
+  var smsName = document.getElementById("smsShopName");
+  var smsAddr = document.getElementById("smsShopAddr");
+  var smsTel = document.getElementById("smsShopTel");
+  var smsErr = document.getElementById("smsFormError");
+  var smsSendBtn = document.getElementById("smsSendBtn");
+  var smsCopyBtn = document.getElementById("smsCopyBtn");
+  var smsCopyNote = document.getElementById("smsCopyNote");
+  var smsPreview = document.getElementById("smsPreview");
+  var smsDefaultNote = smsCopyNote ? smsCopyNote.textContent : "";
+  var smsIsIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+
+  function smsIsOpen() {
+    return !!(smsModal && smsModal.classList.contains("open"));
+  }
+
+  function smsClearError() {
+    if (smsErr) smsErr.textContent = "";
+    [smsName, smsAddr, smsTel].forEach(function (el) {
+      if (el) el.classList.remove("invalid");
+    });
+  }
+
+  function smsOpenModal() {
+    if (!smsModal) return;
+    smsClearError();
+    if (smsCopyNote) smsCopyNote.textContent = smsDefaultNote;
+    if (smsPreview) { smsPreview.hidden = true; smsPreview.value = ""; }
+    smsModal.classList.add("open");
+    smsModal.setAttribute("aria-hidden", "false");
+    window.setTimeout(function () {
+      if (smsName) { try { smsName.focus(); } catch (e) {} }
+    }, 60);
+  }
+
+  function smsCloseModal() {
+    if (!smsModal) return;
+    smsModal.classList.remove("open");
+    smsModal.setAttribute("aria-hidden", "true");
+    if (smsOpenBtn) { try { smsOpenBtn.focus(); } catch (e) {} }
+  }
+
+  function smsBuildBody() {
+    var name = ((smsName && smsName.value) || "").trim();
+    var addr = ((smsAddr && smsAddr.value) || "").trim();
+    var tel = ((smsTel && smsTel.value) || "").trim();
+    return (
+      "[주류 업체 연결 소개 이벤트 신청]\n" +
+      "• 가게 상호: " + name + "\n" +
+      "• 가게 주소: " + addr + "\n" +
+      "• 전화번호: " + tel + "\n" +
+      "(※ 문자·카톡 공유 화면 캡처본도 함께 첨부해 주세요)"
+    );
+  }
+
+  function smsValidate() {
+    smsClearError();
+    var checks = [
+      { el: smsName, msg: "상대방 가게 상호를 입력해 주세요." },
+      { el: smsAddr, msg: "상대방 가게 주소를 입력해 주세요." },
+      { el: smsTel, msg: "상대방 가게 전화번호를 입력해 주세요." }
+    ];
+    for (var i = 0; i < checks.length; i++) {
+      var el = checks[i].el;
+      if (!el) continue;
+      if (!el.value.trim()) {
+        el.classList.add("invalid");
+        if (smsErr) smsErr.textContent = "✏️ " + checks[i].msg;
+        try { el.focus(); } catch (e) {}
+        return false;
+      }
+    }
+    var digits = ((smsTel && smsTel.value) || "").replace(/[^0-9]/g, "");
+    if (digits.length < 8) {
+      if (smsTel) smsTel.classList.add("invalid");
+      if (smsErr) smsErr.textContent = "✏️ 전화번호를 다시 확인해 주세요. (예: 010-1234-5678)";
+      try { smsTel.focus(); } catch (e) {}
+      return false;
+    }
+    return true;
+  }
+
+  // iOS는 sms:번호&body=..., Android 및 기타는 sms:번호?body=... 형식으로 본문을 채운다.
+  function smsBuildUrl(body) {
+    return "sms:" + SMS_TO + (smsIsIOS ? "&body=" : "?body=") + encodeURIComponent(body);
+  }
+
+  function smsCopyFallback(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function smsCopyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return smsCopyFallback(text); }
+      );
+    }
+    return Promise.resolve(smsCopyFallback(text));
+  }
+
+  if (smsOpenBtn && smsModal) {
+    smsOpenBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      smsOpenModal();
+    });
+  }
+  if (smsCloseBtn) smsCloseBtn.addEventListener("click", smsCloseModal);
+  if (smsCancelBtn) smsCancelBtn.addEventListener("click", smsCloseModal);
+  if (smsModal) {
+    smsModal.addEventListener("click", function (e) {
+      if (e.target === smsModal) smsCloseModal();
+    });
+  }
+  // Escape: 팝업이 열려 있으면 팝업만 닫는다(전용 창 닫기보다 우선).
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && smsIsOpen()) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      smsCloseModal();
+    }
+  }, true);
+
+  [smsName, smsAddr, smsTel].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("input", function () {
+      el.classList.remove("invalid");
+      if (smsErr) smsErr.textContent = "";
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (smsSendBtn) smsSendBtn.click();
+      }
+    });
+  });
+
+  if (smsSendBtn) {
+    smsSendBtn.addEventListener("click", function (e) {
+      if (!smsValidate()) {
+        e.preventDefault();
+        return;
+      }
+      var url = smsBuildUrl(smsBuildBody());
+      smsSendBtn.setAttribute("href", url);
+      if (smsPreview) { smsPreview.hidden = true; smsPreview.value = ""; }
+      if (smsCopyNote) {
+        smsCopyNote.textContent = "문자 앱이 열렸어요. 열리지 않으면 '양식 복사'를 눌러 010-4554-4145로 보내주세요. 공유 화면 캡처본도 함께 첨부해 주세요!";
+      }
+      // 기본 <a href> 이동으로 문자 앱을 연다.
+    });
+  }
+
+  if (smsCopyBtn) {
+    smsCopyBtn.addEventListener("click", function () {
+      if (!smsValidate()) return;
+      var text = smsBuildBody();
+      Promise.resolve(smsCopyText(text)).then(function (ok) {
+        if (ok) {
+          if (smsPreview) { smsPreview.hidden = true; smsPreview.value = ""; }
+          if (smsCopyNote) {
+            smsCopyNote.textContent = "양식이 복사되었어요! 문자 앱에 붙여넣어 010-4554-4145로 보내주세요. 공유 화면 캡처본도 함께 첨부해 주세요!";
+          }
+        } else {
+          if (smsPreview) {
+            smsPreview.value = text;
+            smsPreview.hidden = false;
+            try { smsPreview.focus(); smsPreview.select(); } catch (err) {}
+          }
+          if (smsCopyNote) {
+            smsCopyNote.textContent = "복사가 막혀 양식을 아래에 표시했어요. 길게 눌러 복사해 010-4554-4145로 보내주세요.";
+          }
+        }
+      });
     });
   }
 })();
