@@ -2152,7 +2152,7 @@
       .ca-detail.on.ca-in-next, .ca-detail.on.ca-in-prev { animation: none; }
     }
 
-    /* ── 🛠️ 매장 운영 실전 도구함 (홈 3칸 + 전용 창 공통) ──────── */
+    /* ── 🛠️ 매장 운영 실전 도구함 (홈 2칸 + 전용 창 공통) ──────── */
     .hero-tools {
       margin-top: 12px;
       padding: 12px 11px 11px;
@@ -2173,7 +2173,7 @@
     }
     .tool-tiles {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
     }
     .tool-tile {
@@ -3134,7 +3134,7 @@
       background: linear-gradient(135deg, #ffb36b, #e86f2c 60%, #c9531a);
       color: #1a0e06;
     }
-    /* ── ☀️ 홈 상단 가로 배너 3종(라인업·업그레이드 노트·혜택몰)은 모두 같은 크기 ── */
+    /* ── ☀️ 홈 상단 가로 배너 4종(라인업·업그레이드 노트·혜택몰·관청소·판촉물 AS 신청)은 모두 같은 크기 ── */
     .lineup-banner { min-height: 110px; }
     .mall-banner {
       border-color: rgba(245, 183, 39, 0.82);
@@ -3147,6 +3147,21 @@
     }
     .mall-banner .lb-title { color: #ffe9bd; }
     .mall-banner .lb-sub { color: #f0d8cf; }
+    .service-banner {
+      border-color: rgba(52, 168, 108, 0.82);
+      background: linear-gradient(135deg, rgba(22, 66, 46, 0.96), rgba(16, 24, 20, 0.98));
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(200, 255, 224, 0.14);
+    }
+    .service-banner .lb-ic {
+      background: rgba(31, 164, 99, 0.2);
+      border-color: rgba(52, 168, 108, 0.6);
+    }
+    .service-banner .lb-title { color: #d9ffe8; }
+    .service-banner .lb-sub { color: #c9e8d4; }
+    .service-banner .lb-go {
+      background: linear-gradient(135deg, #5fd695, #1fa463 60%, #0b6e48);
+      color: #06170e;
+    }
 
     /* ── 💬 상무님께 물어보세요 (홈 최하단 파란 배너 — 소개하기 이벤트와 같은 크기) ── */
     .ask-card {
@@ -3623,6 +3638,14 @@
           </span>
           <span class="lb-go" aria-hidden="true">보기 ›</span>
         </button>
+        <button type="button" class="lineup-banner service-banner" data-open="service-req" aria-label="🔧 관청소·판촉물 AS 신청 — 생맥주 관청소 · 주류 판촉물 · 장비 점검·AS 바로 신청">
+          <span class="lb-ic" aria-hidden="true">🔧</span>
+          <span class="lb-tx">
+            <span class="lb-title">관청소·판촉물 AS 신청</span>
+            <span class="lb-sub">생맥주 관청소 · 주류 판촉물 · 장비 점검·AS 바로 신청</span>
+          </span>
+          <span class="lb-go" aria-hidden="true">신청 ›</span>
+        </button>
         <section class="hero-tools" aria-label="매장 운영 실전 도구함">
           <div class="hero-tools-title">🛠️ 매장 운영 실전 도구함</div>
           <div class="tool-tiles">
@@ -3630,11 +3653,6 @@
               <span class="tt-ic" aria-hidden="true">🧮</span>
               <span class="tt-l1">주류 수익</span>
               <span class="tt-l2">계산기</span>
-            </button>
-            <button type="button" class="tool-tile" data-open="service-req" aria-label="관청소·판촉물·AS 신청">
-              <span class="tt-ic" aria-hidden="true">🔧</span>
-              <span class="tt-l1">관청소·판촉물</span>
-              <span class="tt-l2">AS 신청</span>
             </button>
             <button type="button" class="tool-tile" data-open="promo-tool" aria-label="무료 매장 홍보진단 및 문구 생성기">
               <span class="tt-ic" aria-hidden="true">📣</span>
@@ -8064,7 +8082,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 🛠️ 매장 운영 실전 도구함 3종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서) */
+  /* 🛠️ 매장 운영 실전 도구함 2종 (수익·원가·손익분기 계산기 / 무료 매장 홍보진단·AI 문구 비서) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function num(id) {
