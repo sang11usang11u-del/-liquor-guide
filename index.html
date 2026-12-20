@@ -3069,10 +3069,6 @@
     .bn-item[aria-pressed="true"] .bn-check::after { content: "✓"; }
     @media (min-width: 620px) { .bn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    /* 💬 상무님께 물어보세요 : 2열 칩 */
-    #view-ask-sangmu .chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #view-ask-sangmu .toggle-chip { font-size: 13.5px; padding: 9px 10px; gap: 6px; min-height: 48px; }
-
     /* ── 📚 동림주류 주류 라인업 (홈 헤더 바로 아래 + 전용 창) ────── */
     .lineup-banner {
       display: flex;
@@ -3185,101 +3181,6 @@
     .service-banner .lb-go {
       background: linear-gradient(135deg, #5fd695, #1fa463 60%, #0b6e48);
       color: #06170e;
-    }
-
-    /* ── 💬 상무님께 물어보세요 (홈 최하단 파란 배너 — 소개하기 이벤트와 같은 크기) ── */
-    .ask-card {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: 100%;
-      max-width: 560px;
-      min-height: 224px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 22px 18px 20px;
-      border-radius: 20px;
-      background:
-        radial-gradient(120% 140% at 86% 0%, rgba(147, 197, 253, 0.34), transparent 56%),
-        linear-gradient(155deg, #2563EB 0%, #1D4ED8 48%, #1E3A8A 100%);
-      border: 2px solid rgba(191, 219, 254, 0.85);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(96, 165, 250, 0.35) inset, 0 0 30px rgba(37, 99, 235, 0.4);
-      color: #f2f7ff;
-      text-align: center;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-      font-family: inherit;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      appearance: none;
-      -webkit-appearance: none;
-      transition: transform 0.12s ease, box-shadow 0.15s ease;
-    }
-    .ask-card:active {
-      transform: translateY(2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 22px rgba(37, 99, 235, 0.32);
-    }
-    .ask-card-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(219, 234, 254, 0.78);
-      color: #eff6ff;
-      font-size: 11.5px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-    }
-    .ask-card-title {
-      display: block;
-      margin: 2px 0 0;
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      text-shadow: 0 2px 8px rgba(10, 22, 58, 0.5);
-      text-wrap: balance;
-    }
-    .ask-card-sub {
-      display: block;
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.55;
-      color: #dbeafe;
-      text-wrap: balance;
-    }
-    .ask-card-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      max-width: 420px;
-      min-height: 54px;
-      margin-top: 10px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ffffff, #dbeafe);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      color: #1D4ED8;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      box-shadow: 0 10px 24px rgba(8, 18, 52, 0.4);
-    }
-    @media (max-width: 480px) {
-      .ask-card { padding: 19px 14px 17px; border-radius: 18px; }
-      .ask-card-title { font-size: 23px; }
-      .ask-card-sub { font-size: 13.5px; }
-      .ask-card-btn { font-size: 16px; }
-      .ask-card-badge { font-size: 10px; letter-spacing: 0.05em; }
     }
 
     .view-window .upgrade-body { padding-top: 16px; }
@@ -3693,12 +3594,6 @@
           <span class="event-card-title">🎁 동림주류 소개하기 이벤트</span>
           <span class="event-card-sub">✍️ 인스타·블로그 홍보 게시물 무료 제작<br>📚 매달 「장사는 설계다」 도서 추첨</span>
           <span class="event-card-btn">👉 이벤트 참여·명함 공유하기</span>
-        </button>
-        <button type="button" class="ask-card" data-open="ask-sangmu" aria-label="💬 상무님께 물어보세요 — 주류 매출·창업·업종 변경·운영비·홍보 문의하기">
-          <span class="ask-card-badge">ASK SANGMU · 주류해결사 직통 상담</span>
-          <span class="ask-card-title">💬 상무님께 물어보세요</span>
-          <span class="ask-card-sub">주류 매출·창업·업종 변경·운영비·홍보까지<br>혼자 고민하지 말고 편하게 물어보세요.</span>
-          <span class="ask-card-btn">👉 문의하기 ›</span>
         </button>
       </div>
     </section>
@@ -5042,45 +4937,6 @@
     </div>
   </section>
 
-  <section class="view-window" id="view-ask-sangmu" data-view="ask-sangmu" hidden aria-hidden="true">
-    <div class="view-bar">
-      <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">💬 상무님께 물어보세요</span>
-    </div>
-    <div class="view-body tool-body">
-      <div class="tool-head">
-        <h2>💬 주상돈 상무에게 물어보세요</h2>
-        <p>주류 매출·신규 창업·업종 변경·운영비 절감·홍보까지, 혼자 고민하지 말고 편하게 물어보세요. 내용을 적어 문자로 보내시면 상무님이 직접 답변드립니다.</p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-card-title">고민 분야 <small>여러 개 선택 가능</small></div>
-        <div class="chip-grid" id="askChips" role="group" aria-label="고민 분야 선택">
-          <button type="button" class="toggle-chip" data-req="주류 매출" aria-pressed="false"><span aria-hidden="true">🍶</span> 주류 매출</button>
-          <button type="button" class="toggle-chip" data-req="신규 창업" aria-pressed="false"><span aria-hidden="true">🚀</span> 신규 창업</button>
-          <button type="button" class="toggle-chip" data-req="업종 변경" aria-pressed="false"><span aria-hidden="true">🏪</span> 업종 변경</button>
-          <button type="button" class="toggle-chip" data-req="운영비 절감" aria-pressed="false"><span aria-hidden="true">💼</span> 운영비 절감</button>
-          <button type="button" class="toggle-chip" data-req="홍보" aria-pressed="false"><span aria-hidden="true">📣</span> 홍보</button>
-        </div>
-        <div class="tool-hint" id="askHint">고민 분야를 고르고 아래에 질문 내용을 적어 주세요.</div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-card-title">질문 내용 작성</div>
-        <div class="tool-grid2">
-          <label class="tool-field tool-span2"><span>질문 내용</span><textarea class="tool-input tool-textarea" id="askBody" rows="4" placeholder="예: 여름 시즌 하이볼 메뉴를 늘리고 싶은데 어떤 구성이 좋을까요?"></textarea></label>
-          <label class="tool-field"><span>가게 상호 (선택)</span><input class="tool-input" id="askShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
-          <label class="tool-field"><span>연락처 (선택)</span><input class="tool-input" id="askPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
-        </div>
-      </div>
-
-      <div class="req-actions">
-        <a class="req-btn req-btn-sms" id="askSmsBtn" href="sms:01045544145?body=%5B%EC%A3%BC%EC%83%81%EB%8F%88%20%EC%83%81%EB%AC%B4%EC%97%90%EA%B2%8C%20%EB%AC%BC%EC%96%B4%EB%B3%B4%EC%84%B8%EC%9A%94%5D%0A%E2%80%A2%20%EC%A7%88%EB%AC%B8%20%EB%82%B4%EC%9A%A9%20%3A%20%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 문자로 질문 접수하기</a>
-        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-      </div>
-      <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
-    </div>
-  </section>
 
   <section class="view-window" id="view-sales-upgrade" data-view="sales-upgrade" hidden aria-hidden="true">
     <div class="view-bar">
@@ -7699,7 +7555,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "cost-consulting": "#cost-consulting",
       "growth-mind": "#growth-mind",
       "benefit-mall": "#benefit-mall",
-      "ask-sangmu": "#ask-sangmu",
       "liquor-lineup": "#liquor-lineup",
       "sales-upgrade": "#sales-upgrade"
     };
@@ -7717,11 +7572,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "cost-consulting": document.getElementById("view-cost-consulting"),
       "growth-mind": document.getElementById("view-growth-mind"),
       "benefit-mall": document.getElementById("view-benefit-mall"),
-      "ask-sangmu": document.getElementById("view-ask-sangmu"),
       "liquor-lineup": document.getElementById("view-liquor-lineup"),
       "sales-upgrade": document.getElementById("view-sales-upgrade")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "ask-sangmu", "liquor-lineup", "sales-upgrade"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
@@ -8895,56 +8749,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       smsMissingToast([["bnShop", "가게 상호"], ["bnPhone", "연락처"]]);
     });
     refreshBn();
-
-    /* ══════════════════════════════════════════════════════════
-       ⑧ 💬 주상돈 상무에게 물어보세요
-       ══════════════════════════════════════════════════════════ */
-    var askChips = document.querySelectorAll("#askChips .toggle-chip");
-    var askFields = ["askBody", "askShop", "askPhone"];
-    function askBody() {
-      var items = selectedReqs(askChips);
-      var lines = ["[주상돈 상무에게 물어보세요]"];
-      if (items.length) lines.push("• 고민 분야 : " + items.join(", "));
-      lines.push("• 질문 내용 : " + val("askBody"));
-      lines.push("• 가게 상호 : " + val("askShop"));
-      lines.push("• 연락처 : " + val("askPhone"));
-      return lines.join("\n");
-    }
-    function refreshAsk() {
-      var body = askBody();
-      var btn = $("askSmsBtn");
-      if (btn) btn.setAttribute("href", smsHref(body));
-      var hint = $("askHint");
-      if (hint) {
-        var items = selectedReqs(askChips);
-        hint.textContent = items.length
-          ? "선택된 고민 분야 : " + items.join(", ") + " — 아래에 질문 내용을 적어 주세요."
-          : "고민 분야를 고르고 아래에 질문 내용을 적어 주세요.";
-      }
-    }
-    for (var asi = 0; asi < askChips.length; asi++) {
-      (function (chip) {
-        chip.addEventListener("click", function () {
-          togglePressed(chip);
-          refreshAsk();
-        });
-      })(askChips[asi]);
-    }
-    for (var afi = 0; afi < askFields.length; afi++) {
-      (function (id) {
-        var el = $(id);
-        if (el) {
-          el.addEventListener("input", refreshAsk);
-          el.addEventListener("change", refreshAsk);
-        }
-      })(askFields[afi]);
-    }
-    var askSmsBtn = $("askSmsBtn");
-    if (askSmsBtn) askSmsBtn.addEventListener("click", function () {
-      refreshAsk();
-      smsMissingToast([["askBody", "질문 내용"]]);
-    });
-    refreshAsk();
 
     /* 초기 계산 */
     calcGlass();
