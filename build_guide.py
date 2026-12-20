@@ -165,7 +165,7 @@ def main():
     deploy_app = app_js
     deploy_area = area_js
 
-    imgs = {"donglim_logo.jpg", "hero_truck.jpg", "liquor_wok_oneshot.jpg", "namecard_joosangdon.jpg"}
+    imgs = {"donglim_logo.png", "donglim_logo.jpg", "hero_truck.jpg", "liquor_wok_oneshot.jpg", "namecard_joosangdon.jpg"}
     for it in data.get("items", []):
         if it.get("cardImage"):
             imgs.add(it["cardImage"])
