@@ -2173,7 +2173,7 @@
     }
     .tool-tiles {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
     }
     .tool-tile {
@@ -2998,26 +2998,6 @@
     /* 계산기 탭이 3개일 때 마지막 홀수 탭은 한 줄 전체 사용 */
     #view-calc .tool-tabs .tool-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-    /* 🥂 주류 추가·취급 문의 : 주종별 인기 품목 */
-    .co-cats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
-    .co-cat {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 10px 11px;
-      border-radius: 13px;
-      background: rgba(15, 17, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      min-width: 0;
-    }
-    .co-ic { flex: 0 0 auto; font-size: 17px; line-height: 1.3; }
-    .co-tx { min-width: 0; }
-    .co-tx b { display: block; font-size: 14px; font-weight: 900; color: #ffd98a; letter-spacing: -0.01em; line-height: 1.35; }
-    .co-tx p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: #d3d8e3; }
-    @media (min-width: 620px) { .co-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .tool-gap-top { margin-top: 11px; }
-    .tool-input[type="date"] { color-scheme: dark; }
-
     /* 🎁 거래처 전용 혜택몰 : 혜택 선택 버튼 */
     .bn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
     .bn-item {
@@ -3659,11 +3639,6 @@
               <span class="tt-ic" aria-hidden="true">📣</span>
               <span class="tt-l1">홍보진단</span>
               <span class="tt-l2">&amp; 문구생성</span>
-            </button>
-            <button type="button" class="tool-tile" data-open="catalog-order" aria-label="🥂 주류 추가·취급 문의">
-              <span class="tt-ic" aria-hidden="true">🥂</span>
-              <span class="tt-l1">주류 추가</span>
-              <span class="tt-l2">· 취급 문의</span>
             </button>
           </div>
         </section>
@@ -4926,86 +4901,6 @@
 </article>
 
       </div>
-    </div>
-  </section>
-
-  <section class="view-window" id="view-catalog-order" data-view="catalog-order" hidden aria-hidden="true">
-    <div class="view-bar">
-      <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">🥂 주류 추가 · 취급 문의</span>
-    </div>
-    <div class="view-body tool-body">
-      <div class="tool-head">
-        <h2>🥂 동림주류 주류 추가 · 취급 문의</h2>
-        <p>주요 주종별 인기 품목을 한눈에 보고, 주류 추가·취급 문의가 필요한 품목과 수량·희망 배송일을 적어 문자로 바로 보내실 수 있습니다.</p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-card-title">🍾 주요 주종별 인기 품목 <small>가격은 거래처별 견적으로 안내해 드립니다</small></div>
-        <div class="co-cats">
-          <article class="co-cat">
-            <span class="co-ic" aria-hidden="true">🍶</span>
-            <div class="co-tx"><b>소주</b><p>참이슬 후레쉬 · 처음처럼 · 진로 · 새로 · 화요 25 · 일품진로</p></div>
-          </article>
-          <article class="co-cat">
-            <span class="co-ic" aria-hidden="true">🍺</span>
-            <div class="co-tx"><b>맥주</b><p>테라 · 카스 · 클라우드 · 아사히 수퍼드라이 · 기네스 · 코로나 엑스트라</p></div>
-          </article>
-          <article class="co-cat">
-            <span class="co-ic" aria-hidden="true">🏺</span>
-            <div class="co-tx"><b>전통주</b><p>화요 41 · 안동소주 · 문경바람 40 · 청하 · 백세주 · 복분자</p></div>
-          </article>
-          <article class="co-cat">
-            <span class="co-ic" aria-hidden="true">🍹</span>
-            <div class="co-tx"><b>하이볼</b><p>효민사와 라임·레몬·자몽 펌프볼 · 순하리 레몬진 · 톡소다 · 버니니 블러쉬</p></div>
-          </article>
-          <article class="co-cat">
-            <span class="co-ic" aria-hidden="true">🥃</span>
-            <div class="co-tx"><b>위스키</b><p>맥캘란 12년 더블 캐스크 · 발베니 12년 더블 우드 · 글렌피딕 12년 · 라가불린 16년</p></div>
-          </article>
-          <article class="co-cat">
-            <span class="co-ic" aria-hidden="true">🍶</span>
-            <div class="co-tx"><b>사케</b><p>닷사이 45 · 하쿠쯔루 준마이 · 기자쿠라 준마이긴죠 · 후쿠쥬 준마이긴죠 · 센노유메</p></div>
-          </article>
-          <article class="co-cat">
-            <span class="co-ic" aria-hidden="true">🫧</span>
-            <div class="co-tx"><b>무알코올</b><p>테라 제로 · 카스 제로 · 클라우드 논알콜릭 · 하이네켄 0.0 · 하이트 제로</p></div>
-          </article>
-        </div>
-        <div class="tool-hint">와인·리큐르·진·보드카·고량주 등 다른 주종도 문의해 주시면 매장에 맞춰 안내해 드립니다.</div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-card-title">주류 추가 · 취급 문의 입력 <small>문의 유형을 고르고 내용을 적어 주세요</small></div>
-        <div class="tool-field-block">
-          <span class="tool-field-label">문의 유형</span>
-          <div class="seg-row" data-group="orderType" role="group" aria-label="문의 유형 선택">
-            <button type="button" class="seg-chip on" data-val="주류 추가" aria-pressed="true">🥂 주류 추가</button>
-            <button type="button" class="seg-chip" data-val="재고 문의" aria-pressed="false">📊 재고 문의</button>
-          </div>
-        </div>
-        <div class="tool-grid2 tool-gap-top">
-          <label class="tool-field"><span>희망 품목</span><input class="tool-input" id="coItem" type="text" placeholder="예: 테라 500ml, 화요 25" /></label>
-          <label class="tool-field"><span>수량</span><input class="tool-input" id="coQty" type="text" placeholder="예: 2박스(24병)" /></label>
-          <label class="tool-field tool-span2"><span>희망 배송일 (선택)</span><input class="tool-input" id="coDate" type="date" /></label>
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-card-title">매장 정보 입력</div>
-        <div class="tool-grid2">
-          <label class="tool-field"><span>가게 상호</span><input class="tool-input" id="coShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
-          <label class="tool-field"><span>지역 (예: 부산, 창원)</span><input class="tool-input" id="coArea" type="text" placeholder="예: 부산 해운대" autocomplete="address-level2" /></label>
-          <label class="tool-field tool-span2"><span>연락처</span><input class="tool-input" id="coPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
-          <label class="tool-field tool-span2"><span>요청 메모 (선택)</span><textarea class="tool-input tool-textarea" id="coMemo" rows="3" placeholder="예: 화요일 오전 배송 희망, 사케 2종 함께"></textarea></label>
-        </div>
-      </div>
-
-      <div class="req-actions">
-        <a class="req-btn req-btn-sms" id="coSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EC%A3%BC%EB%A5%98%20%EC%B6%94%EA%B0%80%C2%B7%EC%B7%A8%EA%B8%89%20%EB%AC%B8%EC%9D%98%5D%0A%E2%80%A2%20%EB%AC%B8%EC%9D%98%20%EC%9C%A0%ED%98%95%20%3A%20%EC%A3%BC%EB%A5%98%20%EC%B6%94%EA%B0%80%0A%E2%80%A2%20%ED%9D%AC%EB%A7%9D%20%ED%92%88%EB%AA%A9%20%3A%20%0A%E2%80%A2%20%EC%88%98%EB%9F%89%20%3A%20%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 문자로 주류 추가·취급 문의 보내기</a>
-        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-      </div>
-      <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
     </div>
   </section>
 
@@ -7744,7 +7639,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "callback-trial": "#callback-trial",
       "cost-consulting": "#cost-consulting",
       "growth-mind": "#growth-mind",
-      "catalog-order": "#catalog-order",
       "benefit-mall": "#benefit-mall",
       "ask-sangmu": "#ask-sangmu",
       "liquor-lineup": "#liquor-lineup",
@@ -7763,13 +7657,12 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "callback-trial": document.getElementById("view-callback-trial"),
       "cost-consulting": document.getElementById("view-cost-consulting"),
       "growth-mind": document.getElementById("view-growth-mind"),
-      "catalog-order": document.getElementById("view-catalog-order"),
       "benefit-mall": document.getElementById("view-benefit-mall"),
       "ask-sangmu": document.getElementById("view-ask-sangmu"),
       "liquor-lineup": document.getElementById("view-liquor-lineup"),
       "sales-upgrade": document.getElementById("view-sales-upgrade")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "catalog-order", "benefit-mall", "ask-sangmu", "liquor-lineup", "sales-upgrade"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "ask-sangmu", "liquor-lineup", "sales-upgrade"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
@@ -8156,7 +8049,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 🛠️ 거래처 사장님 실전 도구 4종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 주류 추가·취급 문의) */
+  /* 🛠️ 거래처 사장님 실전 도구 3종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function num(id) {
@@ -8290,7 +8183,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
     }
     initSegRows("#view-promo-tool");
-    initSegRows("#view-catalog-order");
     function segValue(group) {
       var el = document.querySelector('.seg-row[data-group="' + group + '"] .seg-chip.on');
       return el ? el.getAttribute("data-val") : "";
@@ -8893,54 +8785,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       });
     }
     refreshPgMode();
-
-    /* ══════════════════════════════════════════════════════════
-       ⑥ 🥂 주류 추가·취급 문의
-       ══════════════════════════════════════════════════════════ */
-    function formatDateKo(v) {
-      if (!v) return "";
-      var p = String(v).split("-");
-      if (p.length === 3) return p[0] + "년 " + parseInt(p[1], 10) + "월 " + parseInt(p[2], 10) + "일";
-      return v;
-    }
-    var coFields = ["coItem", "coQty", "coDate", "coShop", "coArea", "coPhone", "coMemo"];
-    function coBody() {
-      var type = segValue("orderType") || "주류 추가";
-      var lines = [
-        "[동림주류 주류 추가·취급 문의]",
-        "• 문의 유형 : " + type,
-        "• 희망 품목 : " + val("coItem"),
-        "• 수량 : " + val("coQty")
-      ];
-      if (val("coDate")) lines.push("• 희망 배송일 : " + formatDateKo(val("coDate")));
-      lines.push("• 가게 상호 : " + val("coShop"));
-      lines.push("• 지역 : " + val("coArea"));
-      lines.push("• 연락처 : " + val("coPhone"));
-      if (val("coMemo")) lines.push("• 요청 메모 : " + val("coMemo"));
-      return lines.join("\n");
-    }
-    function refreshCo() {
-      var body = coBody();
-      var btn = $("coSmsBtn");
-      if (btn) btn.setAttribute("href", smsHref(body));
-    }
-    for (var coi = 0; coi < coFields.length; coi++) {
-      (function (id) {
-        var el = $(id);
-        if (el) {
-          el.addEventListener("input", refreshCo);
-          el.addEventListener("change", refreshCo);
-        }
-      })(coFields[coi]);
-    }
-    var coTypeRow = document.querySelector('.seg-row[data-group="orderType"]');
-    if (coTypeRow) coTypeRow.addEventListener("click", refreshCo);
-    var coSmsBtn = $("coSmsBtn");
-    if (coSmsBtn) coSmsBtn.addEventListener("click", function () {
-      refreshCo();
-      smsMissingToast([["coItem", "희망 품목"], ["coShop", "가게 상호"], ["coPhone", "연락처"]]);
-    });
-    refreshCo();
 
     /* ══════════════════════════════════════════════════════════
        ⑦ 🎁 거래처 전용 혜택몰
