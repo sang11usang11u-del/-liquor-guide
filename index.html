@@ -2199,6 +2199,542 @@
     @media (prefers-reduced-motion: reduce) {
       .ca-detail.on.ca-in-next, .ca-detail.on.ca-in-prev { animation: none; }
     }
+
+    /* ── 🛠️ 거래처 사장님 실전 도구 (홈 3칸 + 전용 창 공통) ──────── */
+    .hero-tools {
+      margin-top: 12px;
+      padding: 12px 11px 11px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(35, 40, 50, 0.96), rgba(20, 22, 27, 0.98));
+      border: 1.5px solid rgba(245, 183, 39, 0.42);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      min-width: 0;
+    }
+    .hero-tools-title {
+      margin: 0 2px 9px;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffe1a3;
+      text-align: left;
+    }
+    .tool-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .tool-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-height: 76px;
+      padding: 8px 3px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 183, 39, 0.6);
+      background: rgba(245, 183, 39, 0.1);
+      color: #fff5e2;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      text-align: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .tool-tile:active { transform: translateY(1px); }
+    .tool-tile:not(.tool-tile-hot):hover { background: rgba(245, 183, 39, 0.2); }
+    .tool-tile .tt-ic { font-size: 17px; line-height: 1.15; }
+    .tool-tile .tt-l1, .tool-tile .tt-l2 { display: block; white-space: nowrap; }
+    .tool-tile.tool-tile-hot {
+      border-color: rgba(255, 232, 190, 0.78);
+      background: linear-gradient(135deg, #f3ca74, #e5a93c 55%, #cf8a20);
+      color: #17130c;
+      box-shadow: 0 8px 20px rgba(229, 169, 60, 0.26);
+    }
+    @media (max-width: 380px) {
+      .hero-tools { padding: 10px 8px 9px; }
+      .tool-tile { font-size: 12px; min-height: 72px; padding: 7px 2px; }
+      .tool-tile .tt-ic { font-size: 16px; }
+    }
+    @media (max-width: 340px) { .tool-tile { font-size: 11px; } }
+    @media (min-width: 760px) { .tool-tile { font-size: 14px; min-height: 82px; } }
+
+    .tool-body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .tool-head { margin: 2px 2px 12px; }
+    .tool-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .tool-head p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+    .tool-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tool-tab {
+      min-height: 48px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 232, 190, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+    }
+    .tool-tab.on {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #17130c;
+      border-color: transparent;
+    }
+    .tool-panel[hidden] { display: none; }
+    .tool-card {
+      background: #1a1d23;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 13px 13px 14px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .tool-card-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffd98a;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .tool-card-title small { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      min-height: 46px;
+      padding: 7px 6px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 183, 39, 0.45);
+      background: rgba(245, 183, 39, 0.09);
+      color: #ffe9bd;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+    }
+    .preset-btn.on {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #17130c;
+      border-color: transparent;
+    }
+    .tool-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tool-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c9cedb;
+    }
+    .tool-field > span { display: block; line-height: 1.35; }
+    .tool-field.tool-span2 { grid-column: 1 / -1; }
+    .tool-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: #101318;
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .tool-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.25); }
+    .tool-input::placeholder { color: #7f8592; font-weight: 600; }
+    input.tool-input[type=number]::-webkit-outer-spin-button,
+    input.tool-input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input.tool-input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+    .tool-textarea { min-height: 86px; resize: vertical; line-height: 1.5; font-weight: 600; font-size: 15px; }
+    .tool-hint { margin: 9px 2px 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .tool-hint b { color: #ffe1a3; }
+
+    .tool-result {
+      background: linear-gradient(160deg, rgba(38, 36, 30, 0.96), rgba(22, 24, 29, 0.98));
+      border: 1.5px solid rgba(245, 183, 39, 0.45);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .tr-month {
+      text-align: center;
+      padding: 6px 4px 12px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+      margin-bottom: 11px;
+    }
+    .tr-month span { display: block; font-size: 12.5px; font-weight: 800; color: #c9cedb; }
+    .tr-month b {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(24px, 7vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #ffd166;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .tr-month small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .tr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tr-item {
+      background: rgba(15, 17, 20, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+    .tr-item span { display: block; font-size: 11.5px; font-weight: 700; color: #b8bdc9; line-height: 1.35; }
+    .tr-item b {
+      display: block;
+      margin-top: 3px;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+    .tr-item b.neg { color: #ff8f8f; }
+    .tr-warn {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #ffd7d7;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .tr-warn[hidden] { display: none; }
+    .tr-sim {
+      margin-top: 10px;
+      padding: 12px 12px 11px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(232, 111, 44, 0.14));
+      border: 1.5px solid rgba(255, 160, 120, 0.55);
+      text-align: center;
+    }
+    .tr-sim-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #ffd7c2;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 180, 150, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .tr-sim b { display: block; margin-top: 6px; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1.3; }
+    .tr-sim small { display: block; margin-top: 3px; font-size: 11.5px; color: #e6cfc4; line-height: 1.45; }
+
+    .bottle-row { padding: 11px 0 10px; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); }
+    .bottle-row:first-of-type { padding-top: 0; }
+    .bottle-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .bottle-name { font-size: 14.5px; font-weight: 900; color: #fff; margin-bottom: 7px; }
+    .bottle-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .bottle-fields .tool-field { font-size: 11px; }
+    .bottle-fields .tool-input { padding: 9px 8px; font-size: 15px; }
+    .bottle-margin { margin-top: 7px; font-size: 12.5px; font-weight: 700; color: #c9cedb; }
+    .bottle-margin b { color: #ffd166; font-weight: 900; }
+    .bottle-margin b.neg { color: #ff8f8f; }
+
+    .chip-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .toggle-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .toggle-chip::before { content: "○"; flex: 0 0 auto; font-size: 15px; color: #9aa1af; }
+    .toggle-chip[aria-pressed="true"] {
+      border-color: rgba(255, 232, 190, 0.7);
+      background: linear-gradient(135deg, rgba(243, 202, 116, 0.96), rgba(229, 169, 60, 0.96));
+      color: #17130c;
+      box-shadow: 0 8px 18px rgba(229, 169, 60, 0.22);
+    }
+    .toggle-chip[aria-pressed="true"]::before { content: "✓"; color: #17130c; font-weight: 900; }
+    @media (min-width: 620px) { .chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .req-actions { display: grid; gap: 8px; margin: 12px 0 0; }
+    .req-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .req-btn:active { transform: translateY(1px); }
+    .req-btn-sms { background: linear-gradient(135deg, #1fa463, #0b6e48); color: #fff; box-shadow: 0 8px 20px rgba(11, 110, 72, 0.3); }
+    .req-btn-copy { background: linear-gradient(135deg, #f3ca74, #e5a93c 55%, #cf8a20); color: #17130c; box-shadow: 0 8px 20px rgba(229, 169, 60, 0.24); }
+    .req-btn-call { background: rgba(239, 68, 68, 0.14); border: 1.5px solid #EF4444; color: #ffe3e3; }
+    .req-preview-label { margin: 16px 2px 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .req-preview {
+      margin: 0;
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: rgba(15, 17, 20, 0.85);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      color: #dfe3ec;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .check-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .check-item input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .check-box {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background: rgba(15, 17, 20, 0.7);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #17130c;
+      line-height: 1;
+    }
+    .check-item input:checked ~ .check-box {
+      background: linear-gradient(135deg, #f3ca74, #e5a93c);
+      border-color: rgba(255, 232, 190, 0.8);
+    }
+    .check-item input:checked ~ .check-box::after { content: "✓"; }
+    .check-item input:focus-visible ~ .check-box { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .check-tx { font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--cream); }
+    .check-item.on { border-color: rgba(245, 183, 39, 0.5); background: rgba(245, 183, 39, 0.08); }
+
+    .promo-score-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .promo-score-label { display: block; font-size: 12.5px; font-weight: 800; color: #c9cedb; }
+    .promo-score-num { margin-top: 2px; display: flex; align-items: baseline; gap: 4px; }
+    .promo-score-num b {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #ffd166;
+      font-variant-numeric: tabular-nums;
+    }
+    .promo-score-num em { font-style: normal; font-size: 14px; font-weight: 800; color: #c9cedb; }
+    .promo-grade {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(245, 183, 39, 0.14);
+      border: 1px solid rgba(245, 183, 39, 0.45);
+      color: #ffe1a3;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      max-width: 100%;
+      text-align: center;
+    }
+    .promo-meter { height: 10px; margin: 12px 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .promo-meter i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e86f2c, #f5b727, #38c172); transition: width 0.25s ease; }
+    .promo-fix-title { font-size: 13.5px; font-weight: 900; color: #fff; margin-bottom: 7px; }
+    .promo-fix-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .promo-fix-item { padding: 11px 12px; border-radius: 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.42); }
+    .promo-fix-item b { display: block; font-size: 14px; font-weight: 900; color: #fff; line-height: 1.4; }
+    .promo-fix-item span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: #ffdcdc; }
+    .promo-fix-ok {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(56, 193, 114, 0.12);
+      border: 1px solid rgba(56, 193, 114, 0.45);
+      color: #baf2cf;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .tool-field-block { margin-top: 11px; min-width: 0; }
+    .tool-field-label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #c9cedb; }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+    .seg-chip.on { background: linear-gradient(135deg, var(--gold), var(--orange)); color: #17130c; border-color: transparent; }
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 54px;
+      margin: 2px 0 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 232, 190, 0.6);
+      background: linear-gradient(135deg, #f3ca74, #e5a93c 55%, #cf8a20);
+      color: #17130c;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(229, 169, 60, 0.26);
+    }
+    .tool-cta:active { transform: translateY(1px); }
+    .tool-cta-sub {
+      background: rgba(245, 183, 39, 0.12);
+      color: #fff5e2;
+      border: 1.5px solid rgba(245, 183, 39, 0.6);
+      box-shadow: none;
+      font-size: 15px;
+      min-height: 50px;
+    }
+    .pg-out[hidden] { display: none; }
+    .pg-block {
+      background: #1a1d23;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 12px 12px 13px;
+      margin-bottom: 10px;
+    }
+    .pg-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .pg-block-head span { font-size: 13px; font-weight: 900; color: #ffd98a; letter-spacing: -0.01em; line-height: 1.35; }
+    .pg-copy {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(245, 183, 39, 0.55);
+      background: rgba(245, 183, 39, 0.12);
+      color: #ffe9bd;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pg-text {
+      margin: 0;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #101318;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #eef1f6;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(8px);
+      z-index: 260;
+      max-width: min(92vw, 420px);
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: rgba(20, 22, 27, 0.97);
+      border: 1.5px solid rgba(245, 183, 39, 0.65);
+      color: #fff5e2;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -2222,6 +2758,26 @@
             <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 나의 지역 상권 분석"><span class="tile-line">📍 나의 지역</span><span class="tile-line">상권 분석</span></button>
             <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 MZ세대를 위한 영업 전략"><span class="tile-line">🎯 MZ세대를 위한</span><span class="tile-line">영업 전략</span></button>
           </div>
+          <section class="hero-tools" aria-label="거래처 사장님 실전 도구">
+            <div class="hero-tools-title">🛠️ 거래처 사장님 실전 도구</div>
+            <div class="tool-tiles">
+              <button type="button" class="tool-tile tool-tile-hot" data-open="calc" aria-label="주류 수익·하이볼 원가 계산기">
+                <span class="tt-ic" aria-hidden="true">🧮</span>
+                <span class="tt-l1">주류 수익</span>
+                <span class="tt-l2">계산기</span>
+              </button>
+              <button type="button" class="tool-tile" data-open="service-req" aria-label="관청소·장비·판촉물 신청">
+                <span class="tt-ic" aria-hidden="true">🔧</span>
+                <span class="tt-l1">관청소·장비</span>
+                <span class="tt-l2">신청</span>
+              </button>
+              <button type="button" class="tool-tile" data-open="promo-tool" aria-label="무료 매장 홍보진단 및 문구 생성기">
+                <span class="tt-ic" aria-hidden="true">📣</span>
+                <span class="tt-l1">홍보진단</span>
+                <span class="tt-l2">&amp; 문구생성</span>
+              </button>
+            </div>
+          </section>
         </div>
         <div class="hero-art">
           <img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무" />
@@ -2229,7 +2785,7 @@
         <button type="button" class="event-card" data-open="namecard-share" aria-label="🎁 동림주류 소개하기 이벤트 참여하고 명함 공유하기">
           <span class="event-card-badge">SPECIAL EVENT</span>
           <span class="event-card-title">🎁 동림주류 소개하기 이벤트</span>
-          <span class="event-card-sub">☕ 스타벅스 아메리카노 쿠폰<br>📚 매달 「장사는 설계다」 도서 추첨</span>
+          <span class="event-card-sub">✍️ 인스타·블로그 홍보 게시물 무료 제작<br>📚 매달 「장사는 설계다」 도서 추첨</span>
           <span class="event-card-btn">👉 이벤트 참여·명함 공유하기</span>
         </button>
         <div class="naver-card" role="region" aria-label="네이버 플레이스 노출 핵심 요약본 PDF 다운로드">
@@ -2444,15 +3000,15 @@
     </div>
     <div class="view-body">
     <section class="namecard-sec" id="namecard-share">
-      <span class="namecard-badge">☕ 가볍게 나누는 공유 이벤트</span>
-      <h2>주변 사장님·지인에게 공유하면<br /><span>스타벅스 아메리카노 쿠폰</span>을 보내드려요!</h2>
+      <span class="namecard-badge">✍️ 가볍게 나누는 공유 이벤트</span>
+      <h2>주변 사장님·지인에게 공유하면<br /><span>인스타·블로그 홍보 게시물</span>을 무료로 만들어 드려요!</h2>
       <div class="namecard-wrap" id="namecardPreview">
         <img id="namecardImg" src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/namecard_joosangdon.jpg" alt="동림주류 주상돈 상무 명함" />
       </div>
       <div class="namecard-actions">
         <a class="btn-download" id="downloadNamecardBtn" href="#" download="동림주류_주상돈상무_명함.jpg">📤 명함 공유하기 (카톡·문자)</a>
         <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EC%86%8C%EA%B0%9C%ED%95%98%EA%B8%B0%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD(%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90)%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 공유 인증 문자 보내기 (쿠폰 신청)</a>
+        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EC%86%8C%EA%B0%9C%ED%95%98%EA%B8%B0%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD%20%C2%B7%20%EC%9D%B8%EC%8A%A4%ED%83%80%C2%B7%EB%B8%94%EB%A1%9C%EA%B7%B8%20%ED%99%8D%EB%B3%B4%20%EA%B2%8C%EC%8B%9C%EB%AC%BC%20%EB%AC%B4%EB%A3%8C%20%EC%A0%9C%EC%9E%91%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD(%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90)%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 공유 인증 문자 보내기 (홍보 게시물 무료 제작 신청)</a>
       </div>
       <div class="namecard-tip"><span class="namecard-tip-ic" aria-hidden="true">📚</span> <span class="namecard-tip-tx"><b>매달 추첨을 통해</b> 자영업자 필수 도서 <span class="namecard-tip-book">「장사는 설계다」</span> <span class="namecard-tip-free">무료 지원해 드립니다.</span></span></div>
     </section>
@@ -2879,6 +3435,258 @@
       </div>
     </div>
   </section>
+
+  <section class="view-window" id="view-calc" data-view="calc" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">🧮 주류 수익·하이볼 원가 계산기</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>🧮 주류 수익·하이볼 원가 계산기</h2>
+        <p>입력값을 바꾸면 결과가 바로바로 다시 계산됩니다. 우리 매장 실제 단가로 한번 넣어 보세요.</p>
+      </div>
+      <div class="tool-tabs" role="tablist" aria-label="계산기 종류">
+        <button type="button" class="tool-tab on" data-tab="glass" role="tab" aria-selected="true">① 하이볼·잔술 원가</button>
+        <button type="button" class="tool-tab" data-tab="bottle" role="tab" aria-selected="false">② 병 주류·테이블 수익</button>
+      </div>
+
+      <div class="tool-panel" id="calcPanelGlass" data-panel="glass">
+        <div class="preset-row" role="group" aria-label="빠른 프리셋">
+          <button type="button" class="preset-btn on" data-preset="whisky">🥃 위스키 하이볼 45ml</button>
+          <button type="button" class="preset-btn" data-preset="soju">🍶 증류식 소주 하이볼 50ml</button>
+          <button type="button" class="preset-btn" data-preset="beer">🍺 생맥주 500cc</button>
+          <button type="button" class="preset-btn" data-preset="sake">🍶 사케 도쿠리 180ml</button>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-title">원가·판가 입력 <small>프리셋을 누른 뒤 매장 단가로 고쳐도 됩니다</small></div>
+          <div class="tool-grid2">
+            <label class="tool-field"><span>원액 매입가 (원)</span><input class="tool-input" id="gCost" type="number" inputmode="numeric" min="0" step="100" value="32000" /></label>
+            <label class="tool-field"><span>원액 용량 (ml)</span><input class="tool-input" id="gVol" type="number" inputmode="numeric" min="0" step="10" value="700" /></label>
+            <label class="tool-field"><span>1잔 사용량 (ml)</span><input class="tool-input" id="gPour" type="number" inputmode="numeric" min="0" step="5" value="45" /></label>
+            <label class="tool-field"><span>부재료비 (탄산수·토닉·얼음·가니시 원)</span><input class="tool-input" id="gExtra" type="number" inputmode="numeric" min="0" step="50" value="800" /></label>
+            <label class="tool-field"><span>목표 판매가 (원)</span><input class="tool-input" id="gPrice" type="number" inputmode="numeric" min="0" step="100" value="8000" /></label>
+            <label class="tool-field"><span>일 예상 판매 잔수 (잔)</span><input class="tool-input" id="gQty" type="number" inputmode="numeric" min="0" step="1" value="25" /></label>
+          </div>
+        </div>
+        <div class="tool-result" aria-live="polite">
+          <div class="tr-month">
+            <span>월(30일) 예상 추가 순이익</span>
+            <b id="gMonthly">-</b>
+            <small id="gMonthlyNote">1잔 마진 × 일 판매 잔수 × 30일</small>
+          </div>
+          <div class="tr-grid">
+            <div class="tr-item"><span>1잔 원가</span><b id="gUnitCost">-</b></div>
+            <div class="tr-item"><span>1잔 마진</span><b id="gMargin">-</b></div>
+            <div class="tr-item"><span>마진율</span><b id="gRate">-</b></div>
+            <div class="tr-item"><span>추천 판매가 (원가율 25~30%)</span><b id="gRecPrice">-</b></div>
+          </div>
+          <div class="tr-warn" id="gWarn" hidden></div>
+        </div>
+        <div class="tool-hint">추천 판매가는 1잔 원가를 기준으로 원가율 30%(최저)~25%(최고)에 맞춘 금액을 100원 단위로 올려 계산합니다.</div>
+      </div>
+
+      <div class="tool-panel" id="calcPanelBottle" data-panel="bottle" hidden>
+        <div class="tool-card">
+          <div class="tool-card-title">주종별 병 단가 <small>매입가·판매가·하루 판매 병수</small></div>
+          <div class="bottle-row">
+            <div class="bottle-name">🍶 소주</div>
+            <div class="bottle-fields">
+              <label class="tool-field"><span>매입가(원)</span><input class="tool-input" id="bSojuCost" type="number" inputmode="numeric" min="0" step="10" value="1200" /></label>
+              <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bSojuPrice" type="number" inputmode="numeric" min="0" step="100" value="5000" /></label>
+              <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bSojuQty" type="number" inputmode="numeric" min="0" step="1" value="30" /></label>
+            </div>
+            <div class="bottle-margin">병당 마진 <b id="bSojuMargin">-</b></div>
+          </div>
+          <div class="bottle-row">
+            <div class="bottle-name">🍺 맥주</div>
+            <div class="bottle-fields">
+              <label class="tool-field"><span>매입가(원)</span><input class="tool-input" id="bBeerCost" type="number" inputmode="numeric" min="0" step="10" value="1400" /></label>
+              <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bBeerPrice" type="number" inputmode="numeric" min="0" step="100" value="5000" /></label>
+              <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bBeerQty" type="number" inputmode="numeric" min="0" step="1" value="20" /></label>
+            </div>
+            <div class="bottle-margin">병당 마진 <b id="bBeerMargin">-</b></div>
+          </div>
+          <div class="bottle-row">
+            <div class="bottle-name">🏺 전통주</div>
+            <div class="bottle-fields">
+              <label class="tool-field"><span>매입가(원)</span><input class="tool-input" id="bTradCost" type="number" inputmode="numeric" min="0" step="100" value="6500" /></label>
+              <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bTradPrice" type="number" inputmode="numeric" min="0" step="100" value="18000" /></label>
+              <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bTradQty" type="number" inputmode="numeric" min="0" step="1" value="5" /></label>
+            </div>
+            <div class="bottle-margin">병당 마진 <b id="bTradMargin">-</b></div>
+          </div>
+        </div>
+        <div class="tool-result" aria-live="polite">
+          <div class="tr-month">
+            <span>월(30일) 예상 주류 순이익</span>
+            <b id="bMonthly">-</b>
+            <small>소주·맥주·전통주 합산 · 병당 마진 × 일 판매 병수 × 30일</small>
+          </div>
+          <div class="tr-grid">
+            <div class="tr-item"><span>일 예상 순이익</span><b id="bDaily">-</b></div>
+            <div class="tr-item"><span>하루 판매 합계</span><b id="bQtyTotal">-</b></div>
+            <div class="tr-item"><span>평균 병당 마진</span><b id="bAvgMargin">-</b></div>
+            <div class="tr-item"><span>30일 판매 병수</span><b id="bMonthlyQty">-</b></div>
+          </div>
+          <div class="tr-sim">
+            <span class="tr-sim-badge">🔥 시뮬레이션</span>
+            <b id="bSimText">하루 5병 더 팔면 월 +0만 원</b>
+            <small id="bSimNote">평균 병당 마진 × 5병 × 30일</small>
+          </div>
+          <div class="tr-warn" id="bWarn" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-service-req" data-view="service-req" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">🔧 관청소·장비·판촉물 신청</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>🔧 관청소·장비·판촉물 신청</h2>
+        <p>동림주류 거래처·신규 매장 사장님이 자주 요청하시는 현장 지원 4종입니다. 필요한 항목을 고르고 매장 정보를 채워 문자로 바로 보내주세요.</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-title">신청 항목 <small>여러 개 선택 가능</small></div>
+        <div class="chip-grid" id="reqChips" role="group" aria-label="신청 항목 선택">
+          <button type="button" class="toggle-chip" data-req="생맥주 관청소 신청" aria-pressed="false"><span aria-hidden="true">🍺</span> 생맥주 관청소 신청</button>
+          <button type="button" class="toggle-chip" data-req="냉장고·디스펜서 점검" aria-pressed="false"><span aria-hidden="true">❄️</span> 냉장고·디스펜서 점검</button>
+          <button type="button" class="toggle-chip" data-req="주류 판촉물(잔·코스터·앞치마)" aria-pressed="false"><span aria-hidden="true">🎁</span> 주류 판촉물(잔·코스터·앞치마)</button>
+          <button type="button" class="toggle-chip" data-req="신상 주류 샘플 신청" aria-pressed="false"><span aria-hidden="true">🆕</span> 신상 주류 샘플 신청</button>
+        </div>
+        <div class="tool-hint" id="reqHint">위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-title">매장 정보 입력</div>
+        <div class="tool-grid2">
+          <label class="tool-field"><span>가게 상호</span><input class="tool-input" id="reqShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
+          <label class="tool-field"><span>지역 (예: 부산, 창원)</span><input class="tool-input" id="reqArea" type="text" placeholder="예: 부산 해운대" autocomplete="address-level2" /></label>
+          <label class="tool-field tool-span2"><span>연락처</span><input class="tool-input" id="reqPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
+          <label class="tool-field tool-span2"><span>요청 메모 (선택)</span><textarea class="tool-input tool-textarea" id="reqMemo" rows="3" placeholder="예: 다음 주 화요일 오전 방문 가능, 생맥주 2라인"></textarea></label>
+        </div>
+      </div>
+      <div class="req-actions">
+        <a class="req-btn req-btn-sms" id="reqSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B4%80%EC%B2%AD%EC%86%8C%C2%B7%EC%9E%A5%EB%B9%84%C2%B7%ED%8C%90%EC%B4%89%EB%AC%BC%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EC%8B%A0%EC%B2%AD%20%ED%95%AD%EB%AA%A9%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 문자로 바로 신청하기</a>
+        <button type="button" class="req-btn req-btn-copy" id="reqCopyBtn">📋 신청 내용 복사하기</button>
+        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+      <div class="tool-hint">문자 앱이 열리지 않는 환경(앱 안 미니앱 등)에서는 <b>📋 신청 내용 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
+      <div class="req-preview-label">보내질 내용 미리보기</div>
+      <pre class="req-preview" id="reqPreview" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-promo-tool" data-view="promo-tool" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">📣 무료 매장 홍보진단 &amp; 문구 생성기</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>📣 무료 매장 홍보진단 &amp; 문구 생성기</h2>
+        <p>우리 가게 홍보 상태를 8문항으로 점검하고, 인스타그램·블로그에 바로 올릴 문구까지 만들어 드립니다.</p>
+      </div>
+      <div class="tool-tabs" role="tablist" aria-label="홍보 도구 종류">
+        <button type="button" class="tool-tab on" data-tab="check" role="tab" aria-selected="true">① 홍보 자가진단</button>
+        <button type="button" class="tool-tab" data-tab="text" role="tab" aria-selected="false">② 홍보문구 생성기</button>
+      </div>
+
+      <div class="tool-panel" id="promoPanelCheck" data-panel="check">
+        <div class="tool-card">
+          <div class="tool-card-title">우리 가게 홍보 체크리스트 <small>해당하는 항목을 모두 눌러 주세요</small></div>
+          <ul class="check-list" id="promoChecks">
+            <li><label class="check-item"><input type="checkbox" value="photo" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">네이버 플레이스 대표사진이 최신이고, 매장 분위기·대표 메뉴가 잘 보인다</span></label></li>
+            <li><label class="check-item"><input type="checkbox" value="hours" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">영업시간·휴무일·주차 정보가 플레이스에 정확히 등록돼 있다</span></label></li>
+            <li><label class="check-item"><input type="checkbox" value="menu" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">메뉴판(사진·가격·추천 메뉴)이 최신이고 보기 쉽게 정리돼 있다</span></label></li>
+            <li><label class="check-item"><input type="checkbox" value="talk" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">네이버 톡톡·예약·단체 문의 채널이 열려 있고 빠르게 답한다</span></label></li>
+            <li><label class="check-item"><input type="checkbox" value="reel" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">인스타 릴스·숏폼을 꾸준히 올린다 (월 2회 이상)</span></label></li>
+            <li><label class="check-item"><input type="checkbox" value="regular" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">첫 잔·단골 혜택(생일·재방문 쿠폰 등)을 운영한다</span></label></li>
+            <li><label class="check-item"><input type="checkbox" value="review" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">최근 방문 후기·리뷰에 빠짐없이 답글을 단다</span></label></li>
+            <li><label class="check-item"><input type="checkbox" value="pairing" /><span class="check-box" aria-hidden="true"></span><span class="check-tx">대표 주류·안주 조합이 메뉴판과 테이블에서 눈에 띄게 소개돼 있다</span></label></li>
+          </ul>
+        </div>
+        <div class="tool-result" aria-live="polite">
+          <div class="promo-score-top">
+            <div>
+              <span class="promo-score-label">현재 홍보 점수</span>
+              <div class="promo-score-num"><b id="promoScore">0</b><em>점 / 100점</em></div>
+            </div>
+            <div class="promo-grade" id="promoGrade">기본 세팅부터 시작해요</div>
+          </div>
+          <div class="promo-meter" aria-hidden="true"><i id="promoMeter"></i></div>
+          <div class="promo-fix">
+            <div class="promo-fix-title">🚨 가장 시급한 개선 포인트</div>
+            <ol class="promo-fix-list" id="promoFixList"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="promoPanelText" data-panel="text" hidden>
+        <div class="tool-card">
+          <div class="tool-card-title">가게 정보 입력 <small>비워 두면 '우리 가게'로 채워집니다</small></div>
+          <div class="tool-grid2">
+            <label class="tool-field"><span>가게 이름</span><input class="tool-input" id="pgName" type="text" placeholder="예: 동림포차 해운대점" autocomplete="organization" /></label>
+            <label class="tool-field"><span>지역 (부산·창원·김해 등)</span><input class="tool-input" id="pgArea" type="text" list="pgAreaList" placeholder="예: 부산 해운대" autocomplete="address-level2" />
+              <datalist id="pgAreaList">
+                <option value="부산"></option><option value="부산 해운대"></option><option value="부산 서면"></option><option value="부산 광안리"></option><option value="부산 남포동"></option><option value="부산 부산대"></option>
+                <option value="창원"></option><option value="창원 상남동"></option><option value="마산"></option><option value="진해"></option>
+                <option value="김해"></option><option value="양산"></option><option value="진주"></option><option value="거제"></option><option value="통영"></option><option value="사천"></option><option value="밀양"></option><option value="함안"></option><option value="창녕"></option><option value="고성"></option><option value="남해"></option><option value="하동"></option><option value="거창"></option><option value="합천"></option>
+              </datalist>
+            </label>
+          </div>
+          <div class="tool-field-block">
+            <span class="tool-field-label">업종</span>
+            <div class="seg-row" data-group="biz" role="group" aria-label="업종 선택">
+              <button type="button" class="seg-chip on" data-val="고기집" aria-pressed="true">🥩 고기집</button>
+              <button type="button" class="seg-chip" data-val="이자카야" aria-pressed="false">🏮 이자카야</button>
+              <button type="button" class="seg-chip" data-val="호프·포차" aria-pressed="false">🍻 호프·포차</button>
+              <button type="button" class="seg-chip" data-val="한식주점" aria-pressed="false">🍲 한식주점</button>
+            </div>
+          </div>
+          <div class="tool-field-block">
+            <span class="tool-field-label">주력 주류</span>
+            <div class="seg-row" data-group="liquor" role="group" aria-label="주력 주류 선택">
+              <button type="button" class="seg-chip on" data-val="생맥주" aria-pressed="true">🍺 생맥주</button>
+              <button type="button" class="seg-chip" data-val="하이볼" aria-pressed="false">🥃 하이볼</button>
+              <button type="button" class="seg-chip" data-val="전통주·사케" aria-pressed="false">🍶 전통주·사케</button>
+              <button type="button" class="seg-chip" data-val="소주·맥주" aria-pressed="false">🍾 소주·맥주</button>
+            </div>
+          </div>
+          <div class="tool-field-block">
+            <label class="tool-field"><span>대표 안주</span><input class="tool-input" id="pgFood" type="text" placeholder="예: 숯불 삼겹살" /></label>
+          </div>
+          <div class="tool-field-block">
+            <span class="tool-field-label">강조 분위기</span>
+            <div class="seg-row" data-group="mood" role="group" aria-label="강조 분위기 선택">
+              <button type="button" class="seg-chip on" data-val="퇴근 후 한 잔" aria-pressed="true">🌙 퇴근 후 한 잔</button>
+              <button type="button" class="seg-chip" data-val="데이트" aria-pressed="false">💛 데이트</button>
+              <button type="button" class="seg-chip" data-val="회식·모임" aria-pressed="false">🍻 회식·모임</button>
+              <button type="button" class="seg-chip" data-val="혼술" aria-pressed="false">🥃 혼술</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="tool-cta" id="pgGenerate">✨ 홍보문구 만들기</button>
+        <div class="pg-out" id="pgOut" hidden>
+          <div class="pg-block">
+            <div class="pg-block-head"><span>📸 인스타그램용 감성 글 + 해시태그</span><button type="button" class="pg-copy" data-copy="insta">📋 복사</button></div>
+            <pre class="pg-text" id="pgInsta"></pre>
+          </div>
+          <div class="pg-block">
+            <div class="pg-block-head"><span>📍 플레이스·블로그 소개글</span><button type="button" class="pg-copy" data-copy="blog">📋 복사</button></div>
+            <pre class="pg-text" id="pgBlog"></pre>
+          </div>
+          <button type="button" class="tool-cta tool-cta-sub" id="pgCopyAll">📋 문구 전체 복사하기</button>
+        </div>
+        <div class="tool-hint" id="pgHint">가게 이름·대표 안주를 넣고 <b>✨ 홍보문구 만들기</b>를 누르면 인스타그램 글과 플레이스·블로그 소개글이 한 번에 만들어집니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toolToast" role="status" aria-live="polite"></div>
 
   <div class="img-modal" id="imgModal">
     <button type="button" class="img-modal-close" id="imgModalClose" aria-label="닫기">×</button>
@@ -4754,7 +5562,7 @@ window.GUIDE_DATA = {
   var smsOpenBtn = document.getElementById("smsOpenBtn");
   var smsIsIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
   var SMS_BODY =
-    "[동림주류 소개하기 이벤트 신청]\n" +
+    "[동림주류 소개하기 이벤트 신청 · 인스타·블로그 홍보 게시물 무료 제작]\n" +
     "• 가게 상호 : \n" +
     "• 지역(예: 부산, 창원) : \n" +
     "• 소개해 주실 가게 연락처 : ";
@@ -5311,7 +6119,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "recommended-liquors": "#recommended-liquors",
       "namecard-share": "#namecard-share",
       "commercial-area": "#commercial-area",
-      "mz-strategy": "#mz-strategy"
+      "mz-strategy": "#mz-strategy",
+      "calc": "#calc",
+      "service-req": "#service-req",
+      "promo-tool": "#promo-tool"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -5319,9 +6130,12 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "recommended-liquors": document.getElementById("view-recommended-liquors"),
       "namecard-share": document.getElementById("view-namecard-share"),
       "commercial-area": document.getElementById("view-commercial-area"),
-      "mz-strategy": document.getElementById("view-mz-strategy")
+      "mz-strategy": document.getElementById("view-mz-strategy"),
+      "calc": document.getElementById("view-calc"),
+      "service-req": document.getElementById("view-service-req"),
+      "promo-tool": document.getElementById("view-promo-tool")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool"];
     var current = null;
 
     function viewFromHash() {
@@ -5685,6 +6499,591 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100;
       document.getElementById("progBar").style.width = Math.min(100, Math.max(0, pct)) + "%";
     }, { passive: true });
+  </script>
+
+  <script>
+  /* 🛠️ 거래처 사장님 실전 도구 3종 (수익·원가 계산기 / 관청소·장비·판촉물 신청 / 무료 매장 홍보진단·문구 생성기) */
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    function num(id) {
+      var el = $(id);
+      if (!el) return 0;
+      var v = parseFloat(String(el.value).replace(/,/g, ""));
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+    function val(id) {
+      var el = $(id);
+      return el ? String(el.value || "").trim() : "";
+    }
+    function comma(n) {
+      var neg = n < 0;
+      var s = String(Math.round(Math.abs(n)));
+      var out = "";
+      for (var i = 0; i < s.length; i++) {
+        var left = s.length - i;
+        out += s.charAt(i);
+        if (left > 1 && (left - 1) % 3 === 0) out += ",";
+      }
+      return (neg ? "-" : "") + out;
+    }
+    function won(n) { return comma(n) + "원"; }
+
+    /* ── 공통 토스트 ─────────────────────────────────────────── */
+    var toastTimer = null;
+    function toast(msg) {
+      var el = $("toolToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+    }
+
+    /* ── 공통 복사 ───────────────────────────────────────────── */
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.left = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) {}
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+    function copyText(text, okMsg, failMsg) {
+      function ok() { toast(okMsg); }
+      function fail() { toast(failMsg); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          navigator.clipboard.writeText(text).then(ok, function () {
+            if (legacyCopy(text)) ok(); else fail();
+          });
+          return;
+        } catch (e) {}
+      }
+      if (legacyCopy(text)) ok(); else fail();
+    }
+
+    /* ── 전용 창 탭 전환 (계산기 · 홍보 도구) ────────────────── */
+    function initToolTabs(viewId) {
+      var view = $(viewId);
+      if (!view) return;
+      var tabs = view.querySelectorAll(".tool-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        (function (tab) {
+          tab.addEventListener("click", function () {
+            var key = tab.getAttribute("data-tab");
+            for (var t = 0; t < tabs.length; t++) {
+              var on = tabs[t] === tab;
+              tabs[t].classList.toggle("on", on);
+              tabs[t].setAttribute("aria-selected", on ? "true" : "false");
+            }
+            var panels = view.querySelectorAll(".tool-panel");
+            for (var p = 0; p < panels.length; p++) {
+              panels[p].hidden = panels[p].getAttribute("data-panel") !== key;
+            }
+          });
+        })(tabs[i]);
+      }
+    }
+    initToolTabs("view-calc");
+    initToolTabs("view-promo-tool");
+
+    /* ══════════════════════════════════════════════════════════
+       ① 🧮 주류 수익·하이볼 원가 계산기
+       ══════════════════════════════════════════════════════════ */
+    var PRESETS = {
+      whisky: { cost: 32000, vol: 700, pour: 45, extra: 800, price: 8000, qty: 25 },
+      soju:   { cost: 15000, vol: 360, pour: 50, extra: 700, price: 7000, qty: 20 },
+      beer:   { cost: 110000, vol: 20000, pour: 500, extra: 150, price: 5000, qty: 50 },
+      sake:   { cost: 28000, vol: 720, pour: 180, extra: 300, price: 12000, qty: 10 }
+    };
+    var PRESET_IDS = ["gCost", "gVol", "gPour", "gExtra", "gPrice", "gQty"];
+    var PRESET_KEYS = ["cost", "vol", "pour", "extra", "price", "qty"];
+
+    function setPresetOn(key) {
+      var btns = document.querySelectorAll("#calcPanelGlass .preset-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("on", btns[i].getAttribute("data-preset") === key);
+      }
+    }
+
+    function calcGlass() {
+      var cost = num("gCost"), vol = num("gVol"), pour = num("gPour");
+      var extra = num("gExtra"), price = num("gPrice"), qty = num("gQty");
+      var elCost = $("gUnitCost"), elMargin = $("gMargin"), elRate = $("gRate");
+      var elRec = $("gRecPrice"), elMonthly = $("gMonthly"), elNote = $("gMonthlyNote"), elWarn = $("gWarn");
+      if (!elCost) return;
+      var ok = cost > 0 && vol > 0 && pour > 0;
+      if (!ok) {
+        elCost.textContent = "-";
+        elMargin.textContent = "-";
+        elMargin.classList.remove("neg");
+        elRate.textContent = "-";
+        elRec.textContent = "-";
+        elMonthly.textContent = "-";
+        elNote.textContent = "원액 매입가·용량·1잔 사용량을 입력하면 계산됩니다.";
+        elWarn.hidden = true;
+        return;
+      }
+      var unit = Math.round(cost / vol * pour + extra);
+      var margin = price - unit;
+      var rate = price > 0 ? (margin / price * 100) : null;
+      var rec30 = Math.ceil((unit / 0.30) / 100) * 100;
+      var rec25 = Math.ceil((unit / 0.25) / 100) * 100;
+      var monthly = margin * qty * 30;
+
+      elCost.textContent = won(unit);
+      elMargin.textContent = won(margin);
+      elMargin.classList.toggle("neg", margin < 0);
+      elRate.textContent = rate === null ? "-" : rate.toFixed(1) + "%";
+      elRec.textContent = price > 0 ? comma(rec30) + " ~ " + comma(rec25) + "원" : comma(rec30) + " ~ " + comma(rec25) + "원";
+      if (price > 0) {
+        elMonthly.textContent = won(monthly);
+        elNote.textContent = "1잔 마진 " + won(margin) + " × 일 " + qty + "잔 × 30일";
+      } else {
+        elMonthly.textContent = "-";
+        elNote.textContent = "목표 판매가를 입력하면 월 예상 순이익을 계산해 드립니다.";
+      }
+      if (price <= 0) {
+        elWarn.textContent = "목표 판매가를 입력하면 마진·마진율을 계산해 드립니다.";
+        elWarn.hidden = false;
+      } else if (margin < 0) {
+        elWarn.textContent = "목표 판매가(" + won(price) + ")가 1잔 원가(" + won(unit) + ")보다 낮아요. 판매가를 올리거나 원가를 점검해 보세요.";
+        elWarn.hidden = false;
+      } else {
+        elWarn.hidden = true;
+      }
+    }
+
+    var presetBtns = document.querySelectorAll("#calcPanelGlass .preset-btn");
+    for (var pi = 0; pi < presetBtns.length; pi++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var p = PRESETS[btn.getAttribute("data-preset")];
+          if (!p) return;
+          for (var k = 0; k < PRESET_IDS.length; k++) {
+            var el = $(PRESET_IDS[k]);
+            if (el) el.value = p[PRESET_KEYS[k]];
+          }
+          setPresetOn(btn.getAttribute("data-preset"));
+          calcGlass();
+        });
+      })(presetBtns[pi]);
+    }
+    for (var gi = 0; gi < PRESET_IDS.length; gi++) {
+      (function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", function () { setPresetOn(null); calcGlass(); });
+      })(PRESET_IDS[gi]);
+    }
+
+    /* ── ② 병 주류·테이블 수익 계산기 ────────────────────────── */
+    var BOTTLE_ROWS = [
+      { key: "Soju", marginId: "bSojuMargin" },
+      { key: "Beer", marginId: "bBeerMargin" },
+      { key: "Trad", marginId: "bTradMargin" }
+    ];
+    function calcBottle() {
+      var totalDaily = 0, totalQty = 0, negFound = false;
+      for (var r = 0; r < BOTTLE_ROWS.length; r++) {
+        var row = BOTTLE_ROWS[r];
+        var c = num("b" + row.key + "Cost");
+        var p = num("b" + row.key + "Price");
+        var q = num("b" + row.key + "Qty");
+        var m = p - c;
+        var el = $(row.marginId);
+        if (el) {
+          if (c <= 0 && p <= 0) {
+            el.textContent = "-";
+            el.classList.remove("neg");
+          } else {
+            el.textContent = won(m);
+            el.classList.toggle("neg", m < 0);
+          }
+        }
+        if (p > 0) {
+          totalDaily += m * q;
+          totalQty += q;
+          if (m < 0) negFound = true;
+        }
+      }
+      var avg = totalQty > 0 ? totalDaily / totalQty : 0;
+      var monthly = totalDaily * 30;
+      var extra = avg * 5 * 30;
+      var elMonthly = $("bMonthly"), elDaily = $("bDaily"), elQty = $("bQtyTotal");
+      var elAvg = $("bAvgMargin"), elMQty = $("bMonthlyQty"), elSim = $("bSimText"), elSimNote = $("bSimNote"), elWarn = $("bWarn");
+      if (!elMonthly) return;
+      elMonthly.textContent = totalQty > 0 ? won(monthly) : "-";
+      elDaily.textContent = totalQty > 0 ? won(totalDaily) : "-";
+      elQty.textContent = totalQty > 0 ? comma(totalQty) + "병" : "-";
+      elAvg.textContent = totalQty > 0 ? won(avg) : "-";
+      elMQty.textContent = totalQty > 0 ? comma(totalQty * 30) + "병" : "-";
+      if (totalQty > 0 && avg > 0) {
+        var manText = extra >= 10000 ? ("+" + comma(Math.round(extra / 10000)) + "만 원") : ("+" + won(extra));
+        elSim.textContent = "하루 5병 더 팔면 월 " + manText;
+        elSimNote.textContent = "평균 병당 마진 " + won(avg) + " 기준 · 5병 × 30일 = " + won(extra);
+      } else if (totalQty > 0 && avg <= 0) {
+        elSim.textContent = "하루 5병 더 팔면 월 +0만 원";
+        elSimNote.textContent = "판매가가 매입가보다 낮아 추가 이익이 계산되지 않아요. 가격표를 확인해 주세요.";
+      } else {
+        elSim.textContent = "하루 5병 더 팔면 월 +0만 원";
+        elSimNote.textContent = "매입가·판매가·일 판매 병수를 입력하면 시뮬레이션을 계산해 드립니다.";
+      }
+      if (negFound) {
+        elWarn.textContent = "판매가가 매입가보다 낮은 주종이 있어요. 가격표를 확인해 주세요.";
+        elWarn.hidden = false;
+      } else {
+        elWarn.hidden = true;
+      }
+    }
+    var BOTTLE_IDS = ["bSojuCost", "bSojuPrice", "bSojuQty", "bBeerCost", "bBeerPrice", "bBeerQty", "bTradCost", "bTradPrice", "bTradQty"];
+    for (var bi = 0; bi < BOTTLE_IDS.length; bi++) {
+      (function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", calcBottle);
+      })(BOTTLE_IDS[bi]);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       ② 🔧 관청소·장비·판촉물 신청
+       ══════════════════════════════════════════════════════════ */
+    var reqChips = document.querySelectorAll("#reqChips .toggle-chip");
+    var reqSmsBtn = $("reqSmsBtn");
+    var reqPreview = $("reqPreview");
+    var reqHint = $("reqHint");
+    var REQ_HINT_DEFAULT = "위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.";
+
+    function uaIsIOS() {
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) return true;
+      return (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+    function reqSelected() {
+      var items = [];
+      for (var i = 0; i < reqChips.length; i++) {
+        if (reqChips[i].getAttribute("aria-pressed") === "true") items.push(reqChips[i].getAttribute("data-req"));
+      }
+      return items;
+    }
+    function reqBody() {
+      var items = reqSelected();
+      var lines = [
+        "[동림주류 관청소·장비·판촉물 신청]",
+        "• 신청 항목 : " + (items.length ? items.join(", ") : "(선택 없음)"),
+        "• 가게 상호 : " + (val("reqShop") || "(미입력)"),
+        "• 지역 : " + (val("reqArea") || "(미입력)"),
+        "• 연락처 : " + (val("reqPhone") || "(미입력)"),
+        "• 요청 메모 : " + (val("reqMemo") || "(없음)")
+      ];
+      return lines.join("\n");
+    }
+    function refreshReq() {
+      var body = reqBody();
+      if (reqPreview) reqPreview.textContent = body;
+      if (reqSmsBtn) {
+        reqSmsBtn.setAttribute("href", "sms:01045544145" + (uaIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body));
+      }
+      var items = reqSelected();
+      if (reqHint) {
+        reqHint.textContent = items.length
+          ? "선택된 항목 " + items.length + "개 : " + items.join(", ")
+          : REQ_HINT_DEFAULT;
+      }
+    }
+    for (var ci = 0; ci < reqChips.length; ci++) {
+      (function (chip) {
+        chip.addEventListener("click", function () {
+          var on = chip.getAttribute("aria-pressed") === "true";
+          chip.setAttribute("aria-pressed", on ? "false" : "true");
+          refreshReq();
+        });
+      })(reqChips[ci]);
+    }
+    var REQ_FIELDS = ["reqShop", "reqArea", "reqPhone", "reqMemo"];
+    for (var ri = 0; ri < REQ_FIELDS.length; ri++) {
+      (function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", refreshReq);
+      })(REQ_FIELDS[ri]);
+    }
+    if (reqSmsBtn) {
+      reqSmsBtn.addEventListener("click", function () { refreshReq(); });
+    }
+    var reqCopyBtn = $("reqCopyBtn");
+    if (reqCopyBtn) {
+      reqCopyBtn.addEventListener("click", function () {
+        var body = reqBody();
+        copyText(
+          body,
+          "📋 신청 내용을 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
+          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
+        );
+        if (reqPreview) {
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(reqPreview);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          } catch (e) {}
+        }
+      });
+    }
+    refreshReq();
+
+    /* ══════════════════════════════════════════════════════════
+       ③ 📣 무료 매장 홍보진단 & 문구 생성기
+       ══════════════════════════════════════════════════════════ */
+    var PROMO_ITEMS = {
+      photo:   { p: 1, short: "🖼️ 네이버 플레이스 대표사진 교체", tip: "외관·내부·대표 메뉴 사진 3장 이상을 밝고 선명하게 다시 찍어 대표사진으로 올려 보세요." },
+      hours:   { p: 2, short: "🕒 영업시간·휴무일 정보 맞추기", tip: "영업시간·라스트오더·휴무일을 지금과 똑같이 맞추고, 임시 휴무도 플레이스에 바로 공지하세요." },
+      menu:    { p: 3, short: "📋 메뉴판 사진·추천 메뉴 정리", tip: "메뉴판을 새로 찍고 대표 주류·안주 세트를 맨 위에 크게 배치해 보세요." },
+      review:  { p: 4, short: "⭐ 최근 후기·리뷰 답글 달기", tip: "최근 1개월 리뷰부터 빠짐없이 답글을 달고, 사진 후기에는 감사 문구를 남겨 보세요." },
+      talk:    { p: 5, short: "💬 네이버 톡톡·예약 채널 열기", tip: "네이버 톡톡·예약을 켜고 1시간 안에 답하는 응대 기준을 정해 보세요." },
+      regular: { p: 6, short: "🎁 첫 잔·단골 혜택 만들기", tip: "'첫 잔 서비스'나 '재방문 시 안주 1개' 같은 단골 혜택을 정해 테이블에 안내하세요." },
+      reel:    { p: 7, short: "🎬 인스타 릴스·숏폼 올리기", tip: "술 따르는 소리·불판 위 고기 같은 15초 영상을 주 1회 올려 보세요." },
+      pairing: { p: 8, short: "🍶 대표 주류·안주 조합 알리기", tip: "'이 집 대표 조합'을 2~3개 정해 메뉴판 첫 줄과 테이블 안내판에 크게 보여주세요." }
+    };
+    var promoChecks = document.querySelectorAll("#promoChecks input[type=checkbox]");
+
+    function updatePromoScore() {
+      var checked = {}, count = 0;
+      for (var i = 0; i < promoChecks.length; i++) {
+        var box = promoChecks[i];
+        var label = box.parentNode;
+        if (label && label.classList) label.classList.toggle("on", box.checked);
+        if (box.checked) { checked[box.value] = true; count++; }
+      }
+      var score = Math.round(count / Math.max(1, promoChecks.length) * 100);
+      var elScore = $("promoScore"), elGrade = $("promoGrade"), elMeter = $("promoMeter"), elList = $("promoFixList");
+      if (!elScore) return;
+      elScore.textContent = String(score);
+      if (elMeter) elMeter.style.width = score + "%";
+      var grade = score >= 88 ? "최고예요! 지금 흐름을 유지하세요"
+        : score >= 63 ? "잘하고 있어요! 부족한 항목만 채우면 됩니다"
+        : score >= 38 ? "기본은 갖췄어요. 개선 포인트부터 손보세요"
+        : "기본 세팅부터 하나씩 채워 보세요";
+      if (elGrade) elGrade.textContent = grade;
+      if (!elList) return;
+      var missing = [];
+      for (var k in PROMO_ITEMS) {
+        if (PROMO_ITEMS.hasOwnProperty(k) && !checked[k]) missing.push(k);
+      }
+      missing.sort(function (a, b) { return PROMO_ITEMS[a].p - PROMO_ITEMS[b].p; });
+      var html = "";
+      if (!missing.length) {
+        html = '<div class="promo-fix-ok">🎉 8개 항목을 모두 갖췄어요! 지금 상태를 유지하면서 후기·영상을 꾸준히 쌓아 보세요.</div>';
+      } else {
+        var top = missing.slice(0, 2);
+        for (var m = 0; m < top.length; m++) {
+          var it = PROMO_ITEMS[top[m]];
+          html += '<li class="promo-fix-item"><b>' + it.short + "</b><span>" + it.tip + "</span></li>";
+        }
+      }
+      elList.innerHTML = html;
+    }
+    for (var qi = 0; qi < promoChecks.length; qi++) {
+      promoChecks[qi].addEventListener("change", updatePromoScore);
+    }
+    updatePromoScore();
+
+    /* ── 홍보문구 생성기 ─────────────────────────────────────── */
+    var PG_BIZ = {
+      "고기집": {
+        line: "숯불 위에서 노릇하게 구워낸 고기에 한 잔의 여유를 더하는 곳",
+        desc: "숯불 위에서 노릇하게 구워낸 고기에 어울리는 술을 함께 챙기는 고기집입니다.",
+        tags: ["고기집", "숯불구이", "고기맛집"]
+      },
+      "이자카야": {
+        line: "아늑한 조명 아래 작은 안주와 한 잔이 어울리는 곳",
+        desc: "아늑한 조명 아래 작은 안주와 한 잔을 천천히 즐기는 이자카야입니다.",
+        tags: ["이자카야", "꼬치", "이자카야맛집"]
+      },
+      "호프·포차": {
+        line: "시원한 생맥주와 푸짐한 안주로 활기찬 밤을 채우는 곳",
+        desc: "시원한 생맥주와 푸짐한 안주로 활기찬 밤을 채우는 호프·포차입니다.",
+        tags: ["호프", "포차", "포차맛집"]
+      },
+      "한식주점": {
+        line: "정갈한 한식 안주와 정다운 한 잔을 나누는 곳",
+        desc: "정갈한 한식 안주와 정다운 한 잔을 나누는 한식주점입니다.",
+        tags: ["한식주점", "한식맛집", "한식포차"]
+      }
+    };
+    var PG_LIQUOR = {
+      "생맥주": {
+        line: "얼음처럼 차가운 생맥주",
+        desc: "신선하게 관리한 생맥주를 얼음처럼 차갑게, 잔마다 톡 쏘는 거품까지 살려 드립니다.",
+        tags: ["생맥주", "생맥주맛집"]
+      },
+      "하이볼": {
+        line: "청량하게 톡 쏘는 하이볼",
+        desc: "톡 쏘는 청량함과 깔끔한 마무리로 고기·안주와 잘 어울리는 하이볼을 준비했습니다.",
+        tags: ["하이볼", "하이볼맛집"]
+      },
+      "전통주·사케": {
+        line: "은은한 향과 깊은 맛의 전통주·사케",
+        desc: "은은한 향과 깊은 맛을 천천히 음미할 수 있는 전통주·사케 라인을 갖췄습니다.",
+        tags: ["전통주", "사케", "전통주맛집"]
+      },
+      "소주·맥주": {
+        line: "부담 없이 즐기는 소주·맥주",
+        desc: "부담 없이 즐기기 좋은 소주·맥주를 넉넉하게 차갑게 준비해 두었습니다.",
+        tags: ["소주", "맥주", "소주맛집"]
+      }
+    };
+    var PG_MOOD = {
+      "퇴근 후 한 잔": {
+        hook: "오늘 하루도 수고한 당신, 퇴근길에 가볍게 들르기 좋은 한 잔 🌙",
+        cta: "오늘 퇴근길, 여기서 한 잔 어때요?",
+        note: "예약·문의는 DM 또는 전화로 편하게 주세요!",
+        desc: "퇴근길에 부담 없이 들러 한 잔 기울이기 좋은 동네 단골 분위기입니다.",
+        tags: ["퇴근후한잔", "퇴근길맛집"]
+      },
+      "데이트": {
+        hook: "분위기까지 맛있는 한 잔, 둘이서 걷다가 들르기 좋은 곳 💛",
+        cta: "특별한 날엔 물론, 평범한 날에도 들르기 좋아요.",
+        note: "예약·문의는 DM 또는 전화로 편하게 주세요!",
+        desc: "둘이서 앉아 대화 나누기 좋은 은은한 조명과 아늑한 자리입니다.",
+        tags: ["데이트맛집", "분위기좋은곳"]
+      },
+      "회식·모임": {
+        hook: "단체 모임·회식 자리, 실패 없는 한 상 차림이 준비돼 있어요 🍻",
+        cta: "인원과 예산에 맞춰 편하게 상담해 드려요.",
+        note: "단체 예약은 DM 또는 전화로 미리 문의 주세요!",
+        desc: "여럿이 와도 편하게 즐길 수 있는 활기찬 모임 분위기입니다.",
+        tags: ["회식맛집", "단체모임", "모임장소"]
+      },
+      "혼술": {
+        hook: "혼자서도 충분히 좋은 시간, 나만의 한 잔을 즐기기 좋은 곳 🥃",
+        cta: "혼자만의 시간이 잘 어울리는 자리, 편하게 들르세요.",
+        note: "영업시간·자리 문의는 DM 또는 전화로 주세요!",
+        desc: "혼자 와도 어색하지 않은, 조용히 한 잔 즐기기 좋은 자리입니다.",
+        tags: ["혼술맛집", "혼술"]
+      }
+    };
+    function tagify(s) { return String(s || "").replace(/[^0-9A-Za-z가-힣]/g, ""); }
+    function segValue(group) {
+      var el = document.querySelector('.seg-row[data-group="' + group + '"] .seg-chip.on');
+      return el ? el.getAttribute("data-val") : "";
+    }
+    var segRows = document.querySelectorAll("#view-promo-tool .seg-row");
+    for (var si = 0; si < segRows.length; si++) {
+      (function (row) {
+        row.addEventListener("click", function (e) {
+          var chip = e.target.closest ? e.target.closest(".seg-chip") : null;
+          if (!chip) return;
+          var chips = row.querySelectorAll(".seg-chip");
+          for (var c = 0; c < chips.length; c++) {
+            var on = chips[c] === chip;
+            chips[c].classList.toggle("on", on);
+            chips[c].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+        });
+      })(segRows[si]);
+    }
+    function pgData() {
+      var bizKey = segValue("biz") || "고기집";
+      var liqKey = segValue("liquor") || "생맥주";
+      var moodKey = segValue("mood") || "퇴근 후 한 잔";
+      return {
+        name: val("pgName") || "우리 가게",
+        area: val("pgArea") || "우리 동네",
+        food: val("pgFood") || "대표 안주",
+        bizKey: bizKey, liquorKey: liqKey, moodKey: moodKey,
+        biz: PG_BIZ[bizKey] || PG_BIZ["고기집"],
+        liq: PG_LIQUOR[liqKey] || PG_LIQUOR["생맥주"],
+        mood: PG_MOOD[moodKey] || PG_MOOD["퇴근 후 한 잔"]
+      };
+    }
+    function buildInsta(d) {
+      var tags = [];
+      function add(t) {
+        var s = tagify(t);
+        if (s && tags.indexOf("#" + s) === -1) tags.push("#" + s);
+      }
+      add(d.area + "맛집");
+      add(d.area + d.bizKey);
+      for (var i = 0; i < d.biz.tags.length; i++) add(d.biz.tags[i]);
+      for (var j = 0; j < d.liq.tags.length; j++) add(d.liq.tags[j]);
+      for (var k = 0; k < d.mood.tags.length; k++) add(d.mood.tags[k]);
+      add(d.food);
+      add(d.name);
+      add("동네맛집");
+      add("숨은맛집");
+      return "🍻 " + d.area + " " + d.bizKey + " · " + d.name + "\n\n" +
+        d.mood.hook + "\n\n" +
+        d.biz.line + ", " + d.liq.line + " 한 잔과 " + d.food + ".\n" +
+        d.mood.cta + "\n" +
+        "📍 " + d.area + " · " + d.name + "\n" +
+        d.mood.note + "\n\n" +
+        tags.join(" ");
+    }
+    function buildBlog(d) {
+      return "📍 " + d.area + " " + d.bizKey + " · " + d.name + "\n\n" +
+        d.name + ", " + d.biz.desc + "\n\n" +
+        "🍶 주력 주류\n" + d.liq.desc + "\n\n" +
+        "🍽️ 대표 안주\n" + d.food + " — 술 한 잔 생각날 때 든든하게 곁들여 보세요.\n\n" +
+        "🌙 분위기\n" + d.mood.desc + "\n\n" +
+        "✦ 오늘의 추천\n" + d.liq.line + " 한 잔과 " + d.food + ", 지금 바로 즐겨보세요.\n\n" +
+        "📞 예약·단체 문의 : 매장 전화 / DM\n" +
+        "📍 위치 : " + d.area;
+    }
+    var pgGenerate = $("pgGenerate");
+    if (pgGenerate) {
+      pgGenerate.addEventListener("click", function () {
+        var d = pgData();
+        var insta = buildInsta(d);
+        var blog = buildBlog(d);
+        var elInsta = $("pgInsta"), elBlog = $("pgBlog"), out = $("pgOut"), hint = $("pgHint");
+        if (elInsta) elInsta.textContent = insta;
+        if (elBlog) elBlog.textContent = blog;
+        if (out) out.hidden = false;
+        if (hint) hint.textContent = "마음에 들면 각 글의 📋 복사 버튼이나 아래 전체 복사 버튼으로 바로 복사해 붙여넣으세요.";
+        try { out.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+        toast("✨ 인스타그램 글과 플레이스·블로그 소개글을 만들었어요.");
+      });
+    }
+    var pgCopies = document.querySelectorAll("#view-promo-tool .pg-copy");
+    for (var pci = 0; pci < pgCopies.length; pci++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var which = btn.getAttribute("data-copy");
+          var el = $(which === "insta" ? "pgInsta" : "pgBlog");
+          if (!el || !el.textContent) { toast("먼저 ✨ 홍보문구 만들기를 눌러 주세요."); return; }
+          copyText(
+            el.textContent,
+            which === "insta" ? "📋 인스타그램 문구를 복사했어요." : "📋 플레이스·블로그 소개글을 복사했어요.",
+            "복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요."
+          );
+        });
+      })(pgCopies[pci]);
+    }
+    var pgCopyAll = $("pgCopyAll");
+    if (pgCopyAll) {
+      pgCopyAll.addEventListener("click", function () {
+        var a = $("pgInsta"), b = $("pgBlog");
+        if (!a || !a.textContent) { toast("먼저 ✨ 홍보문구 만들기를 눌러 주세요."); return; }
+        var all = "【인스타그램용】\n" + a.textContent + "\n\n【플레이스·블로그 소개글】\n" + (b ? b.textContent : "");
+        copyText(all, "📋 홍보문구 전체를 복사했어요.", "복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요.");
+      });
+    }
+
+    /* 초기 계산 */
+    calcGlass();
+    calcBottle();
+  })();
   </script>
 </body>
 </html>
