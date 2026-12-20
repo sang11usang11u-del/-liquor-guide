@@ -3174,7 +3174,7 @@
       background: linear-gradient(135deg, #ffb36b, #e86f2c 60%, #c9531a);
       color: #1a0e06;
     }
-    /* ── ☀️ 홈 상단 가로 배너 4종(라인업·업그레이드 노트·혜택몰·관청소·판촉물 AS 신청)은 모두 같은 크기 ── */
+    /* ── ☀️ 홈 상단 가로 배너 3종(라인업·업그레이드 노트·혜택몰)은 모두 같은 크기 ── */
     .lineup-banner { min-height: 110px; }
     .mall-banner {
       border-color: rgba(245, 183, 39, 0.82);
@@ -3187,22 +3187,6 @@
     }
     .mall-banner .lb-title { color: #ffe9bd; }
     .mall-banner .lb-sub { color: #f0d8cf; }
-    .service-banner {
-      border-color: rgba(52, 168, 108, 0.82);
-      background: linear-gradient(135deg, rgba(22, 66, 46, 0.96), rgba(16, 24, 20, 0.98));
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(200, 255, 224, 0.14);
-    }
-    .service-banner .lb-ic {
-      background: rgba(31, 164, 99, 0.2);
-      border-color: rgba(52, 168, 108, 0.6);
-    }
-    .service-banner .lb-title { color: #d9ffe8; }
-    .service-banner .lb-sub { color: #c9e8d4; }
-    .service-banner .lb-go {
-      background: linear-gradient(135deg, #5fd695, #1fa463 60%, #0b6e48);
-      color: #06170e;
-    }
-
 
     /* ── 📢 동림주류 주요 전달 사항 (홈 최상단 직접 노출 공지 보드) ── */
     .notice-board {
@@ -3700,14 +3684,6 @@
             <span class="lb-sub">장비 점검·AS · 관청소 · 판촉물 · 운영비 절감 · 콜백 무료 체험</span>
           </span>
           <span class="lb-go" aria-hidden="true">보기 ›</span>
-        </button>
-        <button type="button" class="lineup-banner service-banner" data-open="service-req" aria-label="🔧 관청소·판촉물 AS 신청 — 생맥주 관청소 · 주류 판촉물 · 장비 점검·AS 바로 신청">
-          <span class="lb-ic" aria-hidden="true">🔧</span>
-          <span class="lb-tx">
-            <span class="lb-title">관청소·판촉물 AS 신청</span>
-            <span class="lb-sub">생맥주 관청소 · 주류 판촉물 · 장비 점검·AS 바로 신청</span>
-          </span>
-          <span class="lb-go" aria-hidden="true">신청 ›</span>
         </button>
         <section class="hero-tools" aria-label="매장 운영 실전 도구함">
           <div class="hero-tools-title">🛠️ 매장 운영 실전 도구함</div>
@@ -4546,43 +4522,6 @@
         </div>
         <div class="tool-hint">하루 필요 테이블 수는 하루 손익분기 매출을 평균 객단가로 나눠 올림한 값입니다. 절감 후 필요 테이블 수는 월 절감액을 고정비에서 뺀 뒤 다시 계산합니다.</div>
       </div>
-    </div>
-  </section>
-
-  <section class="view-window" id="view-service-req" data-view="service-req" hidden aria-hidden="true">
-    <div class="view-bar">
-      <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">🔧 관청소·판촉물·AS 신청</span>
-    </div>
-    <div class="view-body tool-body">
-      <div class="tool-head">
-        <h2>🔧 관청소·판촉물·AS 신청</h2>
-        <p>동림주류 거래처·신규 매장 사장님이 자주 요청하시는 현장 지원 4종입니다. 필요한 항목을 고르고 매장 정보를 채워 문자로 바로 보내주세요.</p>
-      </div>
-      <div class="tool-card">
-        <div class="tool-card-title">신청 항목 <small>여러 개 선택 가능</small></div>
-        <div class="chip-grid" id="reqChips" role="group" aria-label="신청 항목 선택">
-          <button type="button" class="toggle-chip" data-req="생맥주 관청소 신청" aria-pressed="false"><span aria-hidden="true">🍺</span> 생맥주 관청소 신청</button>
-          <button type="button" class="toggle-chip" data-req="냉장고·디스펜서 점검" aria-pressed="false"><span aria-hidden="true">❄️</span> 냉장고·디스펜서 점검</button>
-          <button type="button" class="toggle-chip" data-req="주류 판촉물" aria-pressed="false"><span aria-hidden="true">🎁</span> 주류 판촉물</button>
-          <button type="button" class="toggle-chip" data-req="장비 고장·AS 접수" aria-pressed="false"><span aria-hidden="true">⚠️</span> 장비 고장·AS 접수</button>
-        </div>
-        <div class="tool-hint" id="reqHint">위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 문자 내용 칸에 그대로 담깁니다.</div>
-      </div>
-      <div class="tool-card">
-        <div class="tool-card-title">매장 정보 입력</div>
-        <div class="tool-grid2">
-          <label class="tool-field"><span>가게 상호</span><input class="tool-input" id="reqShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
-          <label class="tool-field"><span>지역 (예: 부산, 창원)</span><input class="tool-input" id="reqArea" type="text" placeholder="예: 부산 해운대" autocomplete="address-level2" /></label>
-          <label class="tool-field tool-span2"><span>연락처</span><input class="tool-input" id="reqPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
-          <label class="tool-field tool-span2"><span>요청 메모 (선택)</span><textarea class="tool-input tool-textarea" id="reqMemo" rows="3" placeholder="예: 다음 주 화요일 오전 방문 가능, 생맥주 2라인"></textarea></label>
-        </div>
-      </div>
-      <div class="req-actions">
-        <a class="req-btn req-btn-sms" id="reqSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B4%80%EC%B2%AD%EC%86%8C%C2%B7%ED%8C%90%EC%B4%89%EB%AC%BC%C2%B7AS%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 문자로 바로 신청하기</a>
-        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-      </div>
-      <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
     </div>
   </section>
 
@@ -7777,7 +7716,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "commercial-area": "#commercial-area",
       "mz-strategy": "#mz-strategy",
       "calc": "#calc",
-      "service-req": "#service-req",
       "promo-tool": "#promo-tool",
       "callback-trial": "#callback-trial",
       "cost-consulting": "#cost-consulting",
@@ -7795,7 +7733,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "commercial-area": document.getElementById("view-commercial-area"),
       "mz-strategy": document.getElementById("view-mz-strategy"),
       "calc": document.getElementById("view-calc"),
-      "service-req": document.getElementById("view-service-req"),
       "promo-tool": document.getElementById("view-promo-tool"),
       "callback-trial": document.getElementById("view-callback-trial"),
       "cost-consulting": document.getElementById("view-cost-consulting"),
@@ -7805,7 +7742,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "sales-upgrade": document.getElementById("view-sales-upgrade"),
       "beer-manager": document.getElementById("view-beer-manager")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
@@ -8586,63 +8523,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         if (el) el.addEventListener("input", calcBep);
       })(BEP_IDS[bp]);
     }
-
-    /* ══════════════════════════════════════════════════════════
-       ④ 🔧 관청소·판촉물·AS 신청
-       ══════════════════════════════════════════════════════════ */
-    var reqChips = document.querySelectorAll("#reqChips .toggle-chip");
-    var reqSmsBtn = $("reqSmsBtn");
-    var reqHint = $("reqHint");
-    var REQ_HINT_DEFAULT = "위 버튼을 눌러 신청할 항목을 선택하세요. 선택한 내용은 문자 내용 칸에 그대로 담깁니다.";
-
-    function reqSelected() {
-      return selectedReqs(reqChips);
-    }
-    function reqBody() {
-      var items = reqSelected();
-      var lines = ["[동림주류 관청소·판촉물·AS 신청]"];
-      if (items.length) lines.push("• 신청 항목 : " + items.join(", "));
-      lines.push("• 가게 상호 : " + val("reqShop"));
-      lines.push("• 지역 : " + val("reqArea"));
-      lines.push("• 연락처 : " + val("reqPhone"));
-      if (val("reqMemo")) lines.push("• 요청 메모 : " + val("reqMemo"));
-      return lines.join("\n");
-    }
-    function refreshReq() {
-      var body = reqBody();
-      if (reqSmsBtn) reqSmsBtn.setAttribute("href", smsHref(body));
-      var items = reqSelected();
-      if (reqHint) {
-        reqHint.textContent = items.length
-          ? "선택된 항목 " + items.length + "개 : " + items.join(", ")
-          : REQ_HINT_DEFAULT;
-      }
-    }
-    for (var ci = 0; ci < reqChips.length; ci++) {
-      (function (chip) {
-        chip.addEventListener("click", function () {
-          togglePressed(chip);
-          refreshReq();
-        });
-      })(reqChips[ci]);
-    }
-    var REQ_FIELDS = ["reqShop", "reqArea", "reqPhone", "reqMemo"];
-    for (var ri = 0; ri < REQ_FIELDS.length; ri++) {
-      (function (id) {
-        var el = $(id);
-        if (el) {
-          el.addEventListener("input", refreshReq);
-          el.addEventListener("change", refreshReq);
-        }
-      })(REQ_FIELDS[ri]);
-    }
-    if (reqSmsBtn) {
-      reqSmsBtn.addEventListener("click", function () {
-        refreshReq();
-        smsMissingToast([["reqShop", "가게 상호"], ["reqPhone", "연락처"]]);
-      });
-    }
-    refreshReq();
 
     /* ══════════════════════════════════════════════════════════
        ⑤ 📣 무료 매장 홍보진단 & 사장님 AI 문구 비서 (5종)
