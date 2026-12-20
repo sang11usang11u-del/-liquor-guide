@@ -2116,23 +2116,6 @@
       min-width: 0;
       margin: 0 0 2px;
     }
-    .lounge-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px 5px 11px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(245, 183, 39, 0.24), rgba(232, 111, 44, 0.12));
-      border: 1px solid rgba(245, 183, 39, 0.6);
-      color: #ffe4ad;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      line-height: 1.5;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
-    .lounge-badge i { font-style: normal; font-size: 8px; color: var(--gold); letter-spacing: 0; }
     .lounge-title {
       margin: 0;
       font-size: clamp(29px, 8vw, 52px);
@@ -2160,9 +2143,6 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #f7c54f 0%, #e86f2c 62%, rgba(232, 111, 44, 0) 100%);
       box-shadow: 0 0 12px rgba(245, 183, 39, 0.35);
-    }
-    @media (max-width: 400px) {
-      .lounge-badge { font-size: 9.5px; letter-spacing: 0.11em; padding: 5px 11px 5px 9px; gap: 6px; }
     }
 
     /* ── 카탈로그 공통 좌우 넘김 안내 막대 ───────────────────────── */
@@ -2909,7 +2889,7 @@
     .gplat-brand .gplat-tel { margin-top: 9px; font-size: 14px; font-weight: 900; color: #ffe1a3; }
     .gplat-brand .gplat-tel a { color: #ffd166; text-decoration: none; font-weight: 900; }
 
-    /* ── 📱 개인 프로필 페이지 + 콜백 서비스 (파란 배너) ─────────── */
+    /* ── 📱 개인 프로필 페이지 + 콜백 서비스 (파란 배너 + 전용 창) ── */
     .cb-card {
       grid-column: 1 / -1;
       justify-self: center;
@@ -2930,6 +2910,16 @@
       text-align: center;
       word-break: keep-all;
       overflow-wrap: anywhere;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .cb-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 22px rgba(37, 99, 235, 0.32);
     }
     .cb-card-badge {
       display: inline-flex;
@@ -2948,7 +2938,7 @@
     .cb-card-title {
       display: block;
       margin: 2px 0 0;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
       line-height: 1.25;
       letter-spacing: -0.03em;
@@ -2957,48 +2947,14 @@
       text-wrap: balance;
     }
     .cb-card-sub {
-      display: inline-block;
-      margin-top: 1px;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.95);
-      color: #1D4ED8;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-    .cb-card-why { margin: 4px 0 0; width: 100%; display: grid; gap: 7px; text-align: left; }
-    .cb-card-why p {
+      display: block;
       margin: 0;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(15, 30, 80, 0.32);
-      border: 1px solid rgba(191, 219, 254, 0.28);
-      font-size: 13px;
-      line-height: 1.6;
-      color: #e6eeff;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #dbeafe;
+      text-wrap: balance;
     }
-    .cb-card-form { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; text-align: left; }
-    .cb-card-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 11.5px; font-weight: 800; color: #dbeafe; }
-    .cb-card-input {
-      width: 100%;
-      min-width: 0;
-      min-height: 46px;
-      padding: 10px 11px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(219, 234, 254, 0.55);
-      background: rgba(12, 24, 66, 0.55);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
-    }
-    .cb-card-input:focus { border-color: #ffffff; box-shadow: 0 0 0 2px rgba(191, 219, 254, 0.4); }
-    .cb-card-input::placeholder { color: #b6c8ee; font-weight: 600; }
     .cb-card-btn {
       display: flex;
       align-items: center;
@@ -3007,37 +2963,68 @@
       width: 100%;
       max-width: 420px;
       min-height: 54px;
-      margin-top: 8px;
+      margin-top: 10px;
       padding: 14px 16px;
       border-radius: 14px;
       background: linear-gradient(135deg, #ffffff, #dbeafe);
       border: 1px solid rgba(255, 255, 255, 0.9);
       color: #1D4ED8;
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: -0.02em;
-      text-decoration: none;
       box-shadow: 0 10px 24px rgba(8, 18, 52, 0.4);
     }
-    .cb-card-btn:active { transform: translateY(2px); }
-    .cb-card-copy {
-      min-height: 46px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(219, 234, 254, 0.7);
-      background: rgba(15, 30, 80, 0.32);
-      color: #eaf2ff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+    @media (max-width: 480px) {
+      .cb-card { padding: 19px 14px 17px; border-radius: 18px; }
+      .cb-card-title { font-size: 23px; }
+      .cb-card-sub { font-size: 13px; }
+      .cb-card-btn { font-size: 16px; }
+      .cb-card-badge { font-size: 10px; letter-spacing: 0.05em; }
     }
-    .cb-card-note { margin: 0; font-size: 11.5px; color: #cfe0ff; line-height: 1.5; }
-    @media (max-width: 420px) {
-      .cb-card { padding: 18px 13px 16px; }
-      .cb-card-title { font-size: 21px; }
-      .cb-card-form { grid-template-columns: 1fr; }
+
+    /* ── 📱 개인 프로필 페이지 + 콜백 서비스 전용 창 ─────────────── */
+    .cb-view-hero {
+      margin: 0 0 14px;
+      padding: 18px 16px 18px;
+      border-radius: 18px;
+      background:
+        radial-gradient(120% 140% at 86% 0%, rgba(147, 197, 253, 0.32), transparent 56%),
+        linear-gradient(155deg, #2563EB 0%, #1D4ED8 48%, #1E3A8A 100%);
+      border: 2px solid rgba(191, 219, 254, 0.85);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(96, 165, 250, 0.35) inset, 0 0 26px rgba(37, 99, 235, 0.35);
+      color: #f2f7ff;
+      text-align: center;
+    }
+    .cb-view-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1D4ED8;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .cb-view-hero h2 {
+      margin: 10px 0 12px;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .cb-view-why { margin: 0; display: grid; gap: 8px; text-align: left; }
+    .cb-view-why p {
+      margin: 0;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(10, 22, 58, 0.34);
+      border: 1px solid rgba(191, 219, 254, 0.3);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #e6eeff;
+      word-break: keep-all;
     }
 
     /* ── 🚀 성장·트렌드·마인드 · 홈 7칸 타일 ──────────────────── */
@@ -3055,7 +3042,6 @@
     <section class="hero" id="top">
       <div class="hero-in">
         <header class="lounge-head">
-          <span class="lounge-badge"><i aria-hidden="true">◆</i> DONGLIM LIQUOR · OWNER'S LOUNGE</span>
           <h1 class="lounge-title">동림주류 사장님 라운지</h1>
           <span class="lounge-rule" aria-hidden="true"></span>
         </header>
@@ -3106,22 +3092,12 @@
           <p class="naver-card-sub">외식업 사장님을 위한 6페이지 실전 세팅 가이드 (PDF)</p>
           <a class="naver-card-btn" href="https://sang11usang11u-del.github.io/-liquor-guide/naver_place_guide.pdf" download="동림주류_주상돈상무_네이버플레이스_핵심가이드.pdf">📥 PDF 무료 다운로드</a>
         </div>
-        <div class="cb-card" role="region" aria-label="📱 개인 프로필 페이지 + 콜백 서비스 한 달 무료 체험">
+        <button type="button" class="cb-card" data-open="callback-trial" aria-label="📱 개인 프로필 페이지 + 콜백 서비스 한 달 무료 체험 신청">
           <span class="cb-card-badge">1 MONTH FREE TRIAL</span>
-          <div class="cb-card-title">📱 개인 프로필 페이지 + 콜백 서비스</div>
-          <span class="cb-card-sub">한 달 무료 체험</span>
-          <div class="cb-card-why">
-            <p>바쁜 영업 중 전화를 못 받거나 통화가 끝난 직후에도 고객 휴대폰에 내 모바일 명함·매장 안내 링크가 자동 발송되어 놓치는 손님을 잡아줍니다.</p>
-            <p>종이 명함 없이 통화 한 번으로 네이버 플레이스·위치·예약 안내까지 한꺼번에 전달해 재방문과 매출로 바로 이어집니다.</p>
-          </div>
-          <div class="cb-card-form">
-            <label class="cb-card-field"><span>가게 상호 (또는 성함)</span><input class="cb-card-input" id="cbShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
-            <label class="cb-card-field"><span>연락처 (선택)</span><input class="cb-card-input" id="cbPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
-          </div>
-          <a class="cb-card-btn" id="cbSmsBtn" href="sms:01045544145?body=%5B%EA%B0%9C%EC%9D%B8%20%ED%94%84%EB%A1%9C%ED%95%84%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%2B%20%EC%BD%9C%EB%B0%B1%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%ED%95%9C%20%EB%8B%AC%20%EB%AC%B4%EB%A3%8C%20%EC%B2%B4%ED%97%98%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8(%EB%98%90%EB%8A%94%20%EC%84%B1%ED%95%A8)%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)">💬 한 달 무료 체험 신청하기</a>
-          <button type="button" class="cb-card-copy" id="cbCopyBtn">📋 신청 문구 복사하기</button>
-          <p class="cb-card-note">버튼을 누르면 입력한 내용이 문자 창에 자동으로 채워집니다. 문자 앱이 열리지 않으면 복사해서 카톡·문자로 보내주세요.</p>
-        </div>
+          <span class="cb-card-title">📱 개인 프로필 페이지 + 콜백 서비스</span>
+          <span class="cb-card-sub">한 달 무료 체험 · 놓치는 전화를 단골로!</span>
+          <span class="cb-card-btn">👉 한 달 무료 체험 신청하기</span>
+        </button>
         <button type="button" class="cost-card" data-open="cost-consulting" aria-label="💼 매장 운영비 절감 컨설팅 무료 절감 진단·자료 받기">
           <span class="cost-card-badge">COST REDUCTION CONSULTING</span>
           <span class="cost-card-title">💼 매장 운영비 절감 컨설팅</span>
@@ -4014,6 +3990,34 @@
 
   <div class="toast" id="toolToast" role="status" aria-live="polite"></div>
 
+  <section class="view-window" id="view-callback-trial" data-view="callback-trial" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">📱 개인 프로필 페이지 + 콜백 서비스</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="cb-view-hero">
+        <span class="cb-view-badge">한 달 무료 체험</span>
+        <h2>📱 개인 프로필 페이지 + 콜백 서비스</h2>
+        <div class="cb-view-why">
+          <p>바쁜 영업 중 전화를 못 받거나 통화가 끝난 직후에도 고객 휴대폰에 내 모바일 명함·매장 안내 링크가 자동 발송되어 놓치는 손님을 잡아줍니다.</p>
+          <p>종이 명함 없이 통화 한 번으로 네이버 플레이스·위치·예약 안내까지 한꺼번에 전달해 재방문과 매출로 바로 이어집니다.</p>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-title">신청 정보 입력</div>
+        <div class="tool-grid2">
+          <label class="tool-field tool-span2"><span>가게 상호 (또는 성함)</span><input class="tool-input" id="cbShop" type="text" placeholder="예: 동림식당" autocomplete="organization" /></label>
+          <label class="tool-field tool-span2"><span>연락처 (선택)</span><input class="tool-input" id="cbPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" /></label>
+        </div>
+      </div>
+      <div class="req-actions">
+        <a class="req-btn req-btn-sms" id="cbSmsBtn" href="sms:01045544145?body=%5B%EA%B0%9C%EC%9D%B8%20%ED%94%84%EB%A1%9C%ED%95%84%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%2B%20%EC%BD%9C%EB%B0%B1%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%ED%95%9C%20%EB%8B%AC%20%EB%AC%B4%EB%A3%8C%20%EC%B2%B4%ED%97%98%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8(%EB%98%90%EB%8A%94%20%EC%84%B1%ED%95%A8)%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)">💬 한 달 무료 체험 신청하기</a>
+        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+    </div>
+  </section>
+
   <section class="view-window" id="view-cost-consulting" data-view="cost-consulting" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
@@ -4105,7 +4109,6 @@
           <button type="button" class="toggle-chip" data-req="매장 화재보험" aria-pressed="false"><span aria-hidden="true">🛡️</span> 매장 화재보험</button>
           <button type="button" class="toggle-chip" data-req="주류·창업 통합 상담" aria-pressed="false"><span aria-hidden="true">🍶</span> 주류·창업 통합 상담</button>
         </div>
-        <div class="tool-hint" id="costHint">보고 싶은 항목을 눌러 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.</div>
       </div>
       <div class="tool-card">
         <div class="tool-card-title">매장 정보 입력</div>
@@ -4117,13 +4120,9 @@
         </div>
       </div>
       <div class="req-actions">
-        <a class="req-btn req-btn-sms" id="costSmsBtn" href="sms:01045544145?body=%5BG_PLAT%20COMPANY%20%EB%A7%A4%EC%9E%A5%20%EC%9A%B4%EC%98%81%EB%B9%84%20%EC%A0%88%EA%B0%90%20%EC%BB%A8%EC%84%A4%ED%8C%85%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EA%B4%80%EC%8B%AC%20%ED%95%AD%EB%AA%A9%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 문자로 무료 절감 진단·자료 신청하기</a>
-        <button type="button" class="req-btn req-btn-copy" id="costCopyBtn">📋 신청 문구 복사하기</button>
+        <a class="req-btn req-btn-sms" id="costSmsBtn" href="sms:01045544145?body=%5BG_PLAT%20COMPANY%20%EB%A7%A4%EC%9E%A5%20%EC%9A%B4%EC%98%81%EB%B9%84%20%EC%A0%88%EA%B0%90%20%EC%BB%A8%EC%84%A4%ED%8C%85%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EA%B4%80%EC%8B%AC%20%ED%95%AD%EB%AA%A9%20%3A%20(%EC%84%A0%ED%83%9D%20%EC%97%86%EC%9D%8C)%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20(%EB%AF%B8%EC%9E%85%EB%A0%A5)%0A%E2%80%A2%20%EC%9A%94%EC%B2%AD%20%EB%A9%94%EB%AA%A8%20%3A%20(%EC%97%86%EC%9D%8C)">💬 무료 절감 컨설팅 신청하기</a>
         <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
-      <div class="tool-hint">문자 앱이 열리지 않는 환경(앱 안 미니앱 등)에서는 <b>📋 신청 문구 복사하기</b>를 누른 뒤 카카오톡·문자에 붙여넣어 보내주세요.</div>
-      <div class="req-preview-label">보내질 내용 미리보기</div>
-      <pre class="req-preview" id="costPreview" aria-live="polite"></pre>
 
       <div class="gplat-brand">
         <span class="gplat-brand-en">G_PLAT COMPANY</span>
@@ -6594,6 +6593,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "calc": "#calc",
       "service-req": "#service-req",
       "promo-tool": "#promo-tool",
+      "callback-trial": "#callback-trial",
       "cost-consulting": "#cost-consulting",
       "growth-mind": "#growth-mind"
     };
@@ -6607,10 +6607,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "calc": document.getElementById("view-calc"),
       "service-req": document.getElementById("view-service-req"),
       "promo-tool": document.getElementById("view-promo-tool"),
+      "callback-trial": document.getElementById("view-callback-trial"),
       "cost-consulting": document.getElementById("view-cost-consulting"),
       "growth-mind": document.getElementById("view-growth-mind")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "cost-consulting", "growth-mind"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind"];
     var current = null;
 
     function viewFromHash() {
@@ -7562,62 +7563,16 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 💼 매장 운영비 절감 컨설팅 신청 (원클릭 문자·복사·전화) */
+  /* 💼 매장 운영비 절감 컨설팅 신청 (원클릭 문자·전화) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
     var chips = document.querySelectorAll("#costChips .toggle-chip");
     var smsBtn = $("costSmsBtn");
-    var preview = $("costPreview");
-    var hint = $("costHint");
-    var HINT_DEFAULT = "보고 싶은 항목을 눌러 선택하세요. 선택한 내용은 아래 미리보기와 문자에 그대로 담깁니다.";
-    var toastTimer = null;
-
-    function toast(msg) {
-      var el = $("toolToast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
-    }
     function uaIsIOS() {
       var ua = navigator.userAgent || "";
       if (/iPhone|iPad|iPod/i.test(ua)) return true;
       return (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    }
-    function legacyCopy(text) {
-      try {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-1000px";
-        ta.style.left = "-1000px";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try { ta.setSelectionRange(0, text.length); } catch (e) {}
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        return ok;
-      } catch (err) {
-        return false;
-      }
-    }
-    function copyText(text, okMsg, failMsg) {
-      function ok() { toast(okMsg); }
-      function fail() { toast(failMsg); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          navigator.clipboard.writeText(text).then(ok, function () {
-            if (legacyCopy(text)) ok(); else fail();
-          });
-          return;
-        } catch (e) {}
-      }
-      if (legacyCopy(text)) ok(); else fail();
     }
     function selected() {
       var items = [];
@@ -7639,10 +7594,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     function refresh() {
       var body = buildBody();
-      if (preview) preview.textContent = body;
       if (smsBtn) smsBtn.setAttribute("href", "sms:01045544145" + (uaIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body));
-      var items = selected();
-      if (hint) hint.textContent = items.length ? ("선택된 항목 " + items.length + "개 : " + items.join(", ")) : HINT_DEFAULT;
     }
     for (var i = 0; i < chips.length; i++) {
       (function (chip) {
@@ -7661,26 +7613,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       })(fields[f]);
     }
     if (smsBtn) smsBtn.addEventListener("click", function () { refresh(); });
-    var copyBtn = $("costCopyBtn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        var body = buildBody();
-        copyText(
-          body,
-          "📋 신청 문구를 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
-          "복사가 막혀 있어요. 아래 미리보기 내용을 길게 눌러 복사해 주세요."
-        );
-        if (preview) {
-          try {
-            var range = document.createRange();
-            range.selectNodeContents(preview);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-          } catch (e) {}
-        }
-      });
-    }
     refresh();
   })();
   </script>
@@ -7702,56 +7634,15 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 📱 개인 프로필 페이지 + 콜백 서비스 한 달 무료 체험 신청 (원클릭 문자·복사) */
+  /* 📱 개인 프로필 페이지 + 콜백 서비스 한 달 무료 체험 신청 (원클릭 문자) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
     var smsBtn = $("cbSmsBtn");
-    var copyBtn = $("cbCopyBtn");
-    var toastTimer = null;
-    function toast(msg) {
-      var el = $("toolToast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
-    }
     function uaIsIOS() {
       var ua = navigator.userAgent || "";
       if (/iPhone|iPad|iPod/i.test(ua)) return true;
       return (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    }
-    function legacyCopy(text) {
-      try {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-1000px";
-        ta.style.left = "-1000px";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try { ta.setSelectionRange(0, text.length); } catch (e) {}
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        return ok;
-      } catch (err) { return false; }
-    }
-    function copyText(text, okMsg, failMsg) {
-      function ok() { toast(okMsg); }
-      function fail() { toast(failMsg); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          navigator.clipboard.writeText(text).then(ok, function () {
-            if (legacyCopy(text)) ok(); else fail();
-          });
-          return;
-        } catch (e) {}
-      }
-      if (legacyCopy(text)) ok(); else fail();
     }
     function buildBody() {
       return [
@@ -7772,15 +7663,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       })(fields[i]);
     }
     if (smsBtn) smsBtn.addEventListener("click", function () { refresh(); });
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        copyText(
-          buildBody(),
-          "📋 신청 문구를 복사했어요. 카톡·문자에 붙여넣어 보내주세요.",
-          "복사가 막혀 있어요. 문자로 보내주세요 : 010-4554-4145"
-        );
-      });
-    }
     refresh();
   })();
   </script>
