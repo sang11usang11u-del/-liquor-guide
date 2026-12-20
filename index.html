@@ -2426,9 +2426,14 @@
     .bottle-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .bottle-fields .tool-field { font-size: 11px; }
     .bottle-fields .tool-input { padding: 9px 8px; font-size: 15px; }
-    .bottle-margin { margin-top: 7px; font-size: 12.5px; font-weight: 700; color: #c9cedb; }
+    .bottle-margin { margin-top: 7px; font-size: 12.5px; font-weight: 700; color: #c9cedb; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
     .bottle-margin b { color: #ffd166; font-weight: 900; }
     .bottle-margin b.neg { color: #ff8f8f; }
+    .bottle-share { font-size: 11.5px; font-weight: 800; color: #9aa1af; font-variant-numeric: tabular-nums; }
+    @media (max-width: 370px) {
+      .bottle-fields { gap: 5px; }
+      .bottle-fields .tool-input { padding: 9px 6px; font-size: 14px; }
+    }
 
     .chip-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
     .toggle-chip {
@@ -3864,7 +3869,7 @@
 
       <div class="tool-panel" id="calcPanelBottle" data-panel="bottle" hidden>
         <div class="tool-card">
-          <div class="tool-card-title">주종별 병 단가 <small>매입가·판매가·하루 판매 병수</small></div>
+          <div class="tool-card-title">주종별 단가 (병·잔) <small>매입가·판매가·하루 판매 수량</small></div>
           <div class="bottle-row">
             <div class="bottle-name">🍶 소주</div>
             <div class="bottle-fields">
@@ -3872,7 +3877,7 @@
               <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bSojuPrice" type="number" inputmode="numeric" min="0" step="100" value="5000" /></label>
               <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bSojuQty" type="number" inputmode="numeric" min="0" step="1" value="30" /></label>
             </div>
-            <div class="bottle-margin">병당 마진 <b id="bSojuMargin">-</b></div>
+            <div class="bottle-margin"><span>병당 마진 <b id="bSojuMargin">-</b></span><span class="bottle-share" id="bSojuShare"></span></div>
           </div>
           <div class="bottle-row">
             <div class="bottle-name">🍺 맥주</div>
@@ -3881,7 +3886,7 @@
               <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bBeerPrice" type="number" inputmode="numeric" min="0" step="100" value="5000" /></label>
               <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bBeerQty" type="number" inputmode="numeric" min="0" step="1" value="20" /></label>
             </div>
-            <div class="bottle-margin">병당 마진 <b id="bBeerMargin">-</b></div>
+            <div class="bottle-margin"><span>병당 마진 <b id="bBeerMargin">-</b></span><span class="bottle-share" id="bBeerShare"></span></div>
           </div>
           <div class="bottle-row">
             <div class="bottle-name">🏺 전통주</div>
@@ -3890,28 +3895,65 @@
               <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bTradPrice" type="number" inputmode="numeric" min="0" step="100" value="18000" /></label>
               <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bTradQty" type="number" inputmode="numeric" min="0" step="1" value="5" /></label>
             </div>
-            <div class="bottle-margin">병당 마진 <b id="bTradMargin">-</b></div>
+            <div class="bottle-margin"><span>병당 마진 <b id="bTradMargin">-</b></span><span class="bottle-share" id="bTradShare"></span></div>
+          </div>
+          <div class="bottle-row">
+            <div class="bottle-name">🍻 생맥주</div>
+            <div class="bottle-fields">
+              <label class="tool-field"><span>매입가(원)</span><input class="tool-input" id="bDraftCost" type="number" inputmode="numeric" min="0" step="10" value="1400" /></label>
+              <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bDraftPrice" type="number" inputmode="numeric" min="0" step="100" value="5000" /></label>
+              <label class="tool-field"><span>일 판매(잔)</span><input class="tool-input" id="bDraftQty" type="number" inputmode="numeric" min="0" step="1" value="10" /></label>
+            </div>
+            <div class="bottle-margin"><span>잔당 마진 <b id="bDraftMargin">-</b></span><span class="bottle-share" id="bDraftShare"></span></div>
+          </div>
+          <div class="bottle-row">
+            <div class="bottle-name">🌍 세계맥주</div>
+            <div class="bottle-fields">
+              <label class="tool-field"><span>매입가(원)</span><input class="tool-input" id="bWorldCost" type="number" inputmode="numeric" min="0" step="10" value="3200" /></label>
+              <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bWorldPrice" type="number" inputmode="numeric" min="0" step="100" value="8000" /></label>
+              <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bWorldQty" type="number" inputmode="numeric" min="0" step="1" value="5" /></label>
+            </div>
+            <div class="bottle-margin"><span>병당 마진 <b id="bWorldMargin">-</b></span><span class="bottle-share" id="bWorldShare"></span></div>
+          </div>
+          <div class="bottle-row">
+            <div class="bottle-name">🫧 무알코올 맥주</div>
+            <div class="bottle-fields">
+              <label class="tool-field"><span>매입가(원)</span><input class="tool-input" id="bNonAlcCost" type="number" inputmode="numeric" min="0" step="10" value="2000" /></label>
+              <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bNonAlcPrice" type="number" inputmode="numeric" min="0" step="100" value="5000" /></label>
+              <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bNonAlcQty" type="number" inputmode="numeric" min="0" step="1" value="2" /></label>
+            </div>
+            <div class="bottle-margin"><span>병당 마진 <b id="bNonAlcMargin">-</b></span><span class="bottle-share" id="bNonAlcShare"></span></div>
+          </div>
+          <div class="bottle-row">
+            <div class="bottle-name">🥃 양주</div>
+            <div class="bottle-fields">
+              <label class="tool-field"><span>매입가(원)</span><input class="tool-input" id="bSpiritCost" type="number" inputmode="numeric" min="0" step="100" value="40000" /></label>
+              <label class="tool-field"><span>판매가(원)</span><input class="tool-input" id="bSpiritPrice" type="number" inputmode="numeric" min="0" step="1000" value="100000" /></label>
+              <label class="tool-field"><span>일 판매(병)</span><input class="tool-input" id="bSpiritQty" type="number" inputmode="numeric" min="0" step="1" value="1" /></label>
+            </div>
+            <div class="bottle-margin"><span>병당 마진 <b id="bSpiritMargin">-</b></span><span class="bottle-share" id="bSpiritShare"></span></div>
           </div>
         </div>
         <div class="tool-result" aria-live="polite">
           <div class="tr-month">
             <span>월(30일) 예상 주류 순이익</span>
             <b id="bMonthly">-</b>
-            <small>소주·맥주·전통주 합산 · 병당 마진 × 일 판매 병수 × 30일</small>
+            <small>7개 주종 합산 · 단위 마진 × 일 판매(병·잔) × 30일</small>
           </div>
           <div class="tr-grid">
             <div class="tr-item"><span>일 예상 순이익</span><b id="bDaily">-</b></div>
             <div class="tr-item"><span>하루 판매 합계</span><b id="bQtyTotal">-</b></div>
-            <div class="tr-item"><span>평균 병당 마진</span><b id="bAvgMargin">-</b></div>
-            <div class="tr-item"><span>30일 판매 병수</span><b id="bMonthlyQty">-</b></div>
+            <div class="tr-item"><span>평균 단위 마진</span><b id="bAvgMargin">-</b></div>
+            <div class="tr-item"><span>30일 판매 수량 (병·잔)</span><b id="bMonthlyQty">-</b></div>
           </div>
           <div class="tr-sim">
             <span class="tr-sim-badge">🔥 시뮬레이션</span>
-            <b id="bSimText">하루 5병 더 팔면 월 +0만 원</b>
-            <small id="bSimNote">평균 병당 마진 × 5병 × 30일</small>
+            <b id="bSimText">하루 5병·잔 더 팔면 월 +0만 원</b>
+            <small id="bSimNote">평균 단위 마진 × 5병·잔 × 30일</small>
           </div>
           <div class="tr-warn" id="bWarn" hidden></div>
         </div>
+        <div class="tool-hint">🍻 생맥주는 잔 단위, 나머지 6개 주종은 병 단위로 입력합니다. 일 판매를 0으로 두면 그 주종은 합계에서 빠집니다. 각 주종의 ‘이익 비중’은 하루 순이익에서 그 주종이 차지하는 비율입니다.</div>
       </div>
 
       <div class="tool-panel" id="calcPanelBep" data-panel="bep" hidden>
@@ -7648,12 +7690,17 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
 
     /* ── ② 병 주류·테이블 수익 계산기 ────────────────────────── */
     var BOTTLE_ROWS = [
-      { key: "Soju", marginId: "bSojuMargin" },
-      { key: "Beer", marginId: "bBeerMargin" },
-      { key: "Trad", marginId: "bTradMargin" }
+      { key: "Soju", marginId: "bSojuMargin", shareId: "bSojuShare" },
+      { key: "Beer", marginId: "bBeerMargin", shareId: "bBeerShare" },
+      { key: "Trad", marginId: "bTradMargin", shareId: "bTradShare" },
+      { key: "Draft", marginId: "bDraftMargin", shareId: "bDraftShare" },
+      { key: "World", marginId: "bWorldMargin", shareId: "bWorldShare" },
+      { key: "NonAlc", marginId: "bNonAlcMargin", shareId: "bNonAlcShare" },
+      { key: "Spirit", marginId: "bSpiritMargin", shareId: "bSpiritShare" }
     ];
     function calcBottle() {
       var totalDaily = 0, totalQty = 0, negFound = false;
+      var contribs = [];
       for (var r = 0; r < BOTTLE_ROWS.length; r++) {
         var row = BOTTLE_ROWS[r];
         var c = num("b" + row.key + "Cost");
@@ -7670,10 +7717,26 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             el.classList.toggle("neg", m < 0);
           }
         }
-        if (p > 0) {
-          totalDaily += m * q;
+        var contrib = 0;
+        var counted = p > 0;
+        if (counted) {
+          contrib = m * q;
+          totalDaily += contrib;
           totalQty += q;
           if (m < 0) negFound = true;
+        }
+        contribs.push({ counted: counted, q: q, contrib: contrib });
+      }
+      for (var sr = 0; sr < BOTTLE_ROWS.length; sr++) {
+        var shareEl = $(BOTTLE_ROWS[sr].shareId);
+        if (!shareEl) continue;
+        var cc = contribs[sr];
+        if (totalDaily > 0 && cc.counted && cc.q > 0) {
+          var share = (cc.contrib / totalDaily) * 100;
+          var shareTxt = (Math.abs(share) >= 10 ? Math.round(share) : Math.round(share * 10) / 10) + "%";
+          shareEl.textContent = "이익 비중 " + shareTxt;
+        } else {
+          shareEl.textContent = "";
         }
       }
       var avg = totalQty > 0 ? totalDaily / totalQty : 0;
@@ -7684,19 +7747,19 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (!elMonthly) return;
       elMonthly.textContent = totalQty > 0 ? won(monthly) : "-";
       elDaily.textContent = totalQty > 0 ? won(totalDaily) : "-";
-      elQty.textContent = totalQty > 0 ? comma(totalQty) + "병" : "-";
+      elQty.textContent = totalQty > 0 ? comma(totalQty) + "병·잔" : "-";
       elAvg.textContent = totalQty > 0 ? won(avg) : "-";
-      elMQty.textContent = totalQty > 0 ? comma(totalQty * 30) + "병" : "-";
+      elMQty.textContent = totalQty > 0 ? comma(totalQty * 30) + "병·잔" : "-";
       if (totalQty > 0 && avg > 0) {
         var manText = extra >= 10000 ? ("+" + comma(Math.round(extra / 10000)) + "만 원") : ("+" + won(extra));
-        elSim.textContent = "하루 5병 더 팔면 월 " + manText;
-        elSimNote.textContent = "평균 병당 마진 " + won(avg) + " 기준 · 5병 × 30일 = " + won(extra);
+        elSim.textContent = "하루 5병·잔 더 팔면 월 " + manText;
+        elSimNote.textContent = "평균 단위 마진 " + won(avg) + " 기준 · 5병·잔 × 30일 = " + won(extra);
       } else if (totalQty > 0 && avg <= 0) {
-        elSim.textContent = "하루 5병 더 팔면 월 +0만 원";
+        elSim.textContent = "하루 5병·잔 더 팔면 월 +0만 원";
         elSimNote.textContent = "판매가가 매입가보다 낮아 추가 이익이 계산되지 않아요. 가격표를 확인해 주세요.";
       } else {
-        elSim.textContent = "하루 5병 더 팔면 월 +0만 원";
-        elSimNote.textContent = "매입가·판매가·일 판매 병수를 입력하면 시뮬레이션을 계산해 드립니다.";
+        elSim.textContent = "하루 5병·잔 더 팔면 월 +0만 원";
+        elSimNote.textContent = "매입가·판매가·일 판매 수량(병·잔)을 입력하면 시뮬레이션을 계산해 드립니다.";
       }
       if (negFound) {
         elWarn.textContent = "판매가가 매입가보다 낮은 주종이 있어요. 가격표를 확인해 주세요.";
@@ -7705,7 +7768,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         elWarn.hidden = true;
       }
     }
-    var BOTTLE_IDS = ["bSojuCost", "bSojuPrice", "bSojuQty", "bBeerCost", "bBeerPrice", "bBeerQty", "bTradCost", "bTradPrice", "bTradQty"];
+    var BOTTLE_KEYS = ["Soju", "Beer", "Trad", "Draft", "World", "NonAlc", "Spirit"];
+    var BOTTLE_IDS = [];
+    for (var bk = 0; bk < BOTTLE_KEYS.length; bk++) {
+      BOTTLE_IDS.push("b" + BOTTLE_KEYS[bk] + "Cost", "b" + BOTTLE_KEYS[bk] + "Price", "b" + BOTTLE_KEYS[bk] + "Qty");
+    }
     for (var bi = 0; bi < BOTTLE_IDS.length; bi++) {
       (function (id) {
         var el = $(id);
