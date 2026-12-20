@@ -188,6 +188,9 @@ def main():
     if lineup_path.exists():
         lineup_js = lineup_path.read_text(encoding="utf-8")
         deploy_html = deploy_html.replace('<script src="lineup_data.js"></script>', f"<script>\n{lineup_js}\n</script>")
+    # 미니앱(오프라인 웹뷰) 전용 data URI 사진 모음 lineup_imgs.js는 배포본(웹)에서는 쓰지 않는다.
+    # 배포본은 lineup_imgs/*.webp 파일을 상대 주소로 불러온다.
+    deploy_html = deploy_html.replace('  <script src="lineup_imgs.js"></script>\n', '')
     deploy_html = deploy_html.replace('<script src="data.js"></script>', f"<script>\n{deploy_data}\n</script>")
     deploy_html = deploy_html.replace('<script src="app.js"></script>', f"<script>\n{deploy_app}\n</script>")
     if deploy_area:
