@@ -1512,19 +1512,17 @@
     }
     .home-tile:not(.tile-primary):hover { background: rgba(245, 183, 39, 0.2); }
     .tile-wide { grid-column: 1 / -1; }
-    /* 1번 칸(1행 전체 폭): 오늘의 실전 가이드 — 넓어진 만큼 밑줄 포인트를 조금 더 크게 */
-    .home-tile.tile-primary.tile-wide { min-height: 80px; }
-    .home-tile.tile-primary.tile-wide .tile-ul { padding-bottom: 10px; }
-    /* 4번 칸(3행 왼쪽): 반칸 폭에서 글자가 어색하게 끊기지 않도록 두 줄 고정 */
+    /* 4번 칸(2행 2열): 반칸 폭에서 글자가 어색하게 끊기지 않도록 두 줄 고정 */
     .home-tile.tile-franchise {
       flex-direction: column;
       font-size: 14px;
       line-height: 1.35;
       padding: 12px 6px;
     }
-    .tile-franchise .tile-line, .tile-area .tile-line { display: block; white-space: nowrap; }
-    /* 5번 칸(3행 오른쪽): 📍 나의 지역 상권 분석 */
-    .home-tile.tile-area {
+    .tile-franchise .tile-line, .tile-area .tile-line, .tile-mz .tile-line { display: block; white-space: nowrap; }
+    /* 5번 칸(3행 왼쪽): 📍 나의 지역 상권 분석 / 6번 칸(3행 오른쪽): 🎯 MZ세대를 위한 영업 전략 */
+    .home-tile.tile-area,
+    .home-tile.tile-mz {
       flex-direction: column;
       font-size: 14px;
       line-height: 1.35;
@@ -1559,7 +1557,7 @@
     @media (min-width: 760px) {
       .home-tile { font-size: 16px; min-height: 82px; }
       .home-tile.tile-franchise { font-size: 15.5px; }
-      .home-tile.tile-area { font-size: 15.5px; }
+      .home-tile.tile-area, .home-tile.tile-mz { font-size: 15.5px; }
     }
 
     /* ── 전용 창(실전 가이드·신상 주류·추천 주류·소개 이벤트) ──── */
@@ -1973,6 +1971,40 @@
       .event-card-btn { font-size: 16px; }
     }
 
+    /* ── 🎯 MZ세대를 위한 영업 전략 전용 창 ───────────────────────── */
+    .mz-intro {
+      margin: 0 0 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.22), rgba(232, 111, 44, 0.12));
+      border: 1.5px solid rgba(245, 183, 39, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .mz-intro h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .mz-intro p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #f3e6cf;
+    }
+    .mz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .mz-card { scroll-margin-top: 78px; }
+    .mz-card h2 { font-size: 18.5px; }
+    .mz-card .num { background: linear-gradient(135deg, #EF4444, #B91C1C); }
+    .mz-card .box-title { letter-spacing: -0.01em; }
+
     /* ── 모든 페이지 제목·설명 줄바꿈/정렬 정비 ─────────────────── */
     h1, h2, h3, .liquor-title, .liquor-tagline, .rec-title, .fr-card-name, .ca-dtitle,
     .namecard-sec h2, .sec-sub, .view-head p, .ca-head p, .namecard-tip-tx,
@@ -1994,11 +2026,12 @@
         <div>
           <h1>첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h1>
           <div class="hero-tiles" role="navigation" aria-label="주류 가이드 메뉴">
-            <button type="button" class="home-tile tile-primary tile-wide" data-open="archive"><span class="tile-ul">오늘의 실전 가이드</span></button>
+            <button type="button" class="home-tile tile-primary" data-open="archive"><span class="tile-ul">오늘의 실전 가이드</span></button>
             <button type="button" class="home-tile" data-open="new-liquors">🆕 신상 주류 브리핑</button>
             <button type="button" class="home-tile" data-open="recommended-liquors">⭐ 추천 주류 라인업</button>
             <a class="home-tile tile-franchise" id="frOpenBtn" href="#franchise" aria-label="🏪 동림주류 검증 프랜차이즈 업종 변경"><span class="tile-line">🏪 동림주류 검증</span><span class="tile-line">프랜차이즈 업종 변경</span></a>
             <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 나의 지역 상권 분석"><span class="tile-line">📍 나의 지역</span><span class="tile-line">상권 분석</span></button>
+            <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 MZ세대를 위한 영업 전략"><span class="tile-line">🎯 MZ세대를 위한</span><span class="tile-line">영업 전략</span></button>
           </div>
         </div>
         <div class="hero-art">
@@ -2214,6 +2247,61 @@
       </div>
       <div class="namecard-tip"><span class="namecard-tip-ic" aria-hidden="true">📚</span> <span class="namecard-tip-tx"><b>매달 추첨을 통해</b> 자영업자 필수 도서 <span class="namecard-tip-book">「장사는 설계다」</span> <span class="namecard-tip-free">무료 지원해 드립니다.</span></span></div>
     </section>
+    </div>
+  </section>
+
+  <section class="view-window" id="view-mz-strategy" data-view="mz-strategy" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">🎯 MZ세대를 위한 영업 전략</span>
+    </div>
+    <div class="view-body">
+      <div class="mz-intro">
+        <h2>🎯 MZ세대를 위한 영업 전략</h2>
+        <p>MZ세대(2030)의 주류·외식 소비 흐름에 맞춰 거래처 매장과 주류 영업에 바로 써먹는 전략 가이드입니다.</p>
+      </div>
+      <div class="mz-list" id="mzStrategyList">
+
+<article class="card mz-card" id="mz-01" data-page="mz-01" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">
+  <div class="card-top"><div class="badges"><span class="num">전략 #01</span><span class="cat">응원 소비</span></div><span class="date-tag">2026-12-20</span></div>
+  <h2>MZ '응원 소비' × 단골 술집·지역 양조장 살리기</h2>
+  <div class="card-visual-box" id="vis-mz-01-1"><img src="mz_01_1.jpg" alt="MZ '응원 소비' × 단골 술집·지역 양조장 살리기" /></div>
+  <div class="card-visual-box" id="vis-mz-01-2"><img src="mz_01_2.jpg" alt="MZ '응원 소비' × 단골 술집·지역 양조장 살리기" /></div>
+  <p class="summary">MBC 뉴스데스크가 전한 요즘 MZ의 소비 방식은 <span class="pt">'응원 소비'</span>입니다. 폐점 위기에 몰린 토종 버블티 매장을 대학생들이 SNS 스토리에 방문 인증하며 되살렸고, 최근 보름 만에 <span class="pt">매출 100%·배달 매출 150%</span>가 늘었습니다. 손님이 먼저 '내 단골 가게'를 알리고 응원하는 흐름을 동네 술집과 지역 양조장 영업에 그대로 옮길 수 있습니다.</p>
+  <div class="box"><div class="box-title">💡 현장 배경</div>한때 전국 300곳이 넘던 매장이 100여 곳으로 줄자 대학생 2명이 '전국에 지점이 다시 생기는 그날까지' SNS 계정을 열었습니다. 방문 인증 사진과 <b>#되살리기운동</b> 해시태그가 퍼지며 폐점을 결정했던 대구의 한 매장이 영업을 이어갔고, 가맹 문의도 전달의 7배로 늘었습니다. 토스트 브랜드 아르바이트생이 올린 일하는 영상도 화제를 모으며 매출이 뛰었습니다. 광고가 아니라 손님과 직원이 올린 진짜 이야기가 사람을 모은 것입니다.</div>
+  <div class="box"><div class="box-title">✅ 실전 적용 3단계</div><ol class="steps"><li>단골 노포의 사연을 한 장 스토리 카드로 만들어 매장에서 촬영·인증하게 하고, <span class="pt">해시태그 이벤트와 '이달의 응원주' 인증 사진</span>을 게시판·SNS에 모은다.</li><li>소규모 지역 양조장·수제맥주·전통주를 <span class="pt">'이달의 응원주'로 한정 입점</span>해 양조장 스토리 카드를 메뉴판·테이블에 붙이고, 한 잔마다 응원 메시지 코스터를 건넨다.</li><li>주류해결사가 거래처를 직접 돌며 촬영한 <span class="pt">'현장 땀방울' 숏폼</span>을 지역 술집·양조장 스토리와 엮어 올려 동네 밀착 영업의 신뢰를 쌓는다.</li></ol></div>
+  <div class="effect"><b>기대 효과:</b> 광고비 대신 손님의 응원 스토리로 동네 술집과 지역 주류가 다시 찾아와, <span class="pt">거래처 충성도와 신규 유입</span>이 함께 살아납니다.</div>
+  <div class="targets"><span class="target-tag">#동네술집·노포</span><span class="target-tag">#지역양조장</span><span class="target-tag">#수제맥주·전통주</span><span class="target-tag">#2030 대학가 상권</span></div>
+  <div class="source-row"><b>출처:</b> <a href="https://imnews.imbc.com/replay/2026/nwdesk/article/10001812_37004.html">MBC 뉴스데스크 (2026-12-19)</a> · <a href="https://www.yna.co.kr/view/AKR20261217178800030">연합뉴스 (2026-12-18)</a></div>
+</article>
+
+<article class="card mz-card" id="mz-02" data-page="mz-02" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">
+  <div class="card-top"><div class="badges"><span class="num">전략 #02</span><span class="cat">지브라 스트라이핑</span></div><span class="date-tag">2026-12-20</span></div>
+  <h2>'지브라 스트라이핑' &amp; 무알코올·저도수 페어링</h2>
+  <div class="card-visual-box" id="vis-mz-02-1"><img src="mz_02_1.jpg" alt="'지브라 스트라이핑' &amp; 무알코올·저도수 페어링" /></div>
+  <div class="card-visual-box" id="vis-mz-02-2"><img src="mz_02_2.jpg" alt="'지브라 스트라이핑' &amp; 무알코올·저도수 페어링" /></div>
+  <p class="summary">오픈서베이 MZ세대 주류 트렌드 리포트 2026에서 MZ의 최근 1개월 주류 음용률은 <span class="pt">67.2%</span>로 2년 새 4.9%p 낮아졌고, 술을 마시지 않아도 술자리에 함께 앉는 '병행 소비'가 자리 잡았습니다. 무알코올 주류 경험률은 <span class="pt">77.4%</span>까지 올라, 한 잔을 길게 마시기보다 술과 비알코올을 번갈아 마시는 <span class="pt">'지브라 스트라이핑'</span>이 자연스러운 방식이 됐습니다.</p>
+  <div class="box"><div class="box-title">💡 현장 배경</div>MZ는 적게 마시지만 자리에서 일어나지는 않습니다. 20대 여성의 82.5%가 '마시는 공간·분위기'를 중요하게 봤고, 일반 소주·맥주보다 하이볼(18.1%)·과일 맥주(12.4%)·과일 소주(9.3%)·탄산주(8.2%) 같은 가벼운 술을 찾았습니다. 무알코올 경험률이 64.2%→77.4%로 오르고, 제로 맥주를 취급하는 식당은 1만 2,000곳에서 6만 4,000곳(5.3배)으로 늘었습니다. 무알코올·저도주를 술과 나란히 두면 테이블이 훨씬 오래 유지됩니다.</div>
+  <div class="box"><div class="box-title">✅ 실전 적용 3단계</div><ol class="steps"><li>메뉴를 <span class="pt">'첫 잔 생맥주 → 중간 무알코올·하이볼 → 마지막 입가심'</span> 3단계 세트로 구성하고, 무알코올 맥주·저도주 소주·하이볼 2~3종을 냉장고·메뉴판 앞줄에 둔다.</li><li>테이블에 <span class="pt">교차 음주 추천 카드·코스터</span>(예: '생맥주 한 잔 뒤엔 제로 맥주 한 잔')를 놓고, 직원이 술과 비알코올을 번갈아 권하도록 안내한다.</li><li>운전·건강·컨디션 이유로 술을 줄이는 손님에게도 자리를 지킬 수 있는 <span class="pt">무알코올 세트</span>를 제안해 체류시간과 추가 주문을 함께 지킨다.</li></ol></div>
+  <div class="effect"><b>기대 효과:</b> 술을 덜 마시는 MZ 테이블도 <span class="pt">'가볍게 여러 잔' 구조</span>로 바뀌어 체류시간과 테이블당 객단가가 지켜집니다.</div>
+  <div class="targets"><span class="target-tag">#2030 모임·대학가</span><span class="target-tag">#호프·주점</span><span class="target-tag">#이자카야</span><span class="target-tag">#운전·컨디션 손님</span></div>
+  <div class="source-row"><b>출처:</b> <a href="https://blog.opensurvey.co.kr/article/mz-alcoholic-beverage-2026-2/">오픈서베이 MZ세대 주류 트렌드 리포트 2026</a> · <a href="https://ecri-korea.org/nonalcoholic-beer-drinking-culture-2030-restaurant-report">일상문화연구소 (2026-11-20)</a></div>
+</article>
+
+<article class="card mz-card" id="mz-03" data-page="mz-03" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">
+  <div class="card-top"><div class="badges"><span class="num">전략 #03</span><span class="cat">공간·분위기·사진발</span></div><span class="date-tag">2026-12-20</span></div>
+  <h2>'공간·분위기·사진발'을 파는 2030 맞춤 주류 세팅</h2>
+  <div class="card-visual-box" id="vis-mz-03-1"><img src="mz_03_1.jpg" alt="'공간·분위기·사진발'을 파는 2030 맞춤 주류 세팅" /></div>
+  <div class="card-visual-box" id="vis-mz-03-2"><img src="mz_03_2.jpg" alt="'공간·분위기·사진발'을 파는 2030 맞춤 주류 세팅" /></div>
+  <p class="summary">오픈서베이 MZ세대 주류 트렌드 리포트 2026에 따르면 <span class="pt">20대 여성의 82.5%가 '마시는 공간·분위기'</span>를 중요하게 보고, 주종도 <span class="pt">하이볼(18.1%)·과일 맥주(12.4%)·탄산주(8.2%)</span>처럼 사진이 잘 나오는 술을 더 찾습니다. 혼술·소규모 2차 수요가 늘어 2~3인용 소용량·잔술 라인업과 잔·얼음·코스터 세팅이 곧 주류 주문을 만듭니다.</p>
+  <div class="box"><div class="box-title">💡 현장 배경</div>MZ의 최근 1개월 주류 음용률은 67.2%로 낮아졌지만 월 음용 횟수는 6.40회 — <b>자주, 가볍게, 예쁘게</b> 마십니다. 20대 여성은 일반 소주·맥주보다 하이볼·과일 맥주·과일 소주·탄산주를 상대적으로 더 찾고, 식사 반주 자리는 커피·차·음료(32.3%)가 대체 1위입니다. 공간과 분위기(82.5%)를 같이 내세우면 술을 덜 마시는 MZ도 '나만의 취향을 표현하러 찾는 가게'가 됩니다.</div>
+  <div class="box"><div class="box-title">✅ 실전 적용 3단계</div><ol class="steps"><li>하이볼·사케·증류주를 <span class="pt">2~3인용 잔술·소용량</span>으로 나눠 '가볍게 한 잔'과 '특별하게 한 잔'을 동시에 내놓고, 얼음·시트러스 가니시로 사진발을 살린다.</li><li><span class="pt">전용 잔·큼직한 얼음·브랜드 코스터·작은 테이블 조명</span>으로 '인스타 스토리에 올리고 싶은 한 잔'을 세팅하고, 메뉴판과 테이블에 촬영 추천 문구를 붙인다.</li><li>조명·좌석·인테리어 사진을 플레이스·SNS에 꾸준히 올려 <span class="pt">'분위기 좋은 곳'으로 검색·예약</span>되게 하고, 2차 손님에게 사진 잘 나오는 추천 조합을 먼저 제안한다.</li></ol></div>
+  <div class="effect"><b>기대 효과:</b> 사진발 좋은 잔술과 공간 세팅으로 '가볍게 한 잔' 2030 손님이 <span class="pt">2차·재방문</span>까지 이어져 테이블 회전과 객단가가 함께 오릅니다.</div>
+  <div class="targets"><span class="target-tag">#2030·여성 손님</span><span class="target-tag">#2차·소규모 모임</span><span class="target-tag">#호프·이자카야</span><span class="target-tag">#양식·펍</span></div>
+  <div class="source-row"><b>출처:</b> <a href="https://blog.opensurvey.co.kr/article/mz-alcoholic-beverage-2026-2/">오픈서베이 MZ세대 주류 트렌드 리포트 2026</a></div>
+</article>
+
+      </div>
     </div>
   </section>
 
@@ -4838,16 +4926,18 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "new-liquors": "#new-liquors",
       "recommended-liquors": "#recommended-liquors",
       "namecard-share": "#namecard-share",
-      "commercial-area": "#commercial-area"
+      "commercial-area": "#commercial-area",
+      "mz-strategy": "#mz-strategy"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
       "new-liquors": document.getElementById("view-new-liquors"),
       "recommended-liquors": document.getElementById("view-recommended-liquors"),
       "namecard-share": document.getElementById("view-namecard-share"),
-      "commercial-area": document.getElementById("view-commercial-area")
+      "commercial-area": document.getElementById("view-commercial-area"),
+      "mz-strategy": document.getElementById("view-mz-strategy")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy"];
     var current = null;
 
     function viewFromHash() {
@@ -4911,6 +5001,17 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           openView(btn.getAttribute("data-open"));
         });
       })(openers[i]);
+    }
+    // MZ 영업 전략 만화도 눌러서 크게 보기(라이트박스)
+    var mzList = document.getElementById("mzStrategyList");
+    if (mzList) {
+      mzList.addEventListener("click", function (e) {
+        var img = e.target.closest(".card-visual-box img");
+        if (!img) return;
+        var mo = document.getElementById("imgModal");
+        var ms = document.getElementById("imgModalSrc");
+        if (mo && ms) { ms.src = img.src; mo.classList.add("open"); }
+      });
     }
     var backs = document.querySelectorAll("[data-home]");
     for (var j = 0; j < backs.length; j++) {
