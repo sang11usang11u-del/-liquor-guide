@@ -7,6 +7,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path("work/alcohol-sales-guide")
+INLINE_ARCHIVE = pathlib.Path("work/alcohol-sales-guide-inline-archive")
 DEPLOY = pathlib.Path("work/gh_pages_deploy")
 RAW_BASE = "https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/"
 
@@ -24,7 +25,17 @@ RED = "#EF4444"
 RED_SOFT = "rgba(239, 68, 68, 0.24)"
 
 
-def render_cards(items: list[dict]) -> str:
+def img_src_for_miniapp(card_img: str) -> str:
+    if (ROOT / card_img).exists():
+        return esc(card_img)
+    arch = INLINE_ARCHIVE / card_img
+    if arch.exists():
+        b64 = base64.b64encode(arch.read_bytes()).decode("ascii")
+        return f"data:image/jpeg;base64,{b64}"
+    return esc(card_img)
+
+
+def render_cards(items: list[dict], use_inline: bool = True) -> str:
     sorted_items = sorted(items, key=lambda x: x["id"], reverse=True)
     parts = []
     for idx, it in enumerate(sorted_items):
@@ -41,9 +52,10 @@ def render_cards(items: list[dict]) -> str:
             # 그림 카드는 토글 없이 카드 안에 처음부터 보이게 한다(누르면 라이트박스로 확대).
             boxes = []
             for img_idx, card_img in enumerate(card_imgs, 1):
+                src_val = img_src_for_miniapp(card_img) if use_inline else esc(card_img)
                 boxes.append(
                     f'<div class="card-visual-box" id="vis-{it["id"]}-{img_idx}">'
-                    f'<img src="{esc(card_img)}" alt="{esc(it["title"])}" />'
+                    f'<img src="{src_val}" alt="{esc(it["title"])}" />'
                     f"</div>"
                 )
             visual_html = "\n".join(boxes)
@@ -134,9 +146,20 @@ def main():
 
     (ROOT / "index.html").write_text(new_index, encoding="utf-8")
 
-    # Build standalone deploy HTML
+    # Build standalone deploy HTML (uses raw GitHub URLs, no base64 bloat)
+    deploy_cards_html = render_cards(data.get("items", []), use_inline=False)
+    deploy_index, _ = re.subn(
+        r'<div class="list" id="guideList">.*?</div>\s*\n\s*<!-- /guideList -->',
+        lambda _m: (
+            f'<div class="list" id="guideList">\n{deploy_cards_html}\n    </div>\n'
+            f'    <!-- /guideList -->'
+        ),
+        new_index,
+        count=1,
+        flags=re.S,
+    )
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
-    deploy_html = new_index
+    deploy_html = deploy_index
     deploy_data = data_raw
     deploy_app = app_js
 
