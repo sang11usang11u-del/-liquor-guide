@@ -1273,18 +1273,6 @@
     }
     .btn-sms { border: 0; cursor: pointer; font-family: inherit; }
     .namecard-tip b { color: #f0c065; font-weight: 800; }
-    .namecard-capture {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(229, 169, 60, 0.42);
-      background: rgba(229, 169, 60, 0.1);
-      color: #f7e7c4;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.55;
-      text-align: center;
-    }
     .rec-sec {
       margin-top: 26px;
       background: linear-gradient(160deg, rgba(32, 36, 46, 0.96), rgba(20, 22, 27, 0.98));
@@ -1999,10 +1987,9 @@
       <div class="namecard-actions">
         <a class="btn-download" id="downloadNamecardBtn" href="#" download="동림주류_주상돈상무_명함.jpg">📤 명함 공유하기 (카톡·문자)</a>
         <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EC%A3%BC%EB%A5%98%20%EC%97%85%EC%B2%B4%20%EC%97%B0%EA%B2%B0%20%EC%86%8C%EA%B0%9C%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD(%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90)%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20%0A%0A%E2%80%BB%20%EB%AC%B8%EC%9E%90%C2%B7%EC%B9%B4%ED%86%A1%20%EA%B3%B5%EC%9C%A0%20%ED%99%94%EB%A9%B4%20%EC%BA%A1%EC%B2%98%EB%B3%B8%EB%8F%84%20%ED%95%A8%EA%BB%98%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94!">💬 공유 인증 문자 보내기 (쿠폰 신청)</a>
+        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EC%A3%BC%EB%A5%98%20%EC%97%85%EC%B2%B4%20%EC%97%B0%EA%B2%B0%20%EC%86%8C%EA%B0%9C%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD(%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90)%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 공유 인증 문자 보내기 (쿠폰 신청)</a>
       </div>
-      <div class="namecard-capture">📸 문자나 카톡으로 <b>공유한 화면 캡처본</b>도 문자 보낼 때 함께 첨부해 주세요!</div>
-      <div class="namecard-tip"><b>공유 인증 문자 보내기</b> 버튼을 누르면 <b>010-4554-4145</b> 문자 창이 바로 열립니다. <b>가게 상호·지역·소개해 주실 가게 연락처</b>를 적고, 문자나 카톡 공유 화면 캡처본을 함께 첨부해 보내주세요! (명함 이미지를 누르면 크게 볼 수 있어요)</div>
+      <div class="namecard-tip"><b>공유 인증 문자 보내기</b> 버튼을 누르면 <b>010-4554-4145</b> 문자 창이 바로 열립니다. <b>가게 상호·지역·소개해 주실 가게 연락처</b>를 적어 보내주시면 확인 후 쿠폰을 발송해 드립니다! (명함 이미지를 누르면 크게 볼 수 있어요)</div>
     </section>
     </div>
   </section>
@@ -4147,9 +4134,7 @@ window.GUIDE_DATA = {
     "[주류 업체 연결 소개 이벤트 신청]\n" +
     "• 가게 상호 : \n" +
     "• 지역(예: 부산, 창원) : \n" +
-    "• 소개해 주실 가게 연락처 : \n" +
-    "\n" +
-    "※ 문자·카톡 공유 화면 캡처본도 함께 첨부해 주세요!";
+    "• 소개해 주실 가게 연락처 : ";
 
   // iOS는 sms:번호&body=..., Android 및 기타는 sms:번호?body=... 형식으로 본문을 채운다.
   function smsBuildUrl() {
