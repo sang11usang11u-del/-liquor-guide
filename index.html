@@ -194,7 +194,7 @@
 
     /* Hero */
     .hero {
-      padding: 52px 16px 38px;
+      padding: 24px 16px 30px;
       background:
         radial-gradient(circle at 80% 10%, rgba(232, 111, 44, 0.16), transparent 45%),
         radial-gradient(circle at 15% 80%, rgba(229, 169, 60, 0.12), transparent 45%),
@@ -206,7 +206,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 18px;
       align-items: center;
     }
     @media (min-width: 760px) {
@@ -1568,8 +1568,8 @@
       padding: 12px 6px;
     }
     @media (max-width: 759px) {
-      .hero { padding: 34px 16px 24px; }
-      .hero-in { gap: 18px; }
+      .hero { padding: 12px 16px 22px; }
+      .hero-in { gap: 14px; }
       .hero-art { max-width: 340px; }
     }
     @media (min-width: 760px) {
@@ -2060,78 +2060,64 @@
     /* 해시 주소(#archive 등)로 바로 열 때 제목이 상단 바 아래로 가리지 않게 */
     #archive, #new-liquors, #recommended-liquors, #commercial-area, #namecard-share { scroll-margin-top: 78px; }
 
-    /* ── 🍶 동림주류 사장님 라운지 (메인 상단 타이틀 · 2026-12-20 페이지 다크·골드 톤에 맞춰 별도 배경 없이 통일) ── */
+    /* ── 🍶 동림주류 사장님 라운지 (메인 상단 타이틀 · 2026-12-20 왼쪽 3줄 + 오른쪽 로고 컴팩트 헤더) ── */
     .lounge-head {
       grid-column: 1 / -1;
       position: relative;
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       min-width: 0;
       margin: 0;
-      padding: 2px 2px 0;
+      padding: 0 2px;
       background: none;
       border: 0;
       box-shadow: none;
     }
+    .lounge-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
     .lounge-title {
       margin: 0;
-      font-size: clamp(25px, 6.8vw, 42px);
+      font-size: clamp(22px, 6.4vw, 40px);
       font-weight: 900;
-      line-height: 1.16;
+      line-height: 1.12;
       letter-spacing: -0.035em;
       color: #ffd577;
       background: linear-gradient(100deg, #fff3d6 0%, #ffd577 44%, #e5a93c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      word-break: keep-all;
-    }
-    .lounge-sub {
-      margin: 10px 0 0;
-      font-size: clamp(15px, 3.9vw, 19px);
-      font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: -0.015em;
-      color: #e6dac4;
-      word-break: keep-all;
-    }
-    .lounge-divider {
-      display: block;
-      width: 100%;
-      height: 1.5px;
-      margin: 16px 0 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #f5b727 0%, rgba(245, 183, 39, 0.5) 38%, rgba(245, 183, 39, 0.16) 72%, rgba(245, 183, 39, 0) 100%);
-    }
-    .lounge-sign {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-width: 0;
-    }
-    .lounge-sign-text { min-width: 0; }
-    .lounge-owner {
-      font-size: clamp(17px, 4.5vw, 22px);
-      font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      word-break: keep-all;
+      white-space: nowrap;
     }
     .lounge-role {
-      margin-top: 3px;
-      font-size: clamp(13px, 3.3vw, 15px);
+      margin: 0;
+      font-size: clamp(13px, 3.5vw, 17px);
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.25;
       letter-spacing: -0.01em;
-      color: #c2b08d;
-      word-break: keep-all;
+      color: #e6dac4;
+      white-space: nowrap;
+    }
+    .lounge-owner {
+      margin: 0;
+      font-size: clamp(16px, 4.3vw, 21px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
     }
     .lounge-logo {
       flex: none;
-      width: clamp(64px, 17vw, 84px);
+      width: clamp(58px, 17vw, 96px);
       height: auto;
       display: block;
       border-radius: 12px;
@@ -3110,16 +3096,12 @@
     <section class="hero" id="top">
       <div class="hero-in">
         <header class="lounge-head">
-          <h1 class="lounge-title">동림주류 사장님 라운지</h1>
-          <p class="lounge-sub">주류 공급을 넘어 사장님의 성공을<br>함께합니다.</p>
-          <span class="lounge-divider" aria-hidden="true"></span>
-          <div class="lounge-sign">
-            <div class="lounge-sign-text">
-              <div class="lounge-owner">주류해결사 주상돈 상무</div>
-              <div class="lounge-role">거래처 전용 경영지원 플랫폼</div>
-            </div>
-            <img class="lounge-logo" src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="동림주류 로고" width="620" height="517" decoding="async">
+          <div class="lounge-copy">
+            <h1 class="lounge-title">동림주류 사장님 라운지</h1>
+            <p class="lounge-role">거래처 전용 경영지원 플랫폼</p>
+            <p class="lounge-owner">주류해결사 주상돈 상무</p>
           </div>
+          <img class="lounge-logo" src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="동림주류 로고" width="620" height="517" decoding="async">
         </header>
         <div>
           <div class="hero-tiles" role="navigation" aria-label="주류 가이드 메뉴">
