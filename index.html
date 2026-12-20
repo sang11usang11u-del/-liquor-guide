@@ -2995,7 +2995,7 @@
     /* 계산기 탭이 3개일 때 마지막 홀수 탭은 한 줄 전체 사용 */
     #view-calc .tool-tabs .tool-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-    /* 📦 간편 발주·카탈로그 : 주종별 인기 품목 */
+    /* 🥂 주류 추가·취급 문의 : 주종별 인기 품목 */
     .co-cats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
     .co-cat {
       display: flex;
@@ -3531,10 +3531,10 @@
                 <span class="tt-l1">홍보진단</span>
                 <span class="tt-l2">&amp; 문구생성</span>
               </button>
-              <button type="button" class="tool-tile" data-open="catalog-order" aria-label="📦 간편 발주·카탈로그">
-                <span class="tt-ic" aria-hidden="true">📦</span>
-                <span class="tt-l1">간편 발주</span>
-                <span class="tt-l2">· 카탈로그</span>
+              <button type="button" class="tool-tile" data-open="catalog-order" aria-label="🥂 주류 추가·취급 문의">
+                <span class="tt-ic" aria-hidden="true">🥂</span>
+                <span class="tt-l1">주류 추가</span>
+                <span class="tt-l2">· 취급 문의</span>
               </button>
               <button type="button" class="tool-tile" data-open="benefit-mall" aria-label="🎁 거래처 전용 혜택몰">
                 <span class="tt-ic" aria-hidden="true">🎁</span>
@@ -4820,12 +4820,12 @@
   <section class="view-window" id="view-catalog-order" data-view="catalog-order" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">📦 간편 발주·카탈로그</span>
+      <span class="view-title">🥂 주류 추가 · 취급 문의</span>
     </div>
     <div class="view-body tool-body">
       <div class="tool-head">
-        <h2>📦 동림주류 디지털 카탈로그 &amp; 간편 주문 요청</h2>
-        <p>주요 주종별 인기 품목을 한눈에 보고, 필요한 품목·수량·희망 배송일을 적어 문자로 간편 발주·재고 문의를 보내실 수 있습니다.</p>
+        <h2>🥂 동림주류 주류 추가 · 취급 문의</h2>
+        <p>주요 주종별 인기 품목을 한눈에 보고, 추가하거나 취급하고 싶은 주류와 수량·희망 배송일을 적어 문자로 바로 문의해 보세요.</p>
       </div>
 
       <div class="tool-card">
@@ -4864,11 +4864,11 @@
       </div>
 
       <div class="tool-card">
-        <div class="tool-card-title">간편 발주 · 문의 입력 <small>문의 유형을 고르고 내용을 적어 주세요</small></div>
+        <div class="tool-card-title">주류 추가 · 취급 문의 입력 <small>문의 유형을 고르고 내용을 적어 주세요</small></div>
         <div class="tool-field-block">
           <span class="tool-field-label">문의 유형</span>
           <div class="seg-row" data-group="orderType" role="group" aria-label="문의 유형 선택">
-            <button type="button" class="seg-chip on" data-val="간편 발주" aria-pressed="true">📦 간편 발주</button>
+            <button type="button" class="seg-chip on" data-val="주류 추가" aria-pressed="true">🥂 주류 추가</button>
             <button type="button" class="seg-chip" data-val="재고 문의" aria-pressed="false">📊 재고 문의</button>
           </div>
         </div>
@@ -4890,7 +4890,7 @@
       </div>
 
       <div class="req-actions">
-        <a class="req-btn req-btn-sms" id="coSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EA%B0%84%ED%8E%B8%20%EB%B0%9C%EC%A3%BC%C2%B7%EB%AC%B8%EC%9D%98%5D%0A%E2%80%A2%20%EB%AC%B8%EC%9D%98%20%EC%9C%A0%ED%98%95%20%3A%20%EA%B0%84%ED%8E%B8%20%EB%B0%9C%EC%A3%BC%0A%E2%80%A2%20%ED%9D%AC%EB%A7%9D%20%ED%92%88%EB%AA%A9%20%3A%20%0A%E2%80%A2%20%EC%88%98%EB%9F%89%20%3A%20%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 문자로 간편 발주·문의 보내기</a>
+        <a class="req-btn req-btn-sms" id="coSmsBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EC%A3%BC%EB%A5%98%20%EC%B6%94%EA%B0%80%C2%B7%EC%B7%A8%EA%B8%89%20%EB%AC%B8%EC%9D%98%5D%0A%E2%80%A2%20%EB%AC%B8%EC%9D%98%20%EC%9C%A0%ED%98%95%20%3A%20%EC%A3%BC%EB%A5%98%20%EC%B6%94%EA%B0%80%0A%E2%80%A2%20%ED%9D%AC%EB%A7%9D%20%ED%92%88%EB%AA%A9%20%3A%20%0A%E2%80%A2%20%EC%88%98%EB%9F%89%20%3A%20%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD%20%3A%20%0A%E2%80%A2%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 문자로 주류 추가·취급 문의 보내기</a>
         <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
       </div>
       <div class="tool-hint">입력하신 내용은 💬 문자 버튼을 누르는 즉시 문자 내용 칸에 그대로 채워집니다.</div>
@@ -8024,7 +8024,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
 
   <script>
-  /* 🛠️ 거래처 사장님 실전 도구 6종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 간편 발주·카탈로그 / 거래처 전용 혜택몰 / 상무님께 물어보세요) */
+  /* 🛠️ 거래처 사장님 실전 도구 6종 (수익·원가·손익분기 계산기 / 관청소·판촉물·AS 신청 / 무료 매장 홍보진단·AI 문구 비서 / 주류 추가·취급 문의 / 거래처 전용 혜택몰 / 상무님께 물어보세요) */
   (function () {
     function $(id) { return document.getElementById(id); }
     function num(id) {
@@ -8763,7 +8763,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     refreshPgMode();
 
     /* ══════════════════════════════════════════════════════════
-       ⑥ 📦 간편 발주·카탈로그
+       ⑥ 🥂 주류 추가·취급 문의
        ══════════════════════════════════════════════════════════ */
     function formatDateKo(v) {
       if (!v) return "";
@@ -8773,9 +8773,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     var coFields = ["coItem", "coQty", "coDate", "coShop", "coArea", "coPhone", "coMemo"];
     function coBody() {
-      var type = segValue("orderType") || "간편 발주";
+      var type = segValue("orderType") || "주류 추가";
       var lines = [
-        "[동림주류 간편 발주·문의]",
+        "[동림주류 주류 추가·취급 문의]",
         "• 문의 유형 : " + type,
         "• 희망 품목 : " + val("coItem"),
         "• 수량 : " + val("coQty")
