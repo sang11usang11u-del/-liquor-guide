@@ -1512,28 +1512,18 @@
     }
     .home-tile:not(.tile-primary):hover { background: rgba(245, 183, 39, 0.2); }
     .tile-wide { grid-column: 1 / -1; }
-    /* 4번 칸(2행 2열): 반칸 폭에서 글자가 어색하게 끊기지 않도록 두 줄 고정 */
+    /* 1번 칸(1행 전체 폭): 오늘의 실전 가이드 — 넓어진 만큼 밑줄 포인트를 조금 더 크게 */
+    .home-tile.tile-primary.tile-wide { min-height: 80px; }
+    .home-tile.tile-primary.tile-wide .tile-ul { padding-bottom: 10px; }
+    /* 4번 칸(3행 왼쪽): 반칸 폭에서 글자가 어색하게 끊기지 않도록 두 줄 고정 */
     .home-tile.tile-franchise {
       flex-direction: column;
       font-size: 14px;
       line-height: 1.35;
       padding: 12px 6px;
     }
-    .tile-franchise .tile-line { display: block; white-space: nowrap; }
-    /* 6번 칸(3행 오른쪽, 2열×3행 반칸): 붉은 테두리 + 은은한 붉은 글로우로 강조 */
-    .home-tile:not(.tile-primary).tile-event {
-      border: 2.5px solid #EF4444;
-      background: rgba(239, 68, 68, 0.13);
-      color: #fff3f3;
-      font-size: 14px;
-      line-height: 1.35;
-      padding: 12px 6px;
-      flex-direction: column;
-      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 0 20px rgba(239, 68, 68, 0.45), inset 0 0 18px rgba(239, 68, 68, 0.16);
-    }
-    .home-tile:not(.tile-primary).tile-event:hover { background: rgba(239, 68, 68, 0.22); }
-    .tile-event .tile-line, .tile-area .tile-line { display: block; white-space: nowrap; }
-    /* 5번 칸(3행 왼쪽): 📍 나의 지역 상권 분석 */
+    .tile-franchise .tile-line, .tile-area .tile-line { display: block; white-space: nowrap; }
+    /* 5번 칸(3행 오른쪽): 📍 나의 지역 상권 분석 */
     .home-tile.tile-area {
       flex-direction: column;
       font-size: 14px;
@@ -1569,7 +1559,7 @@
     @media (min-width: 760px) {
       .home-tile { font-size: 16px; min-height: 82px; }
       .home-tile.tile-franchise { font-size: 15.5px; }
-      .home-tile:not(.tile-primary).tile-event, .home-tile.tile-area { font-size: 15.5px; }
+      .home-tile.tile-area { font-size: 15.5px; }
     }
 
     /* ── 전용 창(실전 가이드·신상 주류·추천 주류·소개 이벤트) ──── */
@@ -1892,6 +1882,97 @@
       .naver-card-btn { font-size: 15px; }
     }
 
+    /* ── 🎁 동림주류 소개하기 이벤트 (홈 하단 빨간 강조 배너) ──────── */
+    .event-card {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 22px 18px 20px;
+      border-radius: 20px;
+      background:
+        radial-gradient(120% 140% at 86% 0%, rgba(255, 196, 120, 0.3), transparent 56%),
+        linear-gradient(155deg, #DC2626 0%, #B91C1C 48%, #7F1D1D 100%);
+      border: 2px solid rgba(254, 202, 202, 0.85);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(239, 68, 68, 0.35) inset, 0 0 30px rgba(220, 38, 38, 0.4);
+      color: #fff5f5;
+      text-align: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .event-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 24px rgba(220, 38, 38, 0.35);
+    }
+    .event-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 226, 226, 0.78);
+      color: #fff1f1;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .event-card-title {
+      display: block;
+      margin: 2px 0 0;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(80, 7, 7, 0.5);
+      text-wrap: balance;
+    }
+    .event-card-sub {
+      display: block;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #ffe4e4;
+      text-wrap: balance;
+    }
+    .event-card-sub b { color: #ffffff; font-weight: 900; }
+    .event-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 420px;
+      min-height: 54px;
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffffff, #ffe9e9);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: #991B1B;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      box-shadow: 0 10px 24px rgba(60, 0, 0, 0.35);
+    }
+    @media (max-width: 480px) {
+      .event-card { padding: 19px 14px 17px; border-radius: 18px; }
+      .event-card-title { font-size: 23px; }
+      .event-card-sub { font-size: 13.5px; }
+      .event-card-btn { font-size: 16px; }
+    }
+
     /* ── 모든 페이지 제목·설명 줄바꿈/정렬 정비 ─────────────────── */
     h1, h2, h3, .liquor-title, .liquor-tagline, .rec-title, .fr-card-name, .ca-dtitle,
     .namecard-sec h2, .sec-sub, .view-head p, .ca-head p, .namecard-tip-tx,
@@ -1913,17 +1994,22 @@
         <div>
           <h1>첫 잔부터 추가 주문까지,<br><span class="hl">술이 팔리는 매장</span>의 준비</h1>
           <div class="hero-tiles" role="navigation" aria-label="주류 가이드 메뉴">
-            <button type="button" class="home-tile tile-primary" data-open="archive"><span class="tile-ul">오늘의 실전 가이드</span></button>
+            <button type="button" class="home-tile tile-primary tile-wide" data-open="archive"><span class="tile-ul">오늘의 실전 가이드</span></button>
             <button type="button" class="home-tile" data-open="new-liquors">🆕 신상 주류 브리핑</button>
             <button type="button" class="home-tile" data-open="recommended-liquors">⭐ 추천 주류 라인업</button>
             <a class="home-tile tile-franchise" id="frOpenBtn" href="#franchise" aria-label="🏪 동림주류 검증 프랜차이즈 업종 변경"><span class="tile-line">🏪 동림주류 검증</span><span class="tile-line">프랜차이즈 업종 변경</span></a>
             <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 나의 지역 상권 분석"><span class="tile-line">📍 나의 지역</span><span class="tile-line">상권 분석</span></button>
-            <button type="button" class="home-tile tile-event" data-open="namecard-share" aria-label="🎁 주류 업체 연결 소개 이벤트"><span class="tile-line">🎁 주류 업체 연결</span><span class="tile-line">소개 이벤트</span></button>
           </div>
         </div>
         <div class="hero-art">
           <img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무" />
         </div>
+        <button type="button" class="event-card" data-open="namecard-share" aria-label="🎁 동림주류 소개하기 이벤트 참여하고 명함 공유하기">
+          <span class="event-card-badge">SPECIAL EVENT</span>
+          <span class="event-card-title">🎁 동림주류 소개하기 이벤트</span>
+          <span class="event-card-sub">☕ 스타벅스 아메리카노 쿠폰<br>📚 매달 「장사는 설계다」 도서 추첨</span>
+          <span class="event-card-btn">👉 이벤트 참여·명함 공유하기</span>
+        </button>
         <div class="naver-card" role="region" aria-label="네이버 플레이스 노출 핵심 요약본 PDF 다운로드">
           <span class="naver-card-badge">NAVER PLACE GUIDE · PDF</span>
           <h2 class="naver-card-title">네이버 플레이스 노출 핵심 요약본</h2>
@@ -2112,7 +2198,7 @@
   <section class="view-window" id="view-namecard-share" data-view="namecard-share" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">🎁 주류 업체 연결 소개 이벤트</span>
+      <span class="view-title">🎁 동림주류 소개하기 이벤트</span>
     </div>
     <div class="view-body">
     <section class="namecard-sec" id="namecard-share">
@@ -2124,7 +2210,7 @@
       <div class="namecard-actions">
         <a class="btn-download" id="downloadNamecardBtn" href="#" download="동림주류_주상돈상무_명함.jpg">📤 명함 공유하기 (카톡·문자)</a>
         <a class="btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EC%A3%BC%EB%A5%98%20%EC%97%85%EC%B2%B4%20%EC%97%B0%EA%B2%B0%20%EC%86%8C%EA%B0%9C%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD(%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90)%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 공유 인증 문자 보내기 (쿠폰 신청)</a>
+        <a class="btn-sms" id="smsOpenBtn" href="sms:01045544145?body=%5B%EB%8F%99%EB%A6%BC%EC%A3%BC%EB%A5%98%20%EC%86%8C%EA%B0%9C%ED%95%98%EA%B8%B0%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD%5D%0A%E2%80%A2%20%EA%B0%80%EA%B2%8C%20%EC%83%81%ED%98%B8%20%3A%20%0A%E2%80%A2%20%EC%A7%80%EC%97%AD(%EC%98%88%3A%20%EB%B6%80%EC%82%B0%2C%20%EC%B0%BD%EC%9B%90)%20%3A%20%0A%E2%80%A2%20%EC%86%8C%EA%B0%9C%ED%95%B4%20%EC%A3%BC%EC%8B%A4%20%EA%B0%80%EA%B2%8C%20%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%20">💬 공유 인증 문자 보내기 (쿠폰 신청)</a>
       </div>
       <div class="namecard-tip"><span class="namecard-tip-ic" aria-hidden="true">📚</span> <span class="namecard-tip-tx"><b>매달 추첨을 통해</b> 자영업자 필수 도서 <span class="namecard-tip-book">「장사는 설계다」</span> <span class="namecard-tip-free">무료 지원해 드립니다.</span></span></div>
     </section>
@@ -4268,7 +4354,7 @@ window.GUIDE_DATA = {
   var smsOpenBtn = document.getElementById("smsOpenBtn");
   var smsIsIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
   var SMS_BODY =
-    "[주류 업체 연결 소개 이벤트 신청]\n" +
+    "[동림주류 소개하기 이벤트 신청]\n" +
     "• 가게 상호 : \n" +
     "• 지역(예: 부산, 창원) : \n" +
     "• 소개해 주실 가게 연락처 : ";
