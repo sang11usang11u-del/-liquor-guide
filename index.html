@@ -3204,91 +3204,40 @@
     }
 
 
-    /* ── 📢 동림주류 주요 전달 사항 (홈 최상단 공지 배너 + 전용 창) ── */
-    .notice-banner {
-      border-color: rgba(255, 199, 96, 0.9);
+    /* ── 📢 동림주류 주요 전달 사항 (홈 최상단 직접 노출 공지 보드) ── */
+    .notice-board {
+      box-sizing: border-box;
+      width: 100%;
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 14px 14px 14px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 199, 96, 0.9);
       background: linear-gradient(135deg, rgba(24, 40, 78, 0.97), rgba(15, 19, 30, 0.99) 58%, rgba(26, 22, 14, 0.99));
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 213, 119, 0.1), inset 0 1px 0 rgba(255, 232, 190, 0.18);
     }
-    .notice-banner .lb-ic {
-      background: rgba(245, 183, 39, 0.2);
-      border-color: rgba(255, 199, 96, 0.62);
-      box-shadow: 0 0 14px rgba(245, 183, 39, 0.22);
+    .notice-board .nb-title {
+      display: block;
+      margin: 0 0 12px;
+      padding: 0 2px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      color: #ffe9bd;
+      word-break: keep-all;
     }
-    .notice-banner .lb-badge {
-      display: inline-block;
-      margin-bottom: 4px;
-      padding: 2px 8px 3px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 199, 96, 0.55);
-      background: rgba(245, 183, 39, 0.16);
-      color: #ffd98a;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      line-height: 1.35;
-    }
-    .notice-banner .lb-title { font-size: 18.5px; color: #ffe9bd; word-break: keep-all; }
-    .notice-banner .lb-sub { color: #d6deec; }
-    .notice-banner .lb-go {
-      padding: 6px 9px;
-      font-size: 12px;
-      background: linear-gradient(135deg, #ffe1a3, #f3ca74 45%, #e5a93c);
-      color: #17130c;
+    .notice-board .nb-slot {
+      min-height: 150px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 199, 96, 0.28);
+      background: radial-gradient(120% 100% at 50% 0%, rgba(245, 183, 39, 0.07), transparent 65%), #12161e;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
     }
     @media (max-width: 380px) {
-      .notice-banner .lb-badge { font-size: 9.5px; padding: 1px 6px 2px; }
-      .notice-banner .lb-title { font-size: 17px; }
-      .notice-banner .lb-go { padding: 5px 8px; font-size: 11px; }
+      .notice-board { padding: 12px; }
+      .notice-board .nb-title { font-size: 17.5px; }
     }
-
-    /* 📢 전달 사항 전용 창 */
-    #view-notice .view-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
-    .notice-body { max-width: 720px; padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
-    .notice-head { margin: 2px 2px 14px; }
-    .notice-head .notice-badge {
-      display: inline-block;
-      margin-bottom: 8px;
-      padding: 3px 10px 4px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 199, 96, 0.55);
-      background: rgba(245, 183, 39, 0.16);
-      color: #ffd98a;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      line-height: 1.35;
-    }
-    .notice-head h2 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.28; color: #fff; word-break: keep-all; }
-    .notice-head p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
-    .notice-card {
-      margin: 0 0 12px;
-      padding: 16px 16px 15px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(255, 199, 96, 0.45);
-      background: linear-gradient(160deg, rgba(32, 42, 64, 0.92), rgba(22, 25, 33, 0.96));
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
-    }
-    .notice-card p { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.72; color: #eef1f7; word-break: keep-all; }
-    .notice-card p + p { margin-top: 10px; }
-    .notice-img-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-height: 170px;
-      margin: 0 0 14px;
-      padding: 18px 16px;
-      border-radius: 16px;
-      border: 1.5px dashed rgba(245, 183, 39, 0.5);
-      background: radial-gradient(120% 100% at 50% 0%, rgba(245, 183, 39, 0.1), transparent 65%), #171b24;
-      text-align: center;
-    }
-    .notice-img-slot .notice-img-title { font-size: 15.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.4; color: #ffe1a3; word-break: keep-all; }
-    .notice-img-slot .notice-img-ic { font-size: 24px; line-height: 1; vertical-align: -2px; }
-    .notice-img-slot .notice-img-desc { max-width: 320px; font-size: 12.5px; font-weight: 600; line-height: 1.55; color: #b7c2d6; word-break: keep-all; }
-    .notice-actions { display: grid; gap: 8px; margin: 0; }
 
     .view-window .upgrade-body { padding-top: 16px; }
     .upg-body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
@@ -3723,15 +3672,11 @@
           </div>
           <img class="lounge-logo" src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="동림주류 로고" width="620" height="517" decoding="async">
         </header>
-        <button type="button" class="lineup-banner notice-banner" data-open="notice" aria-label="📢 동림주류 주요 전달 사항 — 거래처 사장님께 전하는 최신 공지·신상 안내를 확인해 보세요">
-          <span class="lb-ic" aria-hidden="true">📢</span>
-          <span class="lb-tx">
-            <span class="lb-badge">NOTICE · 전달 사항</span>
-            <span class="lb-title">동림주류 주요 전달 사항</span>
-            <span class="lb-sub">거래처 사장님께 전하는 최신 공지 · 신상 안내를 확인해 보세요</span>
-          </span>
-          <span class="lb-go" aria-hidden="true">확인하기 ›</span>
-        </button>
+        <section class="notice-board" aria-label="📢 동림주류 주요 전달 사항">
+          <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
+          <!-- [공지 문구·이미지 슬롯] 전달 사항 문구·포스터는 이 박스 안에 넣습니다 (예: <p>…</p> 또는 <img src="notice_01.jpg" alt="공지 포스터" />) -->
+          <div class="nb-slot" id="noticeBoardSlot"></div>
+        </section>
         <button type="button" class="lineup-banner" data-open="liquor-lineup" aria-label="📚 동림주류 주류 라인업 카탈로그 — 15개 주종 562품목 보기">
           <span class="lb-ic" aria-hidden="true">📚</span>
           <span class="lb-tx">
@@ -3792,33 +3737,6 @@
     </section>
 
   </div>
-
-  <section class="view-window" id="view-notice" data-view="notice" hidden aria-hidden="true">
-    <div class="view-bar">
-      <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">📢 동림주류 주요 전달 사항</span>
-    </div>
-    <div class="view-body notice-body">
-      <div class="notice-head">
-        <span class="notice-badge">NOTICE · 전달 사항</span>
-        <h2>📢 동림주류 주요 전달 사항</h2>
-        <p>동림주류 주상돈 상무가 거래처 사장님께 직접 전하는 공지 공간입니다.</p>
-      </div>
-      <!-- [공지 문구 슬롯] 전달 사항 본문은 이 카드 안의 문단을 수정·추가하세요 -->
-      <div class="notice-card" id="noticeTextSlot">
-        <p>안녕하세요, 동림주류 주상돈 상무입니다.<br>거래처 사장님들께 꼭 전해드려야 할 주류 공급 소식, 신제품 안내, 매장 운영에 도움 되는 주요 전달 사항을 이 공간에 모아 안내해 드립니다.</p>
-      </div>
-      <!-- [공지 이미지 슬롯] 전달 사항 포스터·사진은 이 자리에 넣습니다 (예: <img src="notice_01.jpg" alt="공지 포스터" />) -->
-      <div class="notice-img-slot" id="noticeImageSlot">
-        <strong class="notice-img-title"><span class="notice-img-ic" aria-hidden="true">🖼️</span> 공지 포스터·사진 안내 영역</strong>
-        <span class="notice-img-desc">새로운 전달 사항이나 이벤트 이미지가 등록되면 이 자리에 선명하게 표시됩니다.</span>
-      </div>
-      <div class="notice-actions">
-        <a class="req-btn req-btn-sms" href="sms:01045544145">💬 주상돈 상무에게 문자 보내기</a>
-        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-      </div>
-    </div>
-  </section>
 
   <section class="view-window" id="view-archive" data-view="archive" hidden aria-hidden="true">
     <div class="view-bar">
@@ -7847,7 +7765,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   /* 전용 창 전환(홈 ↔ 4개 창) + 해시·뒤로가기 연동 */
   (function () {
     var HASHES = {
-      "notice": "#notice",
       "archive": "#archive",
       "new-liquors": "#new-liquors",
       "recommended-liquors": "#recommended-liquors",
@@ -7866,7 +7783,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "beer-manager": "#beer-manager"
     };
     var WINS = {
-      "notice": document.getElementById("view-notice"),
       "archive": document.getElementById("view-archive"),
       "new-liquors": document.getElementById("view-new-liquors"),
       "recommended-liquors": document.getElementById("view-recommended-liquors"),
@@ -7884,7 +7800,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "sales-upgrade": document.getElementById("view-sales-upgrade"),
       "beer-manager": document.getElementById("view-beer-manager")
     };
-    var KEYS = ["notice", "archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "service-req", "promo-tool", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
