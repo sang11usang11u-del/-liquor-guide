@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=75" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=76" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=75" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=76" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -196,12 +196,98 @@
     .notice-board .nb-slot:empty { display: block; }
     .notice-board .nb-slot img { display: block; width: 100%; height: auto; }
     .notice-board .nb-slot p { margin: 0; padding: 12px 14px; font-size: 16px; font-weight: 700; line-height: 1.6; color: var(--navy); }
-    /* 2026-12-21 v=71: 주요 전달 사항 안내 카드 이미지(2008년생 주류 판매 안내) */
-    .notice-board .nb-slot.has-img { min-height: 0; border: 1.5px solid var(--line-strong); background: #FFFFFF; }
-    .notice-board .nb-img-btn { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .notice-board .nb-img-btn:active { transform: translateY(1px); }
-    .notice-board .nb-img-btn img { display: block; width: 100%; height: auto; }
-    .notice-board .nb-img-cap { padding: 7px 10px 8px; border-top: 1.5px solid var(--line); background: #F8FAFC; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--muted); text-align: center; word-break: keep-all; }
+    /* 2026-12-21 v=76: 주요 전달 사항을 이미지 없이 핵심 포인트 문구로 표시 */
+    .notice-board .nb-slot.nb-text {
+      min-height: 0;
+      padding: 13px 13px 14px;
+      border: 1.5px solid var(--line-strong);
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    }
+    .notice-board .nb-slot .nb-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--cta-soft-2);
+      color: var(--amber-dd);
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .notice-board .nb-slot .nb-headline {
+      margin: 9px 0 12px;
+      padding: 0;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: -0.035em;
+      color: var(--navy);
+      word-break: keep-all;
+    }
+    .notice-board .nb-slot .nb-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .notice-board .nb-slot .nb-point {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 10px 11px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .notice-board .nb-slot .nb-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .notice-board .nb-slot .nb-body { min-width: 0; }
+    .notice-board .nb-slot .nb-label {
+      margin: 0 0 2px;
+      padding: 0;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      word-break: keep-all;
+    }
+    .notice-board .nb-slot .nb-desc {
+      margin: 0;
+      padding: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      word-break: keep-all;
+    }
+    .notice-board .nb-slot .nb-desc b { font-weight: 900; }
+    .notice-board .nb-slot .nb-navy { color: var(--navy); }
+    .notice-board .nb-slot .nb-orange { color: var(--cta); }
+    .notice-board .nb-slot .nb-warn {
+      display: inline-block;
+      margin: 6px 0 0;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--cta-soft);
+      color: var(--cta);
+      font-size: 14.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 760px) {
+      .notice-board .nb-slot .nb-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
 
     /* 홈 주요 메뉴 카드 3개 — 카드 전체가 넓고 두툼한 터치 버튼 */
     .lineup-banner {
@@ -1878,11 +1964,33 @@
         <section class="notice-board" aria-label="📢 동림주류 주요 전달 사항">
           <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
           <!-- [공지 문구·이미지 슬롯] 전달 사항 문구·포스터는 이 박스 안에 넣습니다 (예: <p>…</p> 또는 <img src="notice_01.jpg" alt="공지 포스터" />) -->
-          <div class="nb-slot has-img" id="noticeBoardSlot">
-            <button type="button" class="nb-img-btn" id="noticeCardBtn" aria-label="2027년 1월 1일 0시부터 2008년생 주류 판매 가능! 안내 카드 크게 보기">
-              <img src="notice_2008_2027.webp" alt="2027년 1월 1일 0시부터 2008년생 주류 판매 가능! 출생연도 기준·영업정지 기준·피해 예방 체크 안내 카드" width="1080" height="1080" decoding="async" />
-            </button>
-            <div class="nb-img-cap">🔍 이미지를 누르면 크게 볼 수 있어요</div>
+          <div class="nb-slot nb-text" id="noticeBoardSlot">
+            <span class="nb-badge">12.21 안내 · 연말연시 필독</span>
+            <p class="nb-headline">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</p>
+            <ol class="nb-points">
+              <li class="nb-point">
+                <span class="nb-num" aria-hidden="true">1</span>
+                <div class="nb-body">
+                  <p class="nb-label">출생연도 기준</p>
+                  <p class="nb-desc">12월 31일 24시까지 <b class="nb-navy">2007년생</b> · 1월 1일 0시부터 <b class="nb-orange">2008년생</b></p>
+                  <p class="nb-warn">⚠ 자정 전 판매 주의!</p>
+                </div>
+              </li>
+              <li class="nb-point">
+                <span class="nb-num" aria-hidden="true">2</span>
+                <div class="nb-body">
+                  <p class="nb-label">영업정지 기준</p>
+                  <p class="nb-desc">적발 시(음식점·주점) <b class="nb-orange">1차 7일 · 2차 1개월 · 3차 2개월</b></p>
+                </div>
+              </li>
+              <li class="nb-point">
+                <span class="nb-num" aria-hidden="true">3</span>
+                <div class="nb-body">
+                  <p class="nb-label">피해 예방 체크</p>
+                  <p class="nb-desc">위조·타인 신분증 확인 <b class="nb-navy">CCTV 영상 확보</b> · 알바생 <b class="nb-orange">사전 교육·서명·안내문 기록</b></p>
+                </div>
+              </li>
+            </ol>
           </div>
         </section>
         <button type="button" class="lineup-banner" data-open="liquor-lineup" aria-label="🍺 취급 주류 한눈에 보기 — 15가지 주종 562개 상품 사진으로 바로 찾기">
@@ -5400,17 +5508,7 @@ window.GUIDE_DATA = {
     });
   }
 
-  // 📢 주요 전달 사항 안내 카드: 누르면 기존 이미지 확대 모달로 크게 보기
-  var noticeCardBtn = document.getElementById("noticeCardBtn");
-  if (noticeCardBtn) {
-    noticeCardBtn.addEventListener("click", function () {
-      var cardImg = noticeCardBtn.querySelector("img");
-      if (cardImg && imgModal && imgModalSrc) {
-        imgModalSrc.src = cardImg.src;
-        imgModal.classList.add("open");
-      }
-    });
-  }
+  // 📢 주요 전달 사항은 문구 전용 보드로 바뀌어 이미지 확대 핸들러를 두지 않는다(2026-12-21 v=76)
 
   renderStats();
   renderDates();
