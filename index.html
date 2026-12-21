@@ -1814,14 +1814,12 @@
     .ai-reply .pg-text { font-size: 15px; }
     .ai-reply .pg-block-head span { font-size: 14.5px; }
 
-    /* ── 📸 플레이스 사진 디자인 신청 (2026-12-21 v=67, 2탭 정리 v=69) ── */
+    /* ── 📸 플레이스 사진 디자인 신청 (2026-12-21 v=67, 2탭 정리 v=69, 미리보기 삭제 v=70) ── */
     .tool-tabs-ai { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .tool-tabs-ai .tool-tab { min-height: 56px; padding: 8px 6px; font-size: 14px; line-height: 1.25; }
     .ai-photo-title { margin: 0 0 6px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; color: var(--navy); word-break: keep-all; }
     .ai-photo-lead { margin: 0 0 12px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--navy-2); word-break: keep-all; }
     .ai-photo-label small { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
-    .ai-photo-out { margin: 2px 0 0; }
-    .ai-photo-out .pg-text { font-size: 15px; }
     .ai-photo-copy { background: linear-gradient(135deg, var(--cta), var(--cta-d)); color: #FFFFFF; box-shadow: 0 8px 18px rgba(154, 52, 18, 0.26); }
 
   </style>
@@ -1860,14 +1858,6 @@
           </span>
           <span class="lb-go" aria-hidden="true">바로 보기 →</span>
         </button>
-        <button type="button" class="lineup-banner mall-banner" data-open="benefit-mall" aria-label="🎁 거래처 무료 혜택 · 지원받기 — 포스기 무료 · 샘플 신청 · 렌탈 · 콜백 서비스">
-          <span class="lb-ic" aria-hidden="true">🎁</span>
-          <span class="lb-tx">
-            <span class="lb-title">거래처 무료 혜택 · 지원받기</span>
-            <span class="lb-sub">포스기 무료 · 샘플 신청 · 렌탈 · 콜백 서비스</span>
-          </span>
-          <span class="lb-go" aria-hidden="true">바로 보기 →</span>
-        </button>
         <button type="button" class="lineup-banner ai-promo-banner" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — 손님 리뷰 답글, 네이버 플레이스 가게 사진 디자인 신청">
           <span class="lb-ic" aria-hidden="true">📢</span>
           <span class="lb-tx">
@@ -1875,6 +1865,14 @@
             <span class="lb-sub">손님 리뷰 답글, 네이버 플레이스 사진 디자인 신청</span>
           </span>
           <span class="lb-go" aria-hidden="true">제작소 열기 →</span>
+        </button>
+        <button type="button" class="lineup-banner mall-banner" data-open="benefit-mall" aria-label="🎁 거래처 무료 혜택 · 지원받기 — 포스기 무료 · 샘플 신청 · 렌탈 · 콜백 서비스">
+          <span class="lb-ic" aria-hidden="true">🎁</span>
+          <span class="lb-tx">
+            <span class="lb-title">거래처 무료 혜택 · 지원받기</span>
+            <span class="lb-sub">포스기 무료 · 샘플 신청 · 렌탈 · 콜백 서비스</span>
+          </span>
+          <span class="lb-go" aria-hidden="true">바로 보기 →</span>
         </button>
         <section class="hero-tools" aria-label="바로 쓰는 매장 계산기 · 도구">
           <div class="hero-tools-title">🛠️ 바로 쓰는 매장 계산기 · 도구</div>
@@ -2975,18 +2973,12 @@
             <label class="tool-field"><span>원하시는 느낌 / 요청사항</span><textarea class="tool-input tool-textarea" id="aiPhotoMemo" rows="3" placeholder="예: 대표 메뉴 글씨 크게, 깔끔한 톤"></textarea></label>
           </div>
         </div>
-        <div class="pg-out ai-photo-out">
-          <div class="pg-block">
-            <div class="pg-block-head"><span>📋 신청 문구 미리보기</span></div>
-            <pre class="pg-text" id="aiPhotoText"></pre>
-          </div>
-        </div>
         <div class="req-actions">
           <a class="req-btn req-btn-sms" id="aiPhotoSmsBtn" href="sms:01045544145">💬 주상돈 상무에게 문자로 신청하기</a>
           <button type="button" class="req-btn ai-photo-copy" id="aiPhotoCopyBtn">📋 신청 문구 복사하기</button>
           <a class="req-btn req-btn-call" href="tel:01045544145">📞 전화 상담 (010-4554-4145)</a>
         </div>
-        <div class="tool-hint" id="aiPhotoHint">신청 항목을 고르고 가게 이름을 적으면 위 신청 문구가 바로 채워집니다. 문자 버튼을 누르면 작성된 문구가 문자 앱에 자동으로 들어갑니다.</div>
+        <div class="tool-hint" id="aiPhotoHint">신청 항목을 고르고 가게 이름을 적은 뒤 문자 버튼을 누르면 고르신 항목과 가게 이름이 문자 앱에 자동으로 들어갑니다.</div>
       </div>
     </div>
   </section>
@@ -5999,7 +5991,7 @@ window.GUIDE_DATA = {
       })(replyFields[rf]);
     }
 
-    /* ── ② 네이버 플레이스 가게 사진 디자인 신청 (v=67) ───────── */
+    /* ── ② 네이버 플레이스 가게 사진 디자인 신청 (v=67, 미리보기 삭제 v=70) ── */
     var PHOTO_TO = "01045544145";
     var photoChips = view.querySelectorAll("#aiPhotoChips .toggle-chip");
     var photoSms = el("aiPhotoSmsBtn");
@@ -6029,8 +6021,6 @@ window.GUIDE_DATA = {
     }
     function refreshPhoto() {
       var body = photoBody();
-      var tx = el("aiPhotoText");
-      if (tx) tx.textContent = body;
       if (photoSms) photoSms.setAttribute("href", "sms:" + PHOTO_TO + (photoIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body));
     }
     for (var pc = 0; pc < photoChips.length; pc++) {
