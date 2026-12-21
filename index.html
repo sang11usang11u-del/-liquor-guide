@@ -1820,16 +1820,20 @@
     .ai-reply .pg-text { font-size: 15px; }
     .ai-reply .pg-block-head span { font-size: 14.5px; }
 
-    /* ── 📢📸 AI 홍보물 제작소 3탭 (2026-12-21 v=67 → 2탭 v=69 · 미리보기 삭제 v=70 → 홍보 글 통합 v=71) ── */
-    .tool-tabs-ai { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .tool-tabs-ai .tool-tab { min-height: 58px; padding: 7px 4px; font-size: 13px; line-height: 1.24; letter-spacing: -0.03em; }
+    /* ── 📢📸 AI 홍보물 제작소 4탭 1단 (2026-12-21 v=72: ①홍보 자가진단 · ②사장님 AI 문구 비서 · ③리뷰 답글 · ④플레이스 사진 디자인) ── */
+    .tool-tabs-ai { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .tool-tabs-ai .tool-tab { min-height: 58px; padding: 8px 6px; font-size: 14.5px; line-height: 1.25; letter-spacing: -0.03em; }
     @media (max-width: 360px) {
-      .tool-tabs-ai { gap: 4px; }
-      .tool-tabs-ai .tool-tab { font-size: 12px; padding: 6px 3px; }
+      .tool-tabs-ai { gap: 5px; }
+      .tool-tabs-ai .tool-tab { font-size: 12.5px; padding: 6px 4px; }
     }
-    .tool-tabs-sub { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
-    .tool-tabs-sub .sub-tab { min-height: 50px; padding: 8px 6px; font-size: 14.5px; }
-    .ai-copy-lead { margin: 0 2px 10px; font-size: 14.5px; font-weight: 700; line-height: 1.6; color: var(--navy-2); word-break: keep-all; }
+    @media (min-width: 620px) {
+      .tool-tabs-ai { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .tool-tabs-ai .tool-tab { font-size: 14px; padding: 8px 5px; }
+    }
+    @media (min-width: 860px) {
+      .tool-tabs-ai .tool-tab { font-size: 15.5px; }
+    }
     .ai-photo-title { margin: 0 0 6px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; color: var(--navy); word-break: keep-all; }
     .ai-photo-lead { margin: 0 0 12px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--navy-2); word-break: keep-all; }
     .ai-photo-label small { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
@@ -2803,18 +2807,13 @@
         <p>AI가 서투른 사장님들을 대신해 가게 홍보 글, 손님 리뷰 답글, 네이버 플레이스 가게 사진 디자인 신청까지 지원해 드립니다.</p>
       </div>
       <div class="tool-tabs tool-tabs-ai" role="tablist" aria-label="AI 홍보물 제작소 도구">
-        <button type="button" class="tool-tab on" data-tab="copy" role="tab" aria-selected="true">① 가게 홍보 글</button>
-        <button type="button" class="tool-tab" data-tab="reply" role="tab" aria-selected="false">② 리뷰 답글</button>
-        <button type="button" class="tool-tab" data-tab="placephoto" role="tab" aria-selected="false">③ 📸 플레이스 사진 디자인</button>
+        <button type="button" class="tool-tab on" data-tab="check" role="tab" aria-selected="true">① 홍보 자가진단</button>
+        <button type="button" class="tool-tab" data-tab="text" role="tab" aria-selected="false">② 사장님 AI 문구 비서</button>
+        <button type="button" class="tool-tab" data-tab="reply" role="tab" aria-selected="false">③ 리뷰 답글</button>
+        <button type="button" class="tool-tab" data-tab="placephoto" role="tab" aria-selected="false">④ 📸 플레이스 사진 디자인</button>
       </div>
 
-      <div class="tool-panel" id="aiPanelCopy" data-panel="copy">
-        <p class="ai-copy-lead">우리 가게 홍보 상태를 8문항으로 점검하고, 인스타 감성글·플레이스·블로그·메뉴판·리뷰 답글·모집·이벤트까지 5가지 문구를 만들어 드립니다.</p>
-        <div class="tool-tabs tool-tabs-sub" role="tablist" aria-label="가게 홍보 글 도구 종류">
-          <button type="button" class="sub-tab on" data-subtab="check" role="tab" aria-selected="true">① 홍보 자가진단</button>
-          <button type="button" class="sub-tab" data-subtab="text" role="tab" aria-selected="false">② 사장님 AI 문구 비서</button>
-        </div>
-      <div class="sub-panel" id="promoPanelCheck" data-subpanel="check">
+      <div class="tool-panel" id="promoPanelCheck" data-panel="check">
         <div class="tool-card">
           <div class="tool-card-title">우리 가게 홍보 체크리스트 <small>해당하는 항목을 모두 눌러 주세요</small></div>
           <ul class="check-list" id="promoChecks">
@@ -2844,7 +2843,7 @@
         </div>
       </div>
 
-      <div class="sub-panel" id="promoPanelText" data-subpanel="text" hidden>
+      <div class="tool-panel" id="promoPanelText" data-panel="text" hidden>
         <div class="tool-card">
           <div class="tool-card-title">가게 정보 입력 <small>비워 두면 '우리 가게'로 채워집니다</small></div>
           <div class="tool-grid2">
@@ -2933,7 +2932,6 @@
         </div>
         <div class="tool-hint" id="pgHint">가게 정보를 채우고 ✨ 문구 만들기를 누르면 선택한 종류의 문구가 만들어집니다.</div>
       </div>
-      </div>
 
       <div class="tool-panel" id="aiPanelReply" data-panel="reply" hidden>
         <div class="tool-card">
@@ -3016,7 +3014,7 @@
       <div class="pr-status" id="prStatus" role="status" aria-live="polite"></div>
       <div id="prResult" hidden></div>
       <div class="pr-note">※ 네이버 지도 모바일 검색 정확도순(최대 75위) 기준입니다. 저장수는 네이버 정책상 외부 공개가 제한되어 방문자·블로그 리뷰 수를 제공합니다.</div>
-      <button type="button" class="tool-cta tool-cta-sub" data-open="ai-promo" data-ai-tab="copy">📣 가게 홍보 글 만들기로 순위 올리기</button>
+      <button type="button" class="tool-cta tool-cta-sub" data-open="ai-promo" data-ai-tab="check">📣 가게 홍보 글 만들기로 순위 올리기</button>
     </div>
   </section>
 
@@ -5834,7 +5832,7 @@ window.GUIDE_DATA = {
     });
   }
   // ══════════════════════════════════════════════════════════════
-  // 📢 AI 홍보물 제작소 — ① 가게 홍보 글 · ② 리뷰 답글 · ③ 플레이스 사진 디자인 신청 (v=71)
+  // 📢 AI 홍보물 제작소 — ① 홍보 자가진단 · ② 사장님 AI 문구 비서 · ③ 리뷰 답글 · ④ 플레이스 사진 디자인 신청 (v=72, 1단 4탭)
   // ══════════════════════════════════════════════════════════════
   (function () {
     var view = document.getElementById("view-ai-promo");
@@ -5885,10 +5883,11 @@ window.GUIDE_DATA = {
 
     var state = { replyShown: false };
 
-    /* 탭 전환 — ① 가게 홍보 글 · ② 리뷰 답글 · ③ 플레이스 사진 디자인 (2026-12-21 v=71) */
+    /* 탭 전환 — ① 홍보 자가진단 · ② 사장님 AI 문구 비서 · ③ 리뷰 답글 · ④ 플레이스 사진 디자인 (2026-12-21 v=72, 1단 4탭) */
     var tabs = view.querySelectorAll(".tool-tabs-ai > .tool-tab");
     var tabPanels = view.querySelectorAll(".view-body > .tool-panel");
     function selectTab(key) {
+      if (key === "copy") key = "check"; // v=71 이전 통합 탭 키 호환
       var exists = false;
       for (var t = 0; t < tabs.length; t++) {
         if (tabs[t].getAttribute("data-tab") === key) exists = true;
@@ -6716,7 +6715,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     function sync() {
       if (location.hash === "#franchise") { show(null); return; }
       show(viewFromHash());
-      if (location.hash === "#promo-tool" && typeof window.aiPromoTab === "function") window.aiPromoTab("copy");
+      if (location.hash === "#promo-tool" && typeof window.aiPromoTab === "function") window.aiPromoTab("check");
     }
 
     var openers = document.querySelectorAll("[data-open]");
@@ -7173,7 +7172,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         })(tabs[i]);
       }
     }
-    initSubTabs("aiPanelCopy");
 
     /* ── 한 줄 선택 칩(.seg-row) ─────────────────────────────── */
     function initSegRows(rootSel) {
