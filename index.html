@@ -196,6 +196,12 @@
     .notice-board .nb-slot:empty { display: block; }
     .notice-board .nb-slot img { display: block; width: 100%; height: auto; }
     .notice-board .nb-slot p { margin: 0; padding: 12px 14px; font-size: 16px; font-weight: 700; line-height: 1.6; color: var(--navy); }
+    /* 2026-12-21 v=71: 주요 전달 사항 안내 카드 이미지(2008년생 주류 판매 안내) */
+    .notice-board .nb-slot.has-img { min-height: 0; border: 1.5px solid var(--line-strong); background: #FFFFFF; }
+    .notice-board .nb-img-btn { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .notice-board .nb-img-btn:active { transform: translateY(1px); }
+    .notice-board .nb-img-btn img { display: block; width: 100%; height: auto; }
+    .notice-board .nb-img-cap { padding: 7px 10px 8px; border-top: 1.5px solid var(--line); background: #F8FAFC; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--muted); text-align: center; word-break: keep-all; }
 
     /* 홈 주요 메뉴 카드 3개 — 카드 전체가 넓고 두툼한 터치 버튼 */
     .lineup-banner {
@@ -1847,7 +1853,12 @@
         <section class="notice-board" aria-label="📢 동림주류 주요 전달 사항">
           <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
           <!-- [공지 문구·이미지 슬롯] 전달 사항 문구·포스터는 이 박스 안에 넣습니다 (예: <p>…</p> 또는 <img src="notice_01.jpg" alt="공지 포스터" />) -->
-          <div class="nb-slot" id="noticeBoardSlot"></div>
+          <div class="nb-slot has-img" id="noticeBoardSlot">
+            <button type="button" class="nb-img-btn" id="noticeCardBtn" aria-label="2027년 1월 1일 0시부터 2008년생 주류 판매 가능! 안내 카드 크게 보기">
+              <img src="notice_2008_2027.webp" alt="2027년 1월 1일 0시부터 2008년생 주류 판매 가능! 출생연도 기준·영업정지 기준·피해 예방 체크 안내 카드" width="1080" height="1080" decoding="async" />
+            </button>
+            <div class="nb-img-cap">🔍 이미지를 누르면 크게 볼 수 있어요</div>
+          </div>
         </section>
         <button type="button" class="lineup-banner" data-open="liquor-lineup" aria-label="🍺 취급 주류 한눈에 보기 — 15가지 주종 562개 상품 사진으로 바로 찾기">
           <span class="lb-ic" aria-hidden="true">🍺</span>
@@ -5409,6 +5420,18 @@ window.GUIDE_DATA = {
     imgModalClose.addEventListener("click", function () { imgModal.classList.remove("open"); });
     imgModal.addEventListener("click", function (e) {
       if (e.target === imgModal) imgModal.classList.remove("open");
+    });
+  }
+
+  // 📢 주요 전달 사항 안내 카드: 누르면 기존 이미지 확대 모달로 크게 보기
+  var noticeCardBtn = document.getElementById("noticeCardBtn");
+  if (noticeCardBtn) {
+    noticeCardBtn.addEventListener("click", function () {
+      var cardImg = noticeCardBtn.querySelector("img");
+      if (cardImg && imgModal && imgModalSrc) {
+        imgModalSrc.src = cardImg.src;
+        imgModal.classList.add("open");
+      }
     });
   }
 
