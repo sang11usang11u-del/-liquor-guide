@@ -289,7 +289,7 @@
       .lineup-banner .lb-go { font-size: 15px; padding: 0 13px; }
     }
 
-    /* 🛠️ 바로 쓰는 매장 계산기 · 도구 — 넓고 높직한 카드 버튼 4개 */
+    /* 🛠️ 바로 쓰는 매장 계산기 · 도구 — 넓고 높직한 카드 버튼 3개 */
     .hero-tools {
       grid-column: 1 / -1;
       margin-top: 2px;
@@ -1221,7 +1221,7 @@
     /* ── 도구 공통 (계산기·홍보·순위) ─────────────────────────── */
     .tool-body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     .tool-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .tool-tab {
+    .tool-tab, .sub-tab {
       min-height: 54px;
       padding: 8px 8px;
       border-radius: 14px;
@@ -1237,9 +1237,9 @@
       -webkit-tap-highlight-color: transparent;
       word-break: keep-all;
     }
-    .tool-tab.on { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .tool-tab.on, .sub-tab.on { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
     #view-calc .tool-tabs .tool-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .tool-panel[hidden] { display: none; }
+    .tool-panel[hidden], .sub-panel[hidden] { display: none; }
     .tool-card {
       background: var(--card);
       border: 2px solid var(--line);
@@ -1814,9 +1814,16 @@
     .ai-reply .pg-text { font-size: 15px; }
     .ai-reply .pg-block-head span { font-size: 14.5px; }
 
-    /* ── 📸 플레이스 사진 디자인 신청 (2026-12-21 v=67, 2탭 정리 v=69, 미리보기 삭제 v=70) ── */
-    .tool-tabs-ai { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .tool-tabs-ai .tool-tab { min-height: 56px; padding: 8px 6px; font-size: 14px; line-height: 1.25; }
+    /* ── 📢📸 AI 홍보물 제작소 3탭 (2026-12-21 v=67 → 2탭 v=69 · 미리보기 삭제 v=70 → 홍보 글 통합 v=71) ── */
+    .tool-tabs-ai { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .tool-tabs-ai .tool-tab { min-height: 58px; padding: 7px 4px; font-size: 13px; line-height: 1.24; letter-spacing: -0.03em; }
+    @media (max-width: 360px) {
+      .tool-tabs-ai { gap: 4px; }
+      .tool-tabs-ai .tool-tab { font-size: 12px; padding: 6px 3px; }
+    }
+    .tool-tabs-sub { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+    .tool-tabs-sub .sub-tab { min-height: 50px; padding: 8px 6px; font-size: 14.5px; }
+    .ai-copy-lead { margin: 0 2px 10px; font-size: 14.5px; font-weight: 700; line-height: 1.6; color: var(--navy-2); word-break: keep-all; }
     .ai-photo-title { margin: 0 0 6px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; color: var(--navy); word-break: keep-all; }
     .ai-photo-lead { margin: 0 0 12px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--navy-2); word-break: keep-all; }
     .ai-photo-label small { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
@@ -1858,11 +1865,11 @@
           </span>
           <span class="lb-go" aria-hidden="true">바로 보기 →</span>
         </button>
-        <button type="button" class="lineup-banner ai-promo-banner" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — 손님 리뷰 답글, 네이버 플레이스 가게 사진 디자인 신청">
+        <button type="button" class="lineup-banner ai-promo-banner" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — AI가 서투른 사장님들을 대신해 홍보 글·리뷰 답글·사진 디자인을 지원해 드립니다">
           <span class="lb-ic" aria-hidden="true">📢</span>
           <span class="lb-tx">
             <span class="lb-title">AI 홍보물 제작소</span>
-            <span class="lb-sub">손님 리뷰 답글, 네이버 플레이스 사진 디자인 신청</span>
+            <span class="lb-sub">AI가 서투른 사장님들을 대신해 홍보 글·리뷰 답글·사진 디자인을 지원해 드립니다</span>
           </span>
           <span class="lb-go" aria-hidden="true">제작소 열기 →</span>
         </button>
@@ -1880,11 +1887,6 @@
             <button type="button" class="tool-tile tool-tile-hot" data-open="calc" aria-label="술 팔면 얼마 남을까? 주류 수익 계산기">
               <span class="tt-ic" aria-hidden="true">🧮</span>
               <span class="tt-tx"><span class="tt-l1">술 팔면 얼마 남을까?</span><span class="tt-l2">주류 수익 · 하이볼 원가 계산</span></span>
-              <span class="tt-go" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="tool-tile" data-open="promo-tool" aria-label="가게 홍보 글 자동 만들기">
-              <span class="tt-ic" aria-hidden="true">📣</span>
-              <span class="tt-tx"><span class="tt-l1">가게 홍보 글 자동 만들기</span><span class="tt-l2">홍보진단 &amp; 문구생성</span></span>
               <span class="tt-go" aria-hidden="true">→</span>
             </button>
             <button type="button" class="tool-tile" data-open="place-rank" aria-label="내 가게 네이버 순위 보기">
@@ -2779,22 +2781,29 @@
     </div>
   </section>
 
-  <section class="view-window" id="view-promo-tool" data-view="promo-tool" hidden aria-hidden="true">
+  <section class="view-window" id="view-ai-promo" data-view="ai-promo" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">📣 가게 홍보 글 자동 만들기</span>
+      <span class="view-title">📢 AI 홍보물 제작소</span>
     </div>
     <div class="view-body tool-body">
       <div class="tool-head">
-        <h2>📣 가게 홍보 글 자동 만들기</h2>
-        <p>우리 가게 홍보 상태를 8문항으로 점검하고, 인스타 감성글·플레이스·블로그·메뉴판·리뷰 답글·모집·이벤트까지 5가지 문구를 만들어 드립니다.</p>
+        <h2>📢 AI 홍보물 제작소</h2>
+        <p>AI가 서투른 사장님들을 대신해 가게 홍보 글, 손님 리뷰 답글, 네이버 플레이스 가게 사진 디자인 신청까지 지원해 드립니다.</p>
       </div>
-      <div class="tool-tabs" role="tablist" aria-label="홍보 도구 종류">
-        <button type="button" class="tool-tab on" data-tab="check" role="tab" aria-selected="true">① 홍보 자가진단</button>
-        <button type="button" class="tool-tab" data-tab="text" role="tab" aria-selected="false">② 사장님 AI 문구 비서</button>
+      <div class="tool-tabs tool-tabs-ai" role="tablist" aria-label="AI 홍보물 제작소 도구">
+        <button type="button" class="tool-tab on" data-tab="copy" role="tab" aria-selected="true">① 가게 홍보 글</button>
+        <button type="button" class="tool-tab" data-tab="reply" role="tab" aria-selected="false">② 리뷰 답글</button>
+        <button type="button" class="tool-tab" data-tab="placephoto" role="tab" aria-selected="false">③ 📸 플레이스 사진 디자인</button>
       </div>
 
-      <div class="tool-panel" id="promoPanelCheck" data-panel="check">
+      <div class="tool-panel" id="aiPanelCopy" data-panel="copy">
+        <p class="ai-copy-lead">우리 가게 홍보 상태를 8문항으로 점검하고, 인스타 감성글·플레이스·블로그·메뉴판·리뷰 답글·모집·이벤트까지 5가지 문구를 만들어 드립니다.</p>
+        <div class="tool-tabs tool-tabs-sub" role="tablist" aria-label="가게 홍보 글 도구 종류">
+          <button type="button" class="sub-tab on" data-subtab="check" role="tab" aria-selected="true">① 홍보 자가진단</button>
+          <button type="button" class="sub-tab" data-subtab="text" role="tab" aria-selected="false">② 사장님 AI 문구 비서</button>
+        </div>
+      <div class="sub-panel" id="promoPanelCheck" data-subpanel="check">
         <div class="tool-card">
           <div class="tool-card-title">우리 가게 홍보 체크리스트 <small>해당하는 항목을 모두 눌러 주세요</small></div>
           <ul class="check-list" id="promoChecks">
@@ -2824,7 +2833,7 @@
         </div>
       </div>
 
-      <div class="tool-panel" id="promoPanelText" data-panel="text" hidden>
+      <div class="sub-panel" id="promoPanelText" data-subpanel="text" hidden>
         <div class="tool-card">
           <div class="tool-card-title">가게 정보 입력 <small>비워 두면 '우리 가게'로 채워집니다</small></div>
           <div class="tool-grid2">
@@ -2913,25 +2922,9 @@
         </div>
         <div class="tool-hint" id="pgHint">가게 정보를 채우고 ✨ 문구 만들기를 누르면 선택한 종류의 문구가 만들어집니다.</div>
       </div>
-    </div>
-  </section>
-
-  <section class="view-window" id="view-ai-promo" data-view="ai-promo" hidden aria-hidden="true">
-    <div class="view-bar">
-      <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">📢 AI 홍보물 제작소</span>
-    </div>
-    <div class="view-body tool-body">
-      <div class="tool-head">
-        <h2>📢 AI 홍보물 제작소</h2>
-        <p>손님 리뷰 답글과 네이버 플레이스 가게 사진 디자인 신청을 한곳에서 할 수 있습니다.</p>
-      </div>
-      <div class="tool-tabs tool-tabs-ai" role="tablist" aria-label="AI 홍보물 제작소 도구">
-        <button type="button" class="tool-tab on" data-tab="reply" role="tab" aria-selected="true">① 리뷰 답글</button>
-        <button type="button" class="tool-tab" data-tab="placephoto" role="tab" aria-selected="false">② 📸 플레이스 사진 디자인</button>
       </div>
 
-      <div class="tool-panel" id="aiPanelReply" data-panel="reply">
+      <div class="tool-panel" id="aiPanelReply" data-panel="reply" hidden>
         <div class="tool-card">
           <div class="tool-card-title">손님 리뷰 정보 <small>비워 두면 '우리 가게'로 채워집니다</small></div>
           <div class="tool-field-block" style="margin-top:0;">
@@ -3012,7 +3005,7 @@
       <div class="pr-status" id="prStatus" role="status" aria-live="polite"></div>
       <div id="prResult" hidden></div>
       <div class="pr-note">※ 네이버 지도 모바일 검색 정확도순(최대 75위) 기준입니다. 저장수는 네이버 정책상 외부 공개가 제한되어 방문자·블로그 리뷰 수를 제공합니다.</div>
-      <button type="button" class="tool-cta tool-cta-sub" data-open="promo-tool">📣 가게 홍보 글 자동 만들기로 순위 올리기</button>
+      <button type="button" class="tool-cta tool-cta-sub" data-open="ai-promo" data-ai-tab="copy">📣 가게 홍보 글 만들기로 순위 올리기</button>
     </div>
   </section>
 
@@ -3409,6 +3402,11 @@
           <button type="button" class="bn-item" data-req="무료 홍보진단" aria-pressed="false">
             <span class="bn-ic" aria-hidden="true">📣</span>
             <span class="bn-tx"><b>무료 홍보진단</b><small>8문항 홍보 자가진단 + 맞춤 문구 무료 제작</small></span>
+            <span class="bn-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bn-item" data-req="우리 가게 네이버 플레이스 대신 관리받기" aria-pressed="false">
+            <span class="bn-ic" aria-hidden="true">📍</span>
+            <span class="bn-tx"><b>우리 가게 네이버 플레이스 대신 관리받기</b><small>네이버 플레이스 사진·메뉴·소식·리뷰 답글을 대신 관리해 드립니다</small></span>
             <span class="bn-check" aria-hidden="true"></span>
           </button>
           <button type="button" class="bn-item" data-req="운영비 절감 진단" aria-pressed="false">
@@ -5813,7 +5811,7 @@ window.GUIDE_DATA = {
     });
   }
   // ══════════════════════════════════════════════════════════════
-  // 📢 AI 홍보물 제작소 — 리뷰 답글 · 플레이스 사진 디자인 신청 (v=69)
+  // 📢 AI 홍보물 제작소 — ① 가게 홍보 글 · ② 리뷰 답글 · ③ 플레이스 사진 디자인 신청 (v=71)
   // ══════════════════════════════════════════════════════════════
   (function () {
     var view = document.getElementById("view-ai-promo");
@@ -5864,24 +5862,32 @@ window.GUIDE_DATA = {
 
     var state = { replyShown: false };
 
-    /* 탭 전환 */
-    var tabs = view.querySelectorAll(".tool-tab");
+    /* 탭 전환 — ① 가게 홍보 글 · ② 리뷰 답글 · ③ 플레이스 사진 디자인 (2026-12-21 v=71) */
+    var tabs = view.querySelectorAll(".tool-tabs-ai > .tool-tab");
+    var tabPanels = view.querySelectorAll(".view-body > .tool-panel");
+    function selectTab(key) {
+      var exists = false;
+      for (var t = 0; t < tabs.length; t++) {
+        if (tabs[t].getAttribute("data-tab") === key) exists = true;
+      }
+      if (!exists) return;
+      for (var t2 = 0; t2 < tabs.length; t2++) {
+        var on = tabs[t2].getAttribute("data-tab") === key;
+        tabs[t2].classList.toggle("on", on);
+        tabs[t2].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      for (var p = 0; p < tabPanels.length; p++) {
+        tabPanels[p].hidden = tabPanels[p].getAttribute("data-panel") !== key;
+      }
+    }
     for (var ti = 0; ti < tabs.length; ti++) {
       (function (tab) {
         tab.addEventListener("click", function () {
-          var key = tab.getAttribute("data-tab");
-          for (var t = 0; t < tabs.length; t++) {
-            var on = tabs[t] === tab;
-            tabs[t].classList.toggle("on", on);
-            tabs[t].setAttribute("aria-selected", on ? "true" : "false");
-          }
-          var panels = view.querySelectorAll(".tool-panel");
-          for (var p = 0; p < panels.length; p++) {
-            panels[p].hidden = panels[p].getAttribute("data-panel") !== key;
-          }
+          selectTab(tab.getAttribute("data-tab"));
         });
       })(tabs[ti]);
     }
+    window.aiPromoTab = selectTab;
     function segVal(group) {
       var chip = view.querySelector('.seg-row[data-group="' + group + '"] .seg-chip.on');
       return chip ? chip.getAttribute("data-val") : "";
@@ -6591,7 +6597,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "commercial-area": "#commercial-area",
       "mz-strategy": "#mz-strategy",
       "calc": "#calc",
-      "promo-tool": "#promo-tool",
       "callback-trial": "#callback-trial",
       "cost-consulting": "#cost-consulting",
       "growth-mind": "#growth-mind",
@@ -6610,7 +6615,6 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "commercial-area": document.getElementById("view-commercial-area"),
       "mz-strategy": document.getElementById("view-mz-strategy"),
       "calc": document.getElementById("view-calc"),
-      "promo-tool": document.getElementById("view-promo-tool"),
       "callback-trial": document.getElementById("view-callback-trial"),
       "cost-consulting": document.getElementById("view-cost-consulting"),
       "growth-mind": document.getElementById("view-growth-mind"),
@@ -6621,13 +6625,14 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "place-rank": document.getElementById("view-place-rank"),
       "ai-promo": document.getElementById("view-ai-promo")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "promo-tool", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
 
     function viewFromHash() {
       var h = location.hash || "";
+      if (h === "#promo-tool") return "ai-promo"; // 2026-12-21 v=71: 예전 홍보 글 전용 창 → AI 홍보물 제작소 ①탭
       for (var i = 0; i < KEYS.length; i++) {
         if (HASHES[KEYS[i]] === h) return KEYS[i];
       }
@@ -6688,6 +6693,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     function sync() {
       if (location.hash === "#franchise") { show(null); return; }
       show(viewFromHash());
+      if (location.hash === "#promo-tool" && typeof window.aiPromoTab === "function") window.aiPromoTab("copy");
     }
 
     var openers = document.querySelectorAll("[data-open]");
@@ -6696,6 +6702,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         btn.addEventListener("click", function (e) {
           e.preventDefault();
           openView(btn.getAttribute("data-open"));
+          var sub = btn.getAttribute("data-ai-tab");
+          if (sub && typeof window.aiPromoTab === "function") window.aiPromoTab(sub);
         });
       })(openers[i]);
     }
@@ -7121,7 +7129,28 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
     }
     initToolTabs("view-calc");
-    initToolTabs("view-promo-tool");
+    function initSubTabs(rootId) {
+      var root = $(rootId);
+      if (!root) return;
+      var tabs = root.querySelectorAll(".sub-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        (function (tab) {
+          tab.addEventListener("click", function () {
+            var key = tab.getAttribute("data-subtab");
+            for (var t = 0; t < tabs.length; t++) {
+              var on = tabs[t] === tab;
+              tabs[t].classList.toggle("on", on);
+              tabs[t].setAttribute("aria-selected", on ? "true" : "false");
+            }
+            var panels = root.querySelectorAll(".sub-panel");
+            for (var p = 0; p < panels.length; p++) {
+              panels[p].hidden = panels[p].getAttribute("data-subpanel") !== key;
+            }
+          });
+        })(tabs[i]);
+      }
+    }
+    initSubTabs("aiPanelCopy");
 
     /* ── 한 줄 선택 칩(.seg-row) ─────────────────────────────── */
     function initSegRows(rootSel) {
@@ -7141,7 +7170,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         })(rows[i]);
       }
     }
-    initSegRows("#view-promo-tool");
+    initSegRows("#view-ai-promo");
     function segValue(group) {
       var el = document.querySelector('.seg-row[data-group="' + group + '"] .seg-chip.on');
       return el ? el.getAttribute("data-val") : "";
@@ -7674,7 +7703,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         toast(PG_MODES[mode].done);
       });
     }
-    var pgCopy = document.querySelector("#view-promo-tool .pg-copy");
+    var pgCopy = document.querySelector("#pgOut .pg-copy");
     if (pgCopy) {
       pgCopy.addEventListener("click", function () {
         var el = $("pgText");
