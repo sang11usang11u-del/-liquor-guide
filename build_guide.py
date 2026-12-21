@@ -35,7 +35,22 @@ def img_src_for_miniapp(card_img: str) -> str:
     return esc(card_img)
 
 
+# 미니앱 전용 추가 만화 모음(comics_extra.js)에 data URI로 들어 있는 키들.
+# 폴더 80개 파일·페이지 20,480KB 한도 때문에 파일로 넣지 못한 만화는
+# 895×1120 크기의 빈 SVG를 src에 두고 data-comic 키로 comicsImgInit이 실제 data URI로 바꿔 끼운다(404 방지).
+EXTRA_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='895' height='1120'%3E%3C/svg%3E"
+
+
+def extra_comic_keys() -> set:
+    p = ROOT / "comics_extra.js"
+    if not p.exists():
+        return set()
+    keys = re.findall(r'"(card_[0-9A-Za-z_]+\.jpg)"\s*:', p.read_text(encoding="utf-8", errors="ignore"))
+    return set(keys)
+
+
 def render_cards(items: list[dict], use_inline: bool = True) -> str:
+    extra_keys = extra_comic_keys() if use_inline else set()
     sorted_items = sorted(items, key=lambda x: x["id"], reverse=True)
     parts = []
     for idx, it in enumerate(sorted_items):
@@ -52,10 +67,15 @@ def render_cards(items: list[dict], use_inline: bool = True) -> str:
             # 그림 카드는 토글 없이 카드 안에 처음부터 보이게 한다(누르면 라이트박스로 확대).
             boxes = []
             for img_idx, card_img in enumerate(card_imgs, 1):
-                src_val = img_src_for_miniapp(card_img) if use_inline else esc(card_img)
+                if use_inline and card_img in extra_keys:
+                    src_val = EXTRA_PLACEHOLDER
+                    extra_attr = f' data-comic="{esc(card_img)}"'
+                else:
+                    src_val = img_src_for_miniapp(card_img) if use_inline else esc(card_img)
+                    extra_attr = ""
                 boxes.append(
                     f'<div class="card-visual-box" id="vis-{it["id"]}-{img_idx}">'
-                    f'<img src="{src_val}" alt="{esc(it["title"])}" />'
+                    f'<img src="{src_val}"{extra_attr} alt="{esc(it["title"])}" />'
                     f"</div>"
                 )
             visual_html = "\n".join(boxes)
@@ -194,6 +214,8 @@ def main():
     # 미니앱(오프라인 웹뷰) 전용 만화 data URI 모음 comics_imgs.js 도 배포본(웹)에서는 쓰지 않는다.
     # 배포본은 gm_*/mz_* .jpg 파일을 상대 주소로 직접 불러온다.
     deploy_html = re.sub(r'[ \t]*<script src="comics_imgs\.js"></script>[ \t]*\r?\n?', '', deploy_html, count=1)
+    # 미니앱 전용 추가 만화 data URI 모음(comics_extra.js)도 배포본(웹)에서는 뺀다(웹은 raw GitHub의 jpg 파일을 쓴다).
+    deploy_html = re.sub(r'[ \t]*<script src="comics_extra\.js"></script>[ \t]*\r?\n?', '', deploy_html, count=1)
     deploy_html = re.sub(r'[ \t]*<script id="comicsImgInit">.*?</script>[ \t]*\r?\n?', '', deploy_html, count=1, flags=re.S)
     # 미니앱 원본의 data-comic="gm_10_1.jpg" 속성은 배포본(웹)에서 실제 상대 주소 src="gm_10_1.jpg" 로 바꿔 직접 불러온다.
     deploy_html = deploy_html.replace('data-comic="', 'src="')
