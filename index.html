@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=78" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=79" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=78" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=79" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -162,11 +162,12 @@
       width: 100%;
       grid-column: 1 / -1;
       margin: 0;
-      padding: 14px 14px 14px;
+      padding: 15px 14px 14px;
       border-radius: 20px;
-      border: 2px solid var(--gold-edge);
-      background: var(--card);
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.08);
+      /* 2026-12-22 v=79: 첫 화면 주요 전달 사항을 다른 섹션과 확연히 구분 — 3px 딥 로열 블루 테두리 + 비비드 오렌지 외곽 링 */
+      border: 3px solid #1E3A8A;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22), 0 12px 26px rgba(30, 58, 138, 0.18);
     }
     .notice-board::before {
       content: "";
@@ -200,13 +201,15 @@
     .notice-board .nb-slot.nb-text {
       min-height: 0;
       padding: 13px 13px 14px;
-      border: 1.5px solid var(--line-strong);
-      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border: 2px solid #1E40AF;
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 58%);
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
     }
     .notice-board .nb-slot .nb-badge {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
+      border: 1.5px solid #C2410C;
       background: var(--cta-soft-2);
       color: var(--amber-dd);
       font-size: 12.5px;
@@ -232,9 +235,10 @@
       gap: 10px;
       align-items: start;
       padding: 10px 11px;
-      border: 1.5px solid var(--line);
+      border: 2px solid #60A5FA;
       border-radius: 12px;
       background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 58, 138, 0.06);
     }
     .notice-board .nb-slot .nb-num {
       display: inline-flex;
@@ -278,6 +282,7 @@
       margin: 6px 0 0;
       padding: 2px 8px;
       border-radius: 7px;
+      border: 1.5px solid #EA580C;
       background: var(--cta-soft);
       color: var(--cta);
       font-size: 14.5px;
