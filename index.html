@@ -17,9 +17,10 @@
   <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v5.jpg" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
-       2026-12-21 동림주류 사장님 라운지 — 🌊 아쿠아 스플래시 + 딥 루미너스 블루
+       2026-12-21 동림주류 사장님 라운지 — 🌊 아쿠아 스플래시 + 딥 루미너스 블루 + 웜 앰버 골드
        아쿠아 화이트(#EEF7FC) + 순백 카드(#FFFFFF) + 딥 루미너스 블루 글씨·주버튼(#002E6E)
        + 아쿠아 스플래시(#0099D8 · #E3F4FC) 서브 포인트 / 큰 글씨·넓은 버튼
+       + 웜 앰버 골드(#D97706 · #B45309 · #F59E0B · #FEF3C7) 포인트 컬러를 15~20% 절제 배치
        ═══════════════════════════════════════════════════════════════ */
     :root {
       --bg: #EEF7FC;
@@ -42,6 +43,14 @@
       --gold-soft: #CDEFFC;
       --green-soft: #EAF6EE;
       --red: #D93025;
+      /* 🌡️ 웜 앰버 골드 포인트 — 딥 루미너스 블루(#002E6E)·아쿠아 스플래시(#0099D8)와 보색 조화 */
+      --amber: #D97706;      /* 주 앰버 골드 (장식선·테두리·아이콘 배경 강조) */
+      --amber-lt: #F59E0B;   /* 밝은 앰버 하이라이트 (얇은 포인트 바·상단 캡) */
+      --amber-d: #B45309;    /* 딥 앰버 (흰 글씨 대비 5.0:1 확보) */
+      --amber-dd: #92400E;   /* 더 깊은 앰버 (흰 글씨 대비 7.1:1 · 밝은 배경 위 글씨) */
+      --amber-soft: #FEF3C7; /* 연한 앰버 배경 (아이콘 박스·배지) */
+      --amber-pale: #FFFBEB; /* 가장 연한 앰버 (카드 배경 틴트) */
+      --amber-line: rgba(217, 119, 6, 0.45);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -138,7 +147,10 @@
     }
 
     /* 📢 주요 전달 사항 — 바로 노출, 빈 박스는 단정한 높이(76px) */
+    /* 2026-12-21: 상단에 웜 앰버 골드 얇은 포인트 바(아쿠아 테두리와 은은한 조화) */
     .notice-board {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       grid-column: 1 / -1;
       margin: 0;
@@ -147,6 +159,13 @@
       border: 2px solid var(--gold-edge);
       background: var(--card);
       box-shadow: 0 8px 20px rgba(0, 46, 110, 0.08);
+    }
+    .notice-board::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--amber-lt) 0%, var(--amber) 55%, var(--amber-d) 100%);
     }
     .notice-board .nb-title {
       display: block;
@@ -249,9 +268,10 @@
     .upgrade-banner { border-color: rgba(0, 153, 216, 0.55); border-left-color: var(--gold); }
     .upgrade-banner .lb-ic { background: var(--gold-soft); border-color: rgba(0, 153, 216, 0.35); }
     .upgrade-banner .lb-go { background: linear-gradient(135deg, #0E4D99, #002E6E); color: #FFFFFF; box-shadow: 0 5px 14px rgba(0, 46, 110, 0.28); }
-    .mall-banner { border-color: rgba(0, 153, 216, 0.55); border-left-color: var(--orange-d); }
-    .mall-banner .lb-ic { background: var(--gold-soft); border-color: rgba(0, 153, 216, 0.35); }
-    .mall-banner .lb-go { background: linear-gradient(135deg, #0E4D99, #002E6E); color: #FFFFFF; box-shadow: 0 5px 14px rgba(0, 46, 110, 0.28); }
+    /* 🎁 거래처 무료 혜택 · 지원받기 — 웜 앰버 골드 포인트(좌측 강조선·연한 앰버 아이콘·딥 앰버 버튼) */
+    .mall-banner { border-color: var(--amber-line); border-left-color: var(--amber); background: linear-gradient(180deg, var(--amber-pale) 0%, #FFFFFF 72%); }
+    .mall-banner .lb-ic { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.38); }
+    .mall-banner .lb-go { background: linear-gradient(135deg, var(--amber-d), var(--amber-dd)); color: #FFFFFF; box-shadow: 0 5px 14px rgba(180, 83, 9, 0.30); }
     @media (max-width: 380px) {
       .lineup-banner { padding: 13px 11px 12px 12px; gap: 5px 10px; }
       .lineup-banner .lb-ic { width: 44px; height: 44px; font-size: 24px; border-radius: 14px; }
@@ -335,6 +355,20 @@
       line-height: 1.4;
       color: var(--muted);
     }
+    /* 2026-12-21: 도구함 미세 앰버 포인트 — '실시간' 배지 */
+    .tool-tile .tt-live {
+      display: inline-block;
+      margin-right: 4px;
+      padding: 1px 7px 2px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-line);
+      color: var(--amber-dd);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
     .tool-tile .tt-go {
       flex: 0 0 auto;
       font-size: 22px;
@@ -385,9 +419,9 @@
       gap: 8px;
       padding: 22px 16px 18px;
       border-radius: 24px;
-      background: linear-gradient(160deg, #F2F9FE 0%, #DCEFFA 100%);
-      border: 2.5px solid var(--orange);
-      box-shadow: 0 12px 28px rgba(0, 46, 110, 0.16);
+      background: linear-gradient(160deg, var(--amber-pale) 0%, var(--amber-soft) 100%);
+      border: 2.5px solid var(--amber);
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.20);
       color: var(--navy);
       text-align: center;
       word-break: keep-all;
@@ -399,7 +433,7 @@
     }
     .event-card:active {
       transform: translateY(2px);
-      box-shadow: 0 7px 18px rgba(0, 46, 110, 0.18);
+      box-shadow: 0 7px 18px rgba(180, 83, 9, 0.22);
     }
     .event-card-badge {
       display: inline-flex;
@@ -407,7 +441,7 @@
       gap: 6px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: var(--orange);
+      background: linear-gradient(135deg, var(--amber-d), var(--amber-dd));
       color: #FFFFFF;
       font-size: 13.5px;
       font-weight: 900;
@@ -430,7 +464,7 @@
       font-size: 15.5px;
       font-weight: 700;
       line-height: 1.55;
-      color: #3B5570;
+      color: #5B4A1E;
       text-wrap: balance;
     }
     .event-card-sub b { color: var(--navy); font-weight: 900; }
@@ -1493,6 +1527,9 @@
     .gplat-brand .gplat-tel a { color: #8AD8F5; text-decoration: none; font-weight: 900; }
 
     /* ── 🎁 거래처 무료 혜택 · 지원받기 ──────────────────────── */
+    /* 2026-12-21: 웜 앰버 골드 포인트 — 상단 안내 강조선 · 안내 배지(콜백·운영비 블루 카드와 대비) */
+    #view-benefit-mall .tool-head { padding-left: 12px; border-left: 5px solid var(--amber); }
+    .tool-card-title small.bm-note-amber { display: inline-block; padding: 2px 9px 3px; border-radius: 999px; background: var(--amber-soft); border: 1.5px solid var(--amber-line); color: var(--amber-dd); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
     .bm-move-card { margin: 0 0 12px; }
     .bm-move { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .bm-move .cb-card, .bm-move .cost-card { grid-column: auto; justify-self: stretch; width: 100%; max-width: none; margin: 0; }
@@ -1507,11 +1544,11 @@
     .bn-tx b { display: block; font-size: 16.5px; font-weight: 900; color: var(--navy); line-height: 1.35; letter-spacing: -0.02em; }
     .bn-tx small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--muted); }
     .bn-check { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px; border: 2.5px solid var(--line-strong); background: #FFFFFF; display: grid; place-items: center; font-size: 16px; font-weight: 900; color: #002E6E; line-height: 1; }
-    .bn-item[aria-pressed="true"] { border-color: #00265C; background: linear-gradient(135deg, #0E4D99, var(--orange)); }
+    .bn-item[aria-pressed="true"] { border-color: var(--amber-d); background: linear-gradient(135deg, var(--amber-d), var(--amber-dd)); box-shadow: 0 5px 14px rgba(180, 83, 9, 0.28); }
     .bn-item[aria-pressed="true"] .bn-tx b { color: #FFFFFF; }
-    .bn-item[aria-pressed="true"] .bn-tx small { color: #E3F0FF; }
+    .bn-item[aria-pressed="true"] .bn-tx small { color: var(--amber-soft); }
     .bn-item[aria-pressed="true"] .bn-ic { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); }
-    .bn-item[aria-pressed="true"] .bn-check { border-color: #FFFFFF; background: #FFFFFF; }
+    .bn-item[aria-pressed="true"] .bn-check { border-color: var(--amber-soft); background: var(--amber-soft); color: var(--amber-dd); }
     .bn-item[aria-pressed="true"] .bn-check::after { content: "✓"; }
     @media (min-width: 620px) { .bn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -1530,6 +1567,11 @@
     .home-tile.tile-full { grid-column: 1 / -1; }
     .home-tile.tile-growth, .home-tile.tile-franchise, .home-tile.tile-area, .home-tile.tile-mz { flex-direction: column; font-size: 15.5px; line-height: 1.35; padding: 13px 6px; }
     .tile-franchise .tile-line, .tile-area .tile-line, .tile-mz .tile-line, .tile-growth .tile-line { display: block; white-space: nowrap; }
+    /* 2026-12-21: 매출 비법 타일 — 🚀 성장(웜 앰버) · 🎯 MZ(아쿠아 스플래시) 은은한 테두리·상단 캡 포인트 */
+    .upg-tiles .home-tile.tile-growth { border-color: var(--amber-line); background: linear-gradient(180deg, var(--amber-pale) 0%, #FFFFFF 82%); box-shadow: inset 0 4px 0 0 var(--amber-lt), 0 5px 14px rgba(0, 46, 110, 0.07); }
+    .upg-tiles .home-tile.tile-growth:hover { border-color: var(--amber); background: var(--amber-pale); }
+    .upg-tiles .home-tile.tile-mz { border-color: rgba(0, 153, 216, 0.55); background: linear-gradient(180deg, #E8F6FD 0%, #FFFFFF 82%); box-shadow: inset 0 4px 0 0 var(--gold-edge), 0 5px 14px rgba(0, 46, 110, 0.07); }
+    .upg-tiles .home-tile.tile-mz:hover { border-color: var(--gold-edge); background: #E8F6FD; }
     .home-tile.tile-beer { grid-column: 1 / -1; background: linear-gradient(135deg, #0E4D99, #002E6E); border: 2px solid #8AD8F5; color: #FFFFFF; font-size: 17px; }
     .home-tile.tile-beer:hover { background: linear-gradient(135deg, #1F63AD, #002052); }
     @media (min-width: 760px) { .home-tile { font-size: 17.5px; min-height: 96px; } .home-tile.tile-growth, .home-tile.tile-franchise, .home-tile.tile-area, .home-tile.tile-mz { font-size: 16.5px; } }
@@ -1810,7 +1852,7 @@
             </button>
             <button type="button" class="tool-tile" data-open="place-rank" aria-label="내 가게 네이버 순위 보기">
               <span class="tt-ic" aria-hidden="true">🔍</span>
-              <span class="tt-tx"><span class="tt-l1">내 가게 네이버 순위 보기</span><span class="tt-l2">실시간 순위 확인</span></span>
+              <span class="tt-tx"><span class="tt-l1">내 가게 네이버 순위 보기</span><span class="tt-l2"><span class="tt-live">실시간</span> 순위 확인</span></span>
               <span class="tt-go" aria-hidden="true">→</span>
             </button>
             <a class="tool-tile" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM" aria-label="생맥주 CO2 압력 조절 영상 — 유튜브 바로 보기">
@@ -3239,7 +3281,7 @@
       </div>
 
       <div class="tool-card">
-        <div class="tool-card-title">받고 싶은 혜택 선택 <small>여러 개 선택 가능 · 눌러서 선택</small></div>
+        <div class="tool-card-title">받고 싶은 혜택 선택 <small class="bm-note-amber">여러 개 선택 가능 · 눌러서 선택</small></div>
         <div class="bn-grid" id="bnChips" role="group" aria-label="받고 싶은 혜택 선택">
           <button type="button" class="bn-item" data-req="장비 점검·AS" aria-pressed="false">
             <span class="bn-ic" aria-hidden="true">🍺</span>
