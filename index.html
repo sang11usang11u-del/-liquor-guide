@@ -1552,10 +1552,31 @@
     .bm-move-card { margin: 0 0 12px; }
     .bm-move { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .bm-move .cb-card, .bm-move .cost-card { grid-column: auto; justify-self: stretch; width: 100%; max-width: none; margin: 0; }
-    @media (min-width: 760px) { .bm-move { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } .bm-move .cb-card, .bm-move .cost-card { height: 100%; } }
+    @media (min-width: 760px) { .bm-move { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } .bm-move .cb-card, .bm-move .cost-card { height: 100%; } /* v=75: 모바일은 콜백 카드 바로 아래, 넓은 화면은 콜백·절감 카드 한 줄 아래 전체 폭 */ .bm-move .cb-card { order: 1; } .bm-move .cost-card { order: 2; } .bm-move .ai-search-card { order: 3; } .bm-move .booreum-poster-card { order: 4; } }
     .booreum-poster-card { grid-column: 1 / -1; display: block; width: 100%; margin: 0; border-radius: 20px; overflow: hidden; border: 2px solid #E2E8F0; background: #FFFFFF; box-shadow: 0 8px 20px rgba(30, 58, 138, 0.1); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease; }
     .booreum-poster-card:active { transform: translateY(1px) scale(0.995); }
     .booreum-poster-card img { display: block; width: 100%; height: auto; }
+    /* ── 🤖 AI 검색 홍보 30일 무료 체험 배너 (2026-12-21 v=75, 혜택몰 상단·콜백 카드 바로 아래) ── */
+    .ai-search-card {
+      grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 22px 18px 20px; border-radius: 22px;
+      background: radial-gradient(circle at 16% 0%, rgba(59, 130, 246, 0.34), transparent 46%), linear-gradient(155deg, #0F172A 0%, #172554 55%, #1E3A8A 100%);
+      border: 2.5px solid #FACC15; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
+      color: #FFFFFF; text-align: center; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere;
+      font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease;
+    }
+    .ai-search-card:active { transform: translateY(2px); }
+    .ai-search-card-badge { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 14px; border-radius: 999px; background: #FDE047; border: 1.5px solid #FEF08A; color: #172554; font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+    .ai-search-card-title { display: block; margin: 2px 0 0; font-size: 25px; font-weight: 900; line-height: 1.28; letter-spacing: -0.03em; color: #FFFFFF; text-wrap: balance; }
+    .ai-search-card-title .asc-hl { display: block; color: #FDE047; }
+    .ai-search-card-sub { display: block; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.55; color: #E2E8F0; text-wrap: balance; }
+    .ai-search-card-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 440px; min-height: 56px; margin-top: 8px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, var(--cta-lt), var(--cta)); box-shadow: 0 8px 18px rgba(124, 45, 18, 0.38); color: #FFFFFF; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; text-shadow: 0 1px 2px rgba(124, 45, 18, 0.35); }
+    @media (max-width: 480px) {
+      .ai-search-card { padding: 19px 14px 16px; border-radius: 20px; }
+      .ai-search-card-title { font-size: 22px; }
+      .ai-search-card-sub { font-size: 14px; }
+      .ai-search-card-badge { font-size: 12.5px; }
+    }
     .bn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .bn-item { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 68px; padding: 11px 12px; border-radius: 15px; border: 2px solid var(--line-strong); background: var(--card); color: var(--navy); font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .bn-ic { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; background: #EFF6FF; border: 1.5px solid #1E40AF; }
@@ -3302,6 +3323,12 @@
             <span class="cb-card-sub">놓치는 전화를 단골로!</span>
             <span class="cb-card-btn">👉 한 달 무료 체험 신청하기</span>
           </button>
+          <a class="ai-search-card" id="aiSearchCard" href="https://www.loneat.kr/free-trial?src=expo2611" aria-label="AI에 물으면, 우리 가게도 나올까요? — AI 답변 속 우리 가게 홍보, 30일 무료 체험 지원. 눌러서 30일 무료 체험 신청">
+            <span class="ai-search-card-badge">30일 무료 체험 지원</span>
+            <span class="ai-search-card-title">🤖 AI에 물으면, <span class="asc-hl">우리 가게도 나올까요?</span></span>
+            <span class="ai-search-card-sub">AI 답변 속 우리 가게 홍보 · 30일 무료 체험 지원</span>
+            <span class="ai-search-card-btn">30일 무료 체험 신청 →</span>
+          </a>
           <button type="button" class="cost-card" data-open="cost-consulting" aria-label="💼 매장 운영비 절감 컨설팅 무료 절감 진단·자료 받기">
             <span class="cost-card-badge">무료 절감 진단</span>
             <span class="cost-card-title">💼 매장 운영비 절감 컨설팅</span>
