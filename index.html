@@ -1810,20 +1810,13 @@
     /* ── 📢 AI 홍보물 제작소 (2026-12-21 v=64) ── */
     .ai-promo-banner .lb-go { background: linear-gradient(135deg, #EA580C, #C2410C); color: #FFFFFF; }
 
-    .tool-tabs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-    .tool-tabs-3 .tool-tab { min-height: 58px; padding: 8px 4px; font-size: 14px; line-height: 1.25; }
-    .ai-poster-stage { margin-top: 4px; padding: 10px; border-radius: 18px; background: #F8FAFC; border: 2px solid var(--line); }
-    .ai-poster-canvas { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 14px; border: 1.5px solid var(--line-strong); box-shadow: 0 8px 20px rgba(30, 58, 138, 0.14); background: #1E3A8A; }
-    .ai-poster-note { margin: 9px 2px 0; font-size: 13px; line-height: 1.55; font-weight: 700; color: var(--muted); text-align: center; word-break: keep-all; }
-    .ai-save { text-decoration: none; margin: 12px 0 0; }
     .ai-reply .pg-block { margin-bottom: 10px; }
     .ai-reply .pg-text { font-size: 15px; }
     .ai-reply .pg-block-head span { font-size: 14.5px; }
 
-    /* ── 📸 플레이스 사진 디자인 신청 (2026-12-21 v=67) ── */
+    /* ── 📸 플레이스 사진 디자인 신청 (2026-12-21 v=67, 2탭 정리 v=69) ── */
     .tool-tabs-ai { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .tool-tabs-ai .tool-tab { min-height: 56px; padding: 8px 6px; font-size: 14px; line-height: 1.25; }
-    @media (min-width: 620px) { .tool-tabs-ai { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .ai-photo-title { margin: 0 0 6px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; color: var(--navy); word-break: keep-all; }
     .ai-photo-lead { margin: 0 0 12px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--navy-2); word-break: keep-all; }
     .ai-photo-label small { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
@@ -1875,11 +1868,11 @@
           </span>
           <span class="lb-go" aria-hidden="true">바로 보기 →</span>
         </button>
-        <button type="button" class="lineup-banner ai-promo-banner" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — 인스타그램 홍보 문구, 이벤트 포스터, 리뷰 답글, 네이버 플레이스 가게 사진 디자인 신청">
+        <button type="button" class="lineup-banner ai-promo-banner" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — 손님 리뷰 답글, 네이버 플레이스 가게 사진 디자인 신청">
           <span class="lb-ic" aria-hidden="true">📢</span>
           <span class="lb-tx">
             <span class="lb-title">AI 홍보물 제작소</span>
-            <span class="lb-sub">인스타 홍보 문구, 이벤트 포스터, 리뷰 답글, 플레이스 사진 디자인 신청</span>
+            <span class="lb-sub">손님 리뷰 답글, 네이버 플레이스 사진 디자인 신청</span>
           </span>
           <span class="lb-go" aria-hidden="true">제작소 열기 →</span>
         </button>
@@ -2933,91 +2926,14 @@
     <div class="view-body tool-body">
       <div class="tool-head">
         <h2>📢 AI 홍보물 제작소</h2>
-        <p>인스타그램 홍보 문구, 이벤트 포스터, 손님 리뷰 답글은 물론 네이버 플레이스 가게 사진 디자인 신청까지 한곳에서 할 수 있습니다.</p>
+        <p>손님 리뷰 답글과 네이버 플레이스 가게 사진 디자인 신청을 한곳에서 할 수 있습니다.</p>
       </div>
       <div class="tool-tabs tool-tabs-ai" role="tablist" aria-label="AI 홍보물 제작소 도구">
-        <button type="button" class="tool-tab on" data-tab="insta" role="tab" aria-selected="true">① 인스타 문구</button>
-        <button type="button" class="tool-tab" data-tab="poster" role="tab" aria-selected="false">② 이벤트 포스터</button>
-        <button type="button" class="tool-tab" data-tab="reply" role="tab" aria-selected="false">③ 리뷰 답글</button>
-        <button type="button" class="tool-tab" data-tab="placephoto" role="tab" aria-selected="false">④ 📸 플레이스 사진 디자인</button>
+        <button type="button" class="tool-tab on" data-tab="reply" role="tab" aria-selected="true">① 리뷰 답글</button>
+        <button type="button" class="tool-tab" data-tab="placephoto" role="tab" aria-selected="false">② 📸 플레이스 사진 디자인</button>
       </div>
 
-      <div class="tool-panel" id="aiPanelInsta" data-panel="insta">
-        <div class="tool-card">
-          <div class="tool-card-title">가게 정보 입력 <small>비워 두면 '우리 가게'로 채워집니다</small></div>
-          <div class="tool-field-block" style="margin-top:0;">
-            <span class="tool-field-label">업종</span>
-            <div class="seg-row" data-group="aiBiz" role="group" aria-label="업종 선택">
-              <button type="button" class="seg-chip on" data-val="고깃집" aria-pressed="true">🥩 고깃집</button>
-              <button type="button" class="seg-chip" data-val="이자카야·포차" aria-pressed="false">🏮 이자카야·포차</button>
-              <button type="button" class="seg-chip" data-val="호프" aria-pressed="false">🍻 호프</button>
-              <button type="button" class="seg-chip" data-val="한식주점" aria-pressed="false">🍲 한식주점</button>
-              <button type="button" class="seg-chip" data-val="카페·바" aria-pressed="false">☕ 카페·바</button>
-            </div>
-          </div>
-          <div class="tool-field-block">
-            <label class="tool-field"><span>가게명</span><input class="tool-input" id="aiInstaName" type="text" placeholder="예: 동림포차 해운대점" autocomplete="organization" /></label>
-          </div>
-          <div class="tool-grid2" style="margin-top:10px;">
-            <label class="tool-field"><span>이벤트 (선택)</span><input class="tool-input" id="aiInstaEvent" type="text" placeholder="예: 연말 생맥주 1+1" /></label>
-            <label class="tool-field"><span>신메뉴 (선택)</span><input class="tool-input" id="aiInstaMenu" type="text" placeholder="예: 수제 하이볼 3종" /></label>
-          </div>
-          <div class="tool-field-block">
-            <span class="tool-field-label">분위기</span>
-            <div class="seg-row" data-group="aiMood" role="group" aria-label="분위기 선택">
-              <button type="button" class="seg-chip on" data-val="친근함" aria-pressed="true">😊 친근함</button>
-              <button type="button" class="seg-chip" data-val="고급" aria-pressed="false">🥂 고급</button>
-              <button type="button" class="seg-chip" data-val="유쾌함" aria-pressed="false">😆 유쾌함</button>
-            </div>
-          </div>
-        </div>
-        <button type="button" class="tool-cta" id="aiInstaGo">✨ 인스타 문구 만들기</button>
-        <div class="pg-out" id="aiInstaOut" hidden>
-          <div class="pg-block">
-            <div class="pg-block-head">
-              <span>📸 인스타그램 홍보 문구 + 해시태그</span>
-              <button type="button" class="pg-copy" id="aiInstaCopy">📋 1클릭 복사</button>
-            </div>
-            <pre class="pg-text" id="aiInstaText"></pre>
-          </div>
-        </div>
-        <div class="tool-hint" id="aiInstaHint">업종·분위기를 고르고 가게명을 넣은 뒤 ✨ 인스타 문구 만들기를 누르면 해시태그까지 한 번에 나옵니다.</div>
-      </div>
-
-      <div class="tool-panel" id="aiPanelPoster" data-panel="poster" hidden>
-        <div class="tool-card">
-          <div class="tool-card-title">포스터 내용 입력 <small>입력하면 미리보기가 바로 바뀝니다</small></div>
-          <div class="tool-grid2">
-            <label class="tool-field"><span>가게명</span><input class="tool-input" id="aiPosterName" type="text" placeholder="예: 동림포차 해운대점" autocomplete="organization" /></label>
-            <label class="tool-field"><span>기간</span><input class="tool-input" id="aiPosterPeriod" type="text" placeholder="예: 2026.12.24 ~ 12.31" /></label>
-          </div>
-          <div class="tool-field-block">
-            <label class="tool-field"><span>이벤트 제목</span><input class="tool-input" id="aiPosterTitle" type="text" placeholder="예: 연말 감사 이벤트" /></label>
-          </div>
-          <div class="tool-field-block">
-            <label class="tool-field"><span>혜택 내용</span><textarea class="tool-input tool-textarea" id="aiPosterBenefit" rows="3" placeholder="예: 생맥주 1+1 &#10;하이볼 3,000원 할인 &#10;12월 생일자 사케 1잔 서비스"></textarea></label>
-          </div>
-          <div class="tool-field-block">
-            <span class="tool-field-label">배경 스타일</span>
-            <div class="seg-row" data-group="aiPosterStyle" role="group" aria-label="배경 스타일 선택">
-              <button type="button" class="seg-chip on" data-val="royal" aria-pressed="true">💙 로열 블루</button>
-              <button type="button" class="seg-chip" data-val="orange" aria-pressed="false">🧡 비비드 오렌지</button>
-              <button type="button" class="seg-chip" data-val="dark" aria-pressed="false">🌙 다크 모던</button>
-            </div>
-          </div>
-        </div>
-        <div class="tool-card">
-          <div class="tool-card-title">포스터 미리보기 <small>1080×1350 (4:5) 고해상도</small></div>
-          <div class="ai-poster-stage">
-            <canvas class="ai-poster-canvas" id="aiPosterCanvas" width="1080" height="1350" aria-label="이벤트 포스터 미리보기"></canvas>
-          </div>
-          <a class="tool-cta ai-save" id="aiPosterSave" download="이벤트포스터_1080x1350.png" href="#">💾 포스터 이미지 저장</a>
-          <div class="ai-poster-note">저장 버튼을 누르면 1080×1350 PNG 이미지로 내려받거나 공유할 수 있습니다.</div>
-        </div>
-        <div class="tool-hint">글자가 길면 자동으로 줄을 바꿔 포스터 안에 맞춰 그립니다. 배경 스타일을 바꾸면 미리보기에 바로 반영됩니다.</div>
-      </div>
-
-      <div class="tool-panel" id="aiPanelReply" data-panel="reply" hidden>
+      <div class="tool-panel" id="aiPanelReply" data-panel="reply">
         <div class="tool-card">
           <div class="tool-card-title">손님 리뷰 정보 <small>비워 두면 '우리 가게'로 채워집니다</small></div>
           <div class="tool-field-block" style="margin-top:0;">
@@ -5905,7 +5821,7 @@ window.GUIDE_DATA = {
     });
   }
   // ══════════════════════════════════════════════════════════════
-  // 📢 AI 홍보물 제작소 — 인스타 홍보 문구 · 이벤트 포스터 · 리뷰 답글 · 플레이스 사진 디자인 신청 (v=67)
+  // 📢 AI 홍보물 제작소 — 리뷰 답글 · 플레이스 사진 디자인 신청 (v=69)
   // ══════════════════════════════════════════════════════════════
   (function () {
     var view = document.getElementById("view-ai-promo");
@@ -5954,7 +5870,7 @@ window.GUIDE_DATA = {
       done(legacyCopy(text));
     }
 
-    var state = { instaShown: false, replyShown: false, instaSeed: 0, posterTimer: null };
+    var state = { replyShown: false };
 
     /* 탭 전환 */
     var tabs = view.querySelectorAll(".tool-tab");
@@ -5991,321 +5907,12 @@ window.GUIDE_DATA = {
             chips[c].setAttribute("aria-pressed", on ? "true" : "false");
           }
           var g = row.getAttribute("data-group");
-          if (g === "aiPosterStyle") schedulePoster();
-          if ((g === "aiBiz" || g === "aiMood") && state.instaShown) makeInsta();
           if (g === "aiReplyType" && state.replyShown) makeReply();
         });
       })(segRows[ri]);
     }
 
-    /* ── ① 인스타 홍보 문구 ─────────────────────────────────── */
-    var BIZ = {
-      "고깃집": { hook: ["숯불 위에서 노릇노릇 굽는 고기 냄새, 생각만 해도 군침이 도네요.", "오늘은 고기 한 점에 소주 한 잔, 제대로 어울리는 날이에요."], tags: ["고기맛집", "숯불구이", "삼겹살", "회식장소", "모임추천"] },
-      "이자카야·포차": { hook: ["하루의 끝, 은은한 불빛 아래서 한 잔 하기 좋은 밤이에요.", "오늘 수고한 나에게 건네는 한 잔, 여기서 제대로 즐겨요."], tags: ["이자카야", "포차", "야식", "안주맛집", "하이볼"] },
-      "호프": { hook: ["시원한 생맥주에 맛있는 안주가 생각나는 날이에요.", "거품까지 알차게 따른 생맥주 한 잔, 준비 완료했어요."], tags: ["호프", "생맥주", "치킨", "맥주안주", "친구모임"] },
-      "한식주점": { hook: ["정갈한 한 상에 우리 술 한 잔, 편안한 밤을 준비했어요.", "정성 가득한 한식 안주와 전통주가 어우러지는 자리, 오늘도 환영합니다."], tags: ["한식주점", "전통주", "한식안주", "막걸리", "가족모임"] },
-      "카페·바": { hook: ["분위기 좋은 공간에서 즐기는 한 잔이 기다리고 있어요.", "커피 한 잔부터 칵테일까지, 오늘의 취향대로 즐겨 보세요."], tags: ["카페바", "와인", "칵테일", "감성카페", "디저트"] }
-    };
-    var MOOD = {
-      "친근함": {
-        open: ["안녕하세요, {name} 사장입니다 😊", "{name}입니다! 오늘도 좋은 한 잔 준비했어요 🙌", "오늘도 {name}에서 반갑게 맞이합니다 😄"],
-        lead: "편하게 앉아 한 잔 기울이기 좋은 우리 가게예요. 오랜만에 친구·가족과 즐기기 좋은 자리, 언제나 환영합니다.",
-        event: "🎉 지금 {event} 이벤트를 진행하고 있어요!",
-        menu: "🍽️ 새로 나온 {menu}, 꼭 한번 드셔 보세요.",
-        close: ["오늘 저녁, 편한 마음으로 들러 주세요 🍺", "부담 없이 들러서 기분 좋은 한 잔 하고 가세요 😊"],
-        tags: ["맛집", "먹스타그램", "오늘뭐먹지", "동네맛집"]
-      },
-      "고급": {
-        open: ["정성과 격을 갖춘 한 잔, {name}입니다.", "{name}이 준비한 특별한 시간에 초대합니다.", "오늘의 좋은 한 잔은 {name}에서."],
-        lead: "좋은 술과 음식, 그리고 차분한 공간을 한자리에서 즐겨 보세요. 재료와 잔 하나까지 정성을 다해 준비했습니다.",
-        event: "🥂 지금 {event} 혜택을 드리고 있습니다.",
-        menu: "🍷 이번 시즌 새로 선보이는 {menu}, 놓치지 마세요.",
-        close: ["예약과 문의는 매장으로 편하게 연락 주세요.", "특별한 날, {name}에서 좋은 시간 보내시길 바랍니다."],
-        tags: ["분위기좋은곳", "데이트코스", "특별한날", "와인바", "접대장소"]
-      },
-      "유쾌함": {
-        open: ["오늘 스트레스, {name}에서 다 털고 가요! 🍻", "여기 {name}입니다! 한 잔만 하려고 왔다가 두 잔 하는 곳 😆", "{name} 문 열었습니다. 오늘도 신나게 달려 볼게요! 🔥"],
-        lead: "웃음이 절로 나는 한 잔, 오늘 준비 완료했어요. 분위기 좋고 맛있고, 친구 부르기 딱 좋은 곳이에요!",
-        event: "🎉 {event} 진행 중! 이거 놓치면 손해예요 😎",
-        menu: "🍽️ 신메뉴 {menu} 등장! 한번 먹어 보면 계속 생각날걸요?",
-        close: ["친구 불러서 같이 달리자고 해요! 🍻", "오늘 밤은 여기서 신나게 놀아요! 🎉"],
-        tags: ["가성비맛집", "모임장소", "회식추천", "친구모임", "맛있다"]
-      }
-    };
-    function hashTag(s) {
-      return String(s || "").replace(/[\s#]/g, "").replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ+]/g, "");
-    }
-    function fillTpl(s, name, ev, menu) {
-      return String(s).replace(/\{name\}/g, name).replace(/\{event\}/g, ev).replace(/\{menu\}/g, menu);
-    }
-    function makeInsta() {
-      var biz = segVal("aiBiz") || "고깃집";
-      var mood = segVal("aiMood") || "친근함";
-      var name = val("aiInstaName") || "우리 가게";
-      var ev = val("aiInstaEvent");
-      var menu = val("aiInstaMenu");
-      var b = BIZ[biz] || BIZ["고깃집"];
-      var m = MOOD[mood] || MOOD["친근함"];
-      var seed = state.instaSeed++;
-      var open = fillTpl(m.open[seed % m.open.length], name, ev, menu);
-      var close = fillTpl(m.close[seed % m.close.length], name, ev, menu);
-      var hook = b.hook[seed % b.hook.length];
-      var lines = [open, "", hook + " " + m.lead];
-      if (ev) lines.push("", fillTpl(m.event, name, ev, menu));
-      if (menu) lines.push(fillTpl(m.menu, name, ev, menu));
-      lines.push("", close);
-      var tags = [];
-      var nt = hashTag(name);
-      if (nt && name !== "우리 가게") tags.push(nt);
-      if (ev) { var et = hashTag(ev); if (et && et.length <= 14) tags.push(et); }
-      if (menu) { var mt = hashTag(menu); if (mt && mt.length <= 14) tags.push(mt); }
-      tags = tags.concat(b.tags.slice(0, 4), m.tags.slice(0, 3));
-      var seen = {};
-      var uniq = [];
-      for (var i = 0; i < tags.length; i++) {
-        if (tags[i] && !seen[tags[i]]) { seen[tags[i]] = 1; uniq.push("#" + tags[i]); }
-      }
-      lines.push("", uniq.join(" "));
-      var tx = el("aiInstaText");
-      if (tx) tx.textContent = lines.join("\n");
-      var out = el("aiInstaOut");
-      if (out) out.hidden = false;
-      var hint = el("aiInstaHint");
-      if (hint) hint.hidden = true;
-      state.instaShown = true;
-    }
-    var instaGo = el("aiInstaGo");
-    if (instaGo) instaGo.addEventListener("click", makeInsta);
-    var instaCopy = el("aiInstaCopy");
-    if (instaCopy) instaCopy.addEventListener("click", function () {
-      var tx = el("aiInstaText");
-      copyText(tx ? tx.textContent : "", "인스타 홍보 문구가 복사됐어요! 인스타그램에 바로 붙여넣어 보세요.");
-    });
-    var instaFields = ["aiInstaName", "aiInstaEvent", "aiInstaMenu"];
-    for (var ii = 0; ii < instaFields.length; ii++) {
-      (function (id) {
-        var f = el(id);
-        if (f) f.addEventListener("input", function () { if (state.instaShown) makeInsta(); });
-      })(instaFields[ii]);
-    }
-
-    /* ── ② 이벤트 포스터 만들기 (Canvas 1080×1350) ──────────── */
-    var STYLES = {
-      royal: { a: "#1D4ED8", b: "#1E3A8A", accent: "#F97316", accent2: "#FB923C", text: "#FFFFFF", sub: "rgba(255,255,255,0.90)", pillBg: "#F97316", pillTx: "#FFFFFF", line: "rgba(255,255,255,0.28)", soft: "rgba(255,255,255,0.12)" },
-      orange: { a: "#F97316", b: "#C2410C", accent: "#1E3A8A", accent2: "#1E40AF", text: "#FFFFFF", sub: "rgba(255,255,255,0.93)", pillBg: "#1E3A8A", pillTx: "#FFFFFF", line: "rgba(255,255,255,0.34)", soft: "rgba(255,255,255,0.16)" },
-      dark: { a: "#0F172A", b: "#1E293B", accent: "#F97316", accent2: "#1D4ED8", text: "#FFFFFF", sub: "rgba(226,232,240,0.90)", pillBg: "#F97316", pillTx: "#FFFFFF", line: "rgba(255,255,255,0.24)", soft: "rgba(255,255,255,0.08)" }
-    };
-    var CANVAS_FONT = 'Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    function rr(ctx, x, y, w, h, r) {
-      r = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
-    function wrapText(ctx, text, maxW) {
-      var out = [];
-      var paras = String(text || "").split(/\n+/);
-      for (var p = 0; p < paras.length; p++) {
-        var para = paras[p].replace(/\s+/g, " ").trim();
-        if (!para) continue;
-        var words = para.split(" ");
-        var line = "";
-        for (var i = 0; i < words.length; i++) {
-          var w = words[i];
-          var test = line ? line + " " + w : w;
-          if (ctx.measureText(test).width <= maxW) { line = test; continue; }
-          if (line) { out.push(line); line = ""; }
-          if (ctx.measureText(w).width > maxW) {
-            var cur = "";
-            for (var c = 0; c < w.length; c++) {
-              var ch = w.charAt(c);
-              if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; } else cur += ch;
-            }
-            line = cur;
-          } else {
-            line = w;
-          }
-        }
-        if (line) out.push(line);
-      }
-      return out.length ? out : [""];
-    }
-    function drawPoster() {
-      var cv = el("aiPosterCanvas");
-      if (!cv || !cv.getContext) return;
-      var ctx = cv.getContext("2d");
-      var W = cv.width, H = cv.height;
-      var st = STYLES[segVal("aiPosterStyle") || "royal"] || STYLES.royal;
-      var name = val("aiPosterName") || "우리 가게";
-      var title = val("aiPosterTitle") || "이벤트 제목을 입력해 주세요";
-      var benefit = val("aiPosterBenefit") || "혜택 내용을 입력해 주세요";
-      var period = val("aiPosterPeriod");
-
-      ctx.clearRect(0, 0, W, H);
-      var g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, st.a);
-      g.addColorStop(1, st.b);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-
-      ctx.save();
-      ctx.globalAlpha = 0.10;
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath(); ctx.arc(W - 70, 130, 300, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(40, H - 90, 240, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-      ctx.save();
-      ctx.strokeStyle = st.accent;
-      ctx.lineWidth = 14;
-      ctx.beginPath(); ctx.arc(W - 130, 1150, 86, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-
-      var topG = ctx.createLinearGradient(0, 0, W, 0);
-      topG.addColorStop(0, st.accent2);
-      topG.addColorStop(1, st.accent);
-      ctx.fillStyle = topG;
-      ctx.fillRect(0, 0, W, 20);
-
-      var pad = 96;
-      var maxW = W - pad * 2;
-      ctx.textBaseline = "middle";
-      ctx.textAlign = "left";
-
-      // 배지 필
-      ctx.font = '900 40px ' + CANVAS_FONT;
-      var pillText = "매장 이벤트";
-      var pw = ctx.measureText(pillText).width + 64;
-      ctx.fillStyle = st.pillBg;
-      rr(ctx, pad, 104, pw, 76, 38);
-      ctx.fill();
-      ctx.fillStyle = st.pillTx;
-      ctx.fillText(pillText, pad + 32, 104 + 40);
-
-      // 가게명
-      ctx.fillStyle = st.sub;
-      ctx.font = '800 46px ' + CANVAS_FONT;
-      var nameLines = wrapText(ctx, name, maxW);
-      var nameLine = nameLines[0] || "";
-      if (nameLines.length > 1) nameLine = nameLine.slice(0, Math.max(1, nameLine.length - 1)) + "…";
-      ctx.fillText(nameLine, pad, 252);
-
-      // 이벤트 제목 (자동 크기)
-      var tSize = 122, tLineH = 139, tLines = [];
-      for (; tSize >= 62; tSize -= 6) {
-        ctx.font = '900 ' + tSize + 'px ' + CANVAS_FONT;
-        tLineH = Math.round(tSize * 1.14);
-        tLines = wrapText(ctx, title, maxW);
-        if (tLines.length <= 3 && tLines.length * tLineH <= 430) break;
-      }
-      if (tLines.length > 3) tLines = tLines.slice(0, 3);
-      var ty0 = 368;
-      ctx.fillStyle = st.text;
-      for (var tl = 0; tl < tLines.length; tl++) {
-        ctx.fillText(tLines[tl], pad, ty0 + Math.round(tSize / 2) + tl * tLineH);
-      }
-      var titleBottom = ty0 + (tLines.length - 1) * tLineH + tSize;
-      var dividerY = Math.min(784, Math.max(610, titleBottom + 78));
-
-      // 구분 강조선
-      var divG = ctx.createLinearGradient(pad, 0, pad + 210, 0);
-      divG.addColorStop(0, st.accent);
-      divG.addColorStop(1, st.accent2);
-      ctx.fillStyle = divG;
-      rr(ctx, pad, dividerY, 210, 14, 7);
-      ctx.fill();
-
-      // 혜택 내용
-      ctx.fillStyle = st.sub;
-      ctx.font = '800 34px ' + CANVAS_FONT;
-      ctx.fillText("혜택 내용", pad, dividerY + 68);
-
-      var avail = 1150 - (dividerY + 142);
-      var bSize = 52, bLineH = 74, bLines = [];
-      for (; bSize >= 32; bSize -= 4) {
-        ctx.font = '800 ' + bSize + 'px ' + CANVAS_FONT;
-        bLineH = Math.round(bSize * 1.42);
-        bLines = [];
-        var paras = benefit.split(/\n+/);
-        for (var pi = 0; pi < paras.length; pi++) {
-          var pl = wrapText(ctx, paras[pi], maxW - 52);
-          for (var li = 0; li < pl.length; li++) bLines.push({ t: pl[li], first: li === 0 });
-        }
-        if (bLines.length * bLineH <= avail && bLines.length <= 6) break;
-      }
-      var maxLines = Math.max(1, Math.floor(avail / Math.max(1, bLineH)));
-      if (bLines.length > maxLines) {
-        bLines = bLines.slice(0, maxLines);
-        var lastL = bLines[maxLines - 1];
-        lastL.t = lastL.t.slice(0, Math.max(1, lastL.t.length - 1)) + "…";
-      }
-      var by0 = dividerY + 140;
-      for (var bi = 0; bi < bLines.length; bi++) {
-        var by = by0 + bi * bLineH;
-        if (bLines[bi].first) {
-          ctx.fillStyle = st.accent;
-          ctx.beginPath(); ctx.arc(pad + 12, by, 10, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.fillStyle = st.text;
-        ctx.fillText(bLines[bi].t, pad + 44, by);
-      }
-
-      // 기간 필
-      if (period) {
-        ctx.font = '800 38px ' + CANVAS_FONT;
-        var periodText = "기간 · " + period;
-        var perW = Math.min(maxW, ctx.measureText(periodText).width + 64);
-        ctx.fillStyle = st.soft;
-        rr(ctx, pad, 1178, perW, 84, 42);
-        ctx.fill();
-        ctx.strokeStyle = st.line;
-        ctx.lineWidth = 3;
-        rr(ctx, pad, 1178, perW, 84, 42);
-        ctx.stroke();
-        ctx.fillStyle = st.text;
-        ctx.fillText(periodText, pad + 32, 1178 + 42);
-      }
-
-      // 푸터
-      ctx.save();
-      ctx.globalAlpha = 0.78;
-      ctx.fillStyle = st.sub;
-      ctx.font = '700 30px ' + CANVAS_FONT;
-      ctx.fillText("동림주류 사장님 라운지", pad, 1306);
-      ctx.restore();
-
-      var save = el("aiPosterSave");
-      if (save) {
-        try { save.setAttribute("href", cv.toDataURL("image/png")); } catch (e) {}
-      }
-    }
-    function schedulePoster() {
-      if (state.posterTimer) clearTimeout(state.posterTimer);
-      state.posterTimer = setTimeout(function () { state.posterTimer = null; drawPoster(); }, 90);
-    }
-    var posterFields = ["aiPosterName", "aiPosterPeriod", "aiPosterTitle", "aiPosterBenefit"];
-    for (var pf = 0; pf < posterFields.length; pf++) {
-      (function (id) {
-        var f = el(id);
-        if (f) f.addEventListener("input", schedulePoster);
-      })(posterFields[pf]);
-    }
-    var posterSave = el("aiPosterSave");
-    if (posterSave) posterSave.addEventListener("click", function (e) {
-      var href = posterSave.getAttribute("href") || "";
-      if (!href || href === "#") { e.preventDefault(); toast("포스터를 먼저 그려 주세요."); return; }
-      toast("포스터 이미지를 저장하거나 공유할 수 있어요.");
-    });
-    drawPoster();
-
-    /* ── ③ 리뷰 답글 생성 ─────────────────────────────────── */
+    /* ── ① 리뷰 답글 생성 ─────────────────────────────────── */
     var REPLY = {
       praise5: {
         label: "⭐ 5점 극찬 리뷰",
@@ -6392,7 +5999,7 @@ window.GUIDE_DATA = {
       })(replyFields[rf]);
     }
 
-    /* ── ④ 네이버 플레이스 가게 사진 디자인 신청 (v=67) ───────── */
+    /* ── ② 네이버 플레이스 가게 사진 디자인 신청 (v=67) ───────── */
     var PHOTO_TO = "01045544145";
     var photoChips = view.querySelectorAll("#aiPhotoChips .toggle-chip");
     var photoSms = el("aiPhotoSmsBtn");
