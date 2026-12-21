@@ -45,7 +45,7 @@ def extra_comic_keys() -> set:
     p = ROOT / "comics_extra.js"
     if not p.exists():
         return set()
-    keys = re.findall(r'"(card_[0-9A-Za-z_]+\.jpg)"\s*:', p.read_text(encoding="utf-8", errors="ignore"))
+    keys = re.findall(r'"([0-9A-Za-z_]+\.jpg)"\s*:', p.read_text(encoding="utf-8", errors="ignore"))
     return set(keys)
 
 
