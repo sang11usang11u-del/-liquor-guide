@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=83" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=84" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=83" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=84" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -657,6 +657,8 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    /* 2026-12-22: '만화로 보는 1분 최신 장사 뉴스' — 좁은 화면에서 잘리지 않게 두 줄 허용 */
+    #view-archive .view-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; word-break: keep-all; }
     .view-body { max-width: 960px; margin: 0 auto; padding: 18px 16px 70px; }
     .view-wrap { padding-top: 16px; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
@@ -2068,11 +2070,11 @@
   <section class="view-window" id="view-archive" data-view="archive" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">📖 만화로 보는 최신 기사</span>
+      <span class="view-title">📖 만화로 보는 <span style="white-space:nowrap;">1분 최신 장사 뉴스</span></span>
     </div>
     <main class="wrap view-wrap" id="archive">
       <div class="view-head">
-        <h2>📖 만화로 보는 최신 기사</h2>
+        <h2>📖 만화로 보는 1분 최신 장사 뉴스</h2>
         <p>기사 핵심만 2장 만화로 가볍게 넘겨보는 현장 소식. 매장의 주류 소비를 늘리는 검증된 국내 기사·데이터를 모았습니다.</p>
       </div>
       <section class="controls">
@@ -3598,7 +3600,7 @@
         <p>매출을 올리는 6가지 비법을 한곳에 모았습니다. 보고 싶은 항목을 눌러 바로 확인해 보세요.</p>
       </div>
       <div class="hero-tiles upg-tiles" role="navigation" aria-label="가게 매출 올리는 비법 메뉴">
-        <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 최신 소식">📖 만화로 보는 최신 소식</button>
+        <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 1분 최신 장사 뉴스">📖 만화로 보는 1분 최신 장사 뉴스</button>
         <button type="button" class="home-tile tile-growth" data-open="growth-mind" aria-label="🚀 잘 되는 가게들의 비법"><span class="tile-line">🚀 잘 되는</span><span class="tile-line">가게들의 비법</span></button>
         <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 요즘 젊은 손님 잡는 법"><span class="tile-line">🎯 요즘 젊은</span><span class="tile-line">손님 잡는 법</span></button>
         <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 우리 동네 상권 분석"><span class="tile-line">📍 우리 동네</span><span class="tile-line">상권 분석</span></button>
