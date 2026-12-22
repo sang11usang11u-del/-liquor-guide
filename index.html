@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=87" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=88" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=87" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=88" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -1973,7 +1973,7 @@
           <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
           <!-- [공지 문구·이미지 슬롯] 전달 사항 문구·포스터는 이 박스 안에 넣습니다 (예: <p>…</p> 또는 <img src="notice_01.jpg" alt="공지 포스터" />) -->
           <div class="nb-slot nb-text" id="noticeBoardSlot">
-            <span class="nb-badge">12.22 안내 · 연말연시 필독</span>
+            <span class="nb-badge">12.23 안내 · 연말연시 필독</span>
             <p class="nb-headline">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</p>
             <ol class="nb-points">
               <li class="nb-point">
@@ -8722,6 +8722,27 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         btn.addEventListener("click", function () { reset(); });
       })(openers[k]);
     }
+  })();
+  </script>
+  <script>
+  /* 📅 주요 전달 사항 날짜 배지 — 한국 시간(Asia/Seoul) 오늘 날짜로 자동 갱신 */
+  (function () {
+    var badge = document.querySelector("#noticeBoardSlot .nb-badge");
+    if (!badge) return;
+    var mm = "", dd = "";
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === "month") mm = parts[i].value;
+        if (parts[i].type === "day") dd = parts[i].value;
+      }
+    } catch (e) {}
+    if (!mm || !dd) {
+      var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      mm = ("0" + (kst.getUTCMonth() + 1)).slice(-2);
+      dd = ("0" + kst.getUTCDate()).slice(-2);
+    }
+    badge.textContent = mm + "." + dd + " 안내 · 연말연시 필독";
   })();
   </script>
 </body>
