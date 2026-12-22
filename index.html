@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=88" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=89" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=88" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=89" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -741,9 +741,10 @@
     .nav-btn:disabled { opacity: 0.35; cursor: default; border-color: var(--line); color: var(--muted); box-shadow: none; }
 
     /* 공통 가로 슬라이드 트랙 */
+    /* v=89: 카드가 가장 긴 카드 높이에 맞춰 늘어나 출처 아래에 빈 공간이 남던 문제 수정 — 각 카드가 자기 내용 높이만큼만 감싸게 flex-start */
     .list, .liquor-track, .rec-track, .mz-list, .fr-track {
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
       gap: 16px;
       overflow-x: auto;
       overflow-y: hidden;
