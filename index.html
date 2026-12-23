@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=92" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=93" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=92" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=93" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -1955,23 +1955,42 @@
     .ai-photo-label small { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
     .ai-photo-copy { background: linear-gradient(135deg, var(--cta), var(--cta-d)); color: #FFFFFF; box-shadow: 0 8px 18px rgba(154, 52, 18, 0.26); }
 
-    /* ── 📍 경남·부산 지역 새 소식 (2026-12-24 v=91) ───────────── */
+    /* ── 📍 경남·부산 지역 새 소식 (2026-12-24 v=93 · 지역 칩 + 마감 자동 숨김) ───────────── */
     .upg-tiles .home-tile.tile-local { grid-column: 1 / -1; flex-direction: column; border-color: rgba(30, 64, 175, 0.55); background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 82%); box-shadow: inset 0 4px 0 0 var(--gold-edge), 0 5px 14px rgba(30, 58, 138, 0.07); font-size: 17px; }
     .upg-tiles .home-tile.tile-local:hover { border-color: var(--gold-edge); background: #EFF6FF; }
     .home-tile.tile-local .tile-line { display: block; white-space: nowrap; }
-    .local-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 2px 14px; }
-    .local-tab { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 10px 12px; border-radius: 16px; border: 2.5px solid var(--line-strong); background: var(--card); color: var(--navy); font-family: inherit; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease, background 0.15s ease; }
-    .local-tab:active { transform: translateY(1px); }
-    .local-tab-cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--soft); color: var(--navy); font-size: 13.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .local-tab.on { border-color: #1E3A8A; background: linear-gradient(135deg, #1D4ED8, #1E3A8A); color: #FFFFFF; box-shadow: 0 8px 18px rgba(30, 58, 138, 0.26); }
-    .local-tab.on .local-tab-cnt { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+    .local-summary { margin: 0 2px 8px; font-size: 14.5px; font-weight: 800; color: var(--navy-2); line-height: 1.5; }
+    .local-summary b { color: #1D4ED8; font-weight: 900; }
+    .local-chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overflow-y: hidden; margin: 0 -2px; padding: 4px 2px 10px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(30, 58, 138, 0.45) transparent; }
+    .local-chips::-webkit-scrollbar { height: 5px; }
+    .local-chips::-webkit-scrollbar-thumb { background: rgba(30, 58, 138, 0.4); border-radius: 999px; }
+    .local-chip { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line-strong); background: var(--card); color: var(--navy); font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; scroll-snap-align: start; transition: background 0.15s ease, transform 0.12s ease; }
+    .local-chip:active { transform: translateY(1px); }
+    .local-chip-cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--soft); color: var(--navy); font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .local-chip.on { border-color: #1E3A8A; background: linear-gradient(135deg, #1D4ED8, #1E3A8A); color: #FFFFFF; box-shadow: 0 6px 14px rgba(30, 58, 138, 0.24); }
+    .local-chip.on .local-chip-cnt { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+    .local-chip.is-zero:not(.on) { color: var(--muted); }
+    .local-chip.is-zero:not(.on) .local-chip-cnt { opacity: 0.65; }
+    .local-scroll-hint { margin: 0 2px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
     .local-panel[hidden], .local-empty[hidden] { display: none; }
     .local-list.is-single > .mz-card { flex-basis: 100%; }
     .local-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin: 14px 2px 0; padding: 46px 20px; border-radius: 22px; border: 2.5px dashed var(--line-strong); background: var(--card); text-align: center; }
     .local-empty-ic { font-size: 42px; line-height: 1; }
-    .local-empty b { font-size: 19px; font-weight: 900; color: var(--navy); letter-spacing: -0.02em; }
+    .local-empty b { font-size: 19px; font-weight: 900; color: var(--navy); letter-spacing: -0.02em; word-break: keep-all; }
     .local-empty p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
-    @media (min-width: 760px) { .upg-tiles .home-tile.tile-local { font-size: 18.5px; } .local-tab { font-size: 20px; } }
+    .local-card .ln-statusrow { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+    .local-card .ln-status { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 4px 11px; border-radius: 999px; background: #ECFDF5; color: #047857; border: 1.5px solid #A7F3D0; font-size: 13.5px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .local-card .ln-status.is-open { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+    .local-card .ln-status.is-soon { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+    .local-card .ln-region { display: inline-flex; align-items: center; gap: 3px; min-height: 30px; padding: 4px 10px; border-radius: 999px; background: #EEF2FF; color: #3730A3; border: 1.5px solid #C7D2FE; font-size: 13px; font-weight: 900; white-space: nowrap; }
+    .local-card h2 { margin: 4px 0 10px; font-size: 20px; line-height: 1.36; word-break: keep-all; }
+    .ln-info { margin: 12px 0 6px; border: 2px solid var(--line-strong); border-radius: 16px; overflow: hidden; background: #FFFFFF; }
+    .ln-row { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: start; padding: 10px 12px; border-top: 1.5px solid var(--line-strong); }
+    .ln-row:first-child { border-top: 0; }
+    .ln-k { font-size: 13.5px; font-weight: 900; color: #1E3A8A; line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
+    .ln-v { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.55; word-break: keep-all; }
+    .ln-v .pt { border-bottom-width: 2px; }
+    @media (min-width: 760px) { .upg-tiles .home-tile.tile-local { font-size: 18.5px; } .local-chip { font-size: 17px; } .local-chips { flex-wrap: wrap; overflow-x: visible; } .local-scroll-hint { display: none; } .ln-row { grid-template-columns: 88px 1fr; } .ln-v { font-size: 16px; } }
 
   </style>
 </head>
@@ -3710,43 +3729,28 @@
     <div class="view-body ln-body">
       <div class="upg-head">
         <h2>📍 경남·부산 지역 새 소식</h2>
-        <p>경남·부산 지역의 지원사업과 새 소식을 주상돈 상무 만화로 알기 쉽게 전해 드립니다.</p>
+        <p>경남도청과 시·군별로 지금 신청할 수 있는 지원사업을 모았습니다. 마감이 지난 공고는 자동으로 내려갑니다.</p>
       </div>
-      <div class="local-tabs" role="tablist" aria-label="지역 선택">
-        <button type="button" class="local-tab on" id="localTabGyeongnam" role="tab" aria-selected="true" data-region="gyeongnam">경남 <span class="local-tab-cnt" id="localTabCntGyeongnam">0</span></button>
-        <button type="button" class="local-tab" id="localTabBusan" role="tab" aria-selected="false" data-region="busan">부산 <span class="local-tab-cnt" id="localTabCntBusan">0</span></button>
-      </div>
-      <div class="local-panel" id="localPanelGyeongnam" data-region-panel="gyeongnam">
-        <div class="guide-nav catalog-nav" id="localNavGyeongnam" hidden>
+      <div class="local-summary" id="localSummary"></div>
+      <div class="local-chips" id="localChips" role="tablist" aria-label="지역 선택"></div>
+      <div class="local-scroll-hint">← 지역 칩을 좌우로 넘겨 골라 보세요</div>
+      <div class="local-panel" id="localPanel">
+        <div class="guide-nav catalog-nav" id="localNav" hidden>
           <div class="guide-nav-label">
-            📍 <span>경남 새 소식</span>
-            <span class="guide-counter" id="localCounterGyeongnam">0 / 0</span>
+            📍 <span id="localNavRegion">전체</span> 새 소식
+            <span class="guide-counter" id="localCounter">0 / 0</span>
             <span class="guide-hint">좌우로 넘겨 보세요</span>
           </div>
           <div class="nav-btns">
-            <button type="button" class="nav-btn" id="localPrevGyeongnam" aria-label="이전 경남 새 소식">‹</button>
-            <button type="button" class="nav-btn" id="localNextGyeongnam" aria-label="다음 경남 새 소식">›</button>
+            <button type="button" class="nav-btn" id="localPrev" aria-label="이전 새 소식">‹</button>
+            <button type="button" class="nav-btn" id="localNext" aria-label="다음 새 소식">›</button>
           </div>
         </div>
-        <div class="mz-list local-list" id="localListGyeongnam"></div>
-      </div>
-      <div class="local-panel" id="localPanelBusan" data-region-panel="busan" hidden>
-        <div class="guide-nav catalog-nav" id="localNavBusan" hidden>
-          <div class="guide-nav-label">
-            📍 <span>부산 새 소식</span>
-            <span class="guide-counter" id="localCounterBusan">0 / 0</span>
-            <span class="guide-hint">좌우로 넘겨 보세요</span>
-          </div>
-          <div class="nav-btns">
-            <button type="button" class="nav-btn" id="localPrevBusan" aria-label="이전 부산 새 소식">‹</button>
-            <button type="button" class="nav-btn" id="localNextBusan" aria-label="다음 부산 새 소식">›</button>
-          </div>
-        </div>
-        <div class="mz-list local-list" id="localListBusan"></div>
-        <div class="local-empty" id="localEmptyBusan">
+        <div class="mz-list local-list" id="localList"></div>
+        <div class="local-empty" id="localEmpty" hidden>
           <div class="local-empty-ic" aria-hidden="true">📍</div>
-          <b>부산 지역 새 소식이 곧 올라옵니다</b>
-          <p>부산 지역의 지원사업·새 소식이 확인되는 대로 이곳에 만화로 올려 드립니다.</p>
+          <b id="localEmptyTitle">곧 새 소식이 올라옵니다</b>
+          <p id="localEmptyText">새 공고가 확인되는 대로 이곳에 올려 드립니다. 마감이 지난 공고는 자동으로 내려갑니다.</p>
         </div>
       </div>
     </div>
@@ -7178,16 +7182,21 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   })();
   </script>
   <script>
-  /* 📍 경남·부산 지역 새 소식 (2026-12-24 v=91)
-     새 소식을 올릴 때는 아래 window.LOCAL_NEWS.regions.<gyeongnam|busan>.items 배열 맨 앞에
-     항목 하나를 추가하면 이 화면에 그대로 쌓인다. (images 키는 comics_extra*.js 또는 배포 폴더의 파일 이름) */
-  window.LOCAL_NEWS = {"updatedAt": "2026-12-24", "regions": {"gyeongnam": {"label": "경남", "items": [{"id": "local-gn-1", "num": "경남 #1", "category": "지원사업", "date": "2026-12-24", "title": "김해시 주방 청소비 최대 180만 원 지원 — 10곳 모집", "images": ["local_gn_01_1.jpg", "local_gn_01_2.jpg"], "summary": "김해시가 소규모 음식점·제과점 ==10곳==을 선정해 주방 청소비를 업소당 ==최대 180만 원(청소비 공급가액의 90% 이내)== 지원합니다. 대상은 공고일 기준 ==영업신고일로부터 2년이 지난== 일반음식점·휴게음식점·제과점이고, 나머지 비용과 부가세는 영업주가 부담합니다. 신청은 ==2026년 12월 24일(목)부터 2027년 1월 8일(금)까지==, 서류를 갖춰 ==김해시 위생과를 방문해 접수==하면 됩니다. 서류심사와 현장조사로 선정하며, 신청 서식은 ==김해시청 누리집 고시공고 게시판==에서 확인할 수 있습니다.", "points": ["지원 내용 — 주방 ==벽면·타일·후드·환풍기·주방 장비== 청소비 공급가액의 90% 이내, 업소당 ==최대 180만 원==", "대상 — 김해시 ==일반음식점·휴게음식점·제과점== 중 공고일 기준 영업신고 후 ==2년 경과== 업소 10곳", "신청 — ==2026.12.24(목)~2027.1.8(금)== 김해시 위생과 방문 접수", "선정 — 서류심사 + 현장조사, 신청 서식은 ==김해시청 누리집 고시공고 게시판=="], "targets": ["#김해시", "#소규모음식점", "#제과점", "#주방청소", "#지원사업"], "source": "메트로신문 (2026-12-23)", "sourceUrl": "https://www.metroseoul.co.kr/article/20261222501172"}]}, "busan": {"label": "부산", "items": []}}};
+  /* 📍 경남·부산 지역 새 소식 (2026-12-24 v=93 · 지역 칩 + 마감 자동 숨김)
+     - 새 소식은 아래 window.LOCAL_NEWS.regions.<키>.items 배열 맨 앞에 추가한다.
+       키: gyeongnamdo(경남도청) · changwon · gimhae · jinju · yangsan · geoje · tongyeong · sacheon · miryang · gyeongnam_gun(경남 군) · busan
+     - 항목 필드: id, num, region, category, date, title, summary, target, benefit, period, apply, contact,
+       deadline("YYYY-MM-DD" | null), statusLabel(마감일 없는 상시·예산 소진 시 표시), source, sourceUrl, images(선택)
+     - deadline이 오늘(KST)보다 이전이면 화면에서 자동으로 숨긴다. 빌드 때도 같은 기준으로 만료 항목을 정리한다. */
+  window.LOCAL_NEWS = {"updatedAt": "2026-12-24", "regions": {"gyeongnamdo": {"label": "경남도청", "items": [{"id": "local-gndo-1", "num": "경남도청 #1", "region": "gyeongnamdo", "category": "지원사업", "date": "2026-12-24", "title": "소상공인 상표출원 지원 — 상호·브랜드 권리화, 분담금 20%만", "summary": "경남지식재산센터가 도내 소상공인의 상호·브랜드 보호를 위해 ==상표출원==을 지원합니다. 소상공인 분담금은 ==20%(현물 10% + 현금 10%, 133,320원)==이고, ==소상공인 IP 인식 제고 교육==을 이수하면 분담금이 면제됩니다. 지원 여부와 금액·건수는 전문컨설턴트 상담 후 심의위원회가 정하며, ==2026년 2월 27일부터 예산 소진 시까지== 접수합니다.", "target": "「소상공인기본법」상 소상공인(사업자등록증 보유). 프랜차이즈 가맹점, 휴·폐업 업체 등은 제외", "benefit": "상표출원 지원(출원 시 지식재산처 납부 수수료 포함). 소상공인 분담금 ==20%(현물 10% + 현금 10%, 133,320원)==, IP 인식 제고 교육 이수 시 ==분담금 면제==. 최종 등록 수수료는 제외", "period": "2026. 2. 27. ~ ==예산 소진 시까지== (연중 수시)", "apply": "온라인 pms.ripc.org/smallbiz 또는 방문·우편·팩스·이메일 — 사업장 소재지 관할 경남지식재산센터", "contact": "경남지식재산센터 055-210-3084", "deadline": null, "statusLabel": "상시/예산 소진 시", "targets": ["#상표출원", "#브랜드", "#소상공인", "#경남도청"], "source": "기업마당 (경남지식재산센터 공고)", "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121193"}, {"id": "local-gndo-2", "num": "경남도청 #2", "region": "gyeongnamdo", "category": "지원사업", "date": "2026-12-24", "title": "소상공인 상생보험 — 1년 무료 보험(보장 1천만 원) 가입 희망자 모집", "summary": "경상남도와 경남투자경제진흥원이 ==경남신용보증재단 보증을 통한 1,000만 원 이상 대출 채무자 중 만 40~59세== 소상공인에게 ==1년간 무료 보험==(경남 민생회복대출 안심보험, 보장금액 1천만 원) 가입을 지원합니다. 사망·3대 질병(뇌출혈·심근경색·암)·고도장해 상태가 되면 남은 대출금을 보장합니다. ==2026년 12월 31일까지== 접수하며 예산 소진 시 조기 마감될 수 있습니다.", "target": "경남 도내 주민등록 주소지·사업장을 두고, 경남신용보증재단 보증 1,000만 원 이상 대출 채무자 중 ==만 40세 이상~59세 이하== 소상공인 (보험사 가입 심사 필요)", "benefit": "==1년간 무료 보험==(한화생명, 보장금액 ==1천만 원==). 사망·3대 질병·고도장해 진단 시 대출금 상환 보장, 보험료 무료", "period": "2026. 9. 21. ~ ==2026. 12. 31.== (예산 소진 시 조기 마감)", "apply": "공고문의 개인정보 제공 동의서를 온라인으로 작성 → 요건 확인 → 가입 신청서 제출 → 보험사 심사(1개월 이상 소요 가능)", "contact": "경남투자경제진흥원 기업지원단 055-230-2904 / 한화생명 1588-6363", "deadline": "2026-12-31", "statusLabel": "접수 중", "targets": ["#상생보험", "#무료보험", "#소상공인", "#경남도청"], "source": "경남투자경제진흥원 공고 제2026-94호 (진행중)", "sourceUrl": "https://www.giba.or.kr/fe/bizinfo/bizannounce/NR_view.do?bbsCd=11&bizAnnoSeq=898"}, {"id": "local-gndo-3", "num": "경남도청 #3", "region": "gyeongnamdo", "category": "지원사업", "date": "2026-12-24", "title": "소상공인 고용·산재보험료 지원 — 최대 3년간 분기 환급", "summary": "경상남도가 고용보험·산재보험에 가입해 보험료를 낸 도내 소상공인에게 ==납부한 고용보험료의 20%==와 ==산재보험료의 30~50%(등급별)==를 ==최대 3년간(36개월)== 지원합니다. 2026년부터 1인 자영업자뿐 아니라 소상공인 본인까지 지원 대상을 넓혔습니다. ==2026년 2월 11일부터 예산 소진 시까지== 경남바로서비스에서 신청합니다.", "target": "고용보험·산재보험에 가입하고 보험료를 납부한 실적이 있는 경남 도내 소상공인 (공동사업자는 대표 1인만 지원)", "benefit": "고용보험료 ==월 납부액의 20%== 전 등급, 산재보험료 ==1~4등급 50%·5~8등급 40%·9~12등급 30%==, 최대 3년간 분기별 지급", "period": "2026. 2. 11. ~ ==예산 소진 시까지==", "apply": "경남바로서비스(baro.gyeongnam.go.kr/baro/) 온라인 신청. 신청 전 자영업자 고용보험·중소기업사업주 산재보험 가입 필요", "contact": "경남신용보증재단 055-715-5137 / 1644-2900", "deadline": null, "statusLabel": "상시/예산 소진 시", "targets": ["#고용보험료", "#산재보험료", "#소상공인", "#경남도청"], "source": "경남신용보증재단 소상공인종합지원", "sourceUrl": "https://dream.gnsinbo.or.kr/bbs/content.php?co_id=01_16"}]}, "changwon": {"label": "창원", "items": []}, "gimhae": {"label": "김해", "items": [{"id": "local-gimhae-1", "num": "김해 #1", "region": "gimhae", "category": "지원사업", "date": "2026-12-24", "title": "김해시 주방 청소비 최대 180만 원 지원 — 10곳 모집", "images": ["local_gn_01_1.jpg", "local_gn_01_2.jpg"], "summary": "김해시가 소규모 음식점·제과점 ==10곳==을 선정해 주방 청소비를 업소당 ==최대 180만 원(청소비 공급가액의 90% 이내)== 지원합니다. 대상은 공고일 기준 ==영업신고일로부터 2년이 지난== 일반음식점·휴게음식점·제과점이고, 나머지 비용과 부가세는 영업주가 부담합니다. 신청은 ==2026년 12월 24일(목)부터 2027년 1월 8일(금)까지==, 서류를 갖춰 ==김해시 위생과를 방문해 접수==하면 됩니다. 서류심사와 현장조사로 선정하며, 신청 서식은 ==김해시청 누리집 고시공고 게시판==에서 확인할 수 있습니다.", "points": ["지원 내용 — 주방 ==벽면·타일·후드·환풍기·주방 장비== 청소비 공급가액의 90% 이내, 업소당 ==최대 180만 원==", "대상 — 김해시 ==일반음식점·휴게음식점·제과점== 중 공고일 기준 영업신고 후 ==2년 경과== 업소 10곳", "신청 — ==2026.12.24(목)~2027.1.8(금)== 김해시 위생과 방문 접수", "선정 — 서류심사 + 현장조사, 신청 서식은 ==김해시청 누리집 고시공고 게시판=="], "target": "김해시 일반음식점·휴게음식점·제과점 중 공고일 기준 영업신고 후 ==2년 경과== 업소 ==10곳==", "benefit": "주방 벽면·타일·후드·환풍기·주방 장비 청소비 ==공급가액의 90% 이내, 업소당 최대 180만 원== (부가가치세·초과분 자부담)", "period": "==2026. 12. 24.(목) ~ 2027. 1. 8.(금)==", "apply": "김해시 위생과 방문 접수 (서류심사 + 현장조사)", "contact": "김해시 위생과", "deadline": "2027-01-08", "statusLabel": "접수 중", "targets": ["#김해시", "#소규모음식점", "#제과점", "#주방청소", "#지원사업"], "source": "메트로신문 (2026-12-23)", "sourceUrl": "https://www.metroseoul.co.kr/article/20261222501172"}]}, "jinju": {"label": "진주", "items": []}, "yangsan": {"label": "양산", "items": []}, "geoje": {"label": "거제", "items": []}, "tongyeong": {"label": "통영", "items": []}, "sacheon": {"label": "사천", "items": []}, "miryang": {"label": "밀양", "items": []}, "gyeongnam_gun": {"label": "경남 군", "items": [{"id": "local-gun-1", "num": "경남 군 #1", "region": "gyeongnam_gun", "category": "창업지원", "date": "2026-12-24", "title": "하동군 생애 첫 창업 지원 — 임대료·경영환경개선·배달료 최대 800만 원", "summary": "하동군이 ==2026년 1월 1일 이후 하동군에서 처음 사업자등록==을 하고 정상영업 중인 소상공인에게 ==임대료(최대 100만 원)==, ==경영환경개선(최대 600만 원)==, ==공공배달앱 배달료(최대 100만 원)==를 지원합니다. 10여 개소를 심사를 거쳐 선정하고, ==예산 소진 시까지== 접수합니다.", "target": "2026. 1. 1. 이후 하동군에서 처음 사업자등록을 한 소상공인 중 정상영업 중인 점포. 음식점업 등 상시종업원 5인 미만 소기업", "benefit": "임대료 ==최대 100만 원==(월 10만 원 기준), 경영환경개선 ==최대 600만 원==(공급가액의 70%, 인테리어·간판·입식테이블·화장실·CCTV 등), 공공배달앱 배달료 ==최대 100만 원==", "period": "2026. 1. 2. ~ ==예산 소진 시까지==", "apply": "하동군청 경제통상과 방문 또는 등기우편 (하동읍 군청로 23). 사업 완료 후 증빙서류 제출", "contact": "하동군청 경제통상과 경제정책부서 055-880-2805", "deadline": null, "statusLabel": "상시/예산 소진 시", "targets": ["#하동군", "#창업지원", "#임대료", "#배달료", "#경남군"], "source": "기업마당 (하동군 공고)", "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117277"}, {"id": "local-gun-2", "num": "경남 군 #2", "region": "gyeongnam_gun", "category": "지원사업", "date": "2026-12-24", "title": "하동군 소상공인 건강검진비 — 1인 최대 20만 원, 200명", "summary": "하동군이 관내에서 ==6개월 이상 영업 중인 만 50세 이상==(1977. 1. 1. 이전 출생) 소상공인 대표자 1인에게 ==종합건강검진비를 1인당 최대 20만 원== 지원합니다. 200명 규모로, 검진비를 먼저 낸 뒤 증빙서류를 제출하면 익월 일괄 지급하며 ==예산 소진 시까지== 접수합니다.", "target": "하동군에서 사업자등록일로부터 ==6개월 이상 정상영업 중인 만 50세 이상==(1977. 1. 1. 이전 출생) 소상공인 대표자 1인 (직원 제외)", "benefit": "종합건강검진비 ==1인당 최대 20만 원== (총 200명, 검진비 선납 후 청구)", "period": "2026. 1. 5. ~ ==예산 소진 시까지==", "apply": "하동군 소상공인민원지원센터(하동읍 시장1길 17, 하동영화관 3층) 또는 각 읍·면사무소 방문 접수", "contact": "하동군 소상공인민원지원센터 055-883-4488 / 하동군청 경제통상과 055-880-2805", "deadline": null, "statusLabel": "상시/예산 소진 시", "targets": ["#하동군", "#건강검진", "#소상공인", "#경남군"], "source": "기업마당 (하동군 공고)", "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117287"}, {"id": "local-gun-3", "num": "경남 군 #3", "region": "gyeongnam_gun", "category": "창업지원", "date": "2026-12-24", "title": "함양군 초기 창업자금 — 총사업비 50%, 최대 1,000만 원", "summary": "함양군이 ==2026년 1월 1일 이후 함양군에 사업장을 연 초기창업자==와 예비창업자에게 ==시설투자·내부수선·기자재·인테리어·마케팅비==를 총사업비의 50%, ==최대 1,000만 원== 지원합니다(관외 전입 선정자 2명은 최대 1,200만 원). ==창업교육 30시간 이상==을 이수했거나 이수 예정이어야 하며, 선정자는 2026년 안에 개업을 마쳐야 합니다. ==예산 소진 시까지== 함양군청에 방문 접수합니다.", "target": "공고일 현재 함양군에 주민등록 주소를 둔 예비창업자 또는 2026. 1. 1. 이후 함양군에 사업장을 연 초기창업자 (창업교육 30시간 이상 이수·예정)", "benefit": "시설투자·내부수선·필수 기자재·인테리어·마케팅비 — ==총사업비의 50%, 최대 1,000만 원== (관외 전입 선정자 2명 최대 1,200만 원), 자부담 50%", "period": "2026. 8. 13. ~ ==예산 소진 시까지==", "apply": "함양군청 4층 일자리경제과 일자리창출담당 방문 접수. 교부결정 이후 투자분만 인정", "contact": "함양군 일자리경제과 일자리창출담당 055-960-4722", "deadline": null, "statusLabel": "상시/예산 소진 시", "targets": ["#함양군", "#창업지원", "#초기창업", "#경남군"], "source": "기업마당 (함양군 공고)", "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125770"}]}, "busan": {"label": "부산", "items": []}}};
   (function () {
     var view = document.getElementById("view-local-news");
     if (!view) return;
     var DATA = window.LOCAL_NEWS || { regions: {} };
-    var REGIONS = ["gyeongnam", "busan"];
-    var carousels = {};
+    var REGION_ORDER = ["gyeongnamdo", "changwon", "gimhae", "jinju", "yangsan", "geoje", "tongyeong", "sacheon", "miryang", "gyeongnam_gun", "busan"];
+    var REGION_LABELS = { gyeongnamdo: "경남도청", changwon: "창원", gimhae: "김해", jinju: "진주", yangsan: "양산", geoje: "거제", tongyeong: "통영", sacheon: "사천", miryang: "밀양", gyeongnam_gun: "경남 군", busan: "부산" };
+    var current = "all";
+    var carousel = null;
 
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -7201,7 +7210,63 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var m = window.COMICS_IMG_DATA || {};
       return m[name] ? m[name] : name;
     }
-    function cardHtml(it) {
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function kstToday() {
+      var now = new Date();
+      try {
+        var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+        var o = {};
+        for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+        if (o.year && o.month && o.day) return o.year + "-" + o.month + "-" + o.day;
+      } catch (e) {}
+      var k = new Date(now.getTime() + 9 * 3600 * 1000);
+      return k.getUTCFullYear() + "-" + pad2(k.getUTCMonth() + 1) + "-" + pad2(k.getUTCDate());
+    }
+    function dayDiff(fromYmd, toYmd) {
+      var a = Date.parse(String(fromYmd) + "T00:00:00Z");
+      var b = Date.parse(String(toYmd) + "T00:00:00Z");
+      if (isNaN(a) || isNaN(b)) return null;
+      return Math.round((b - a) / 86400000);
+    }
+    function statusOf(it, today) {
+      if (!it.deadline) return { cls: "is-open", text: it.statusLabel || "상시/예산 소진 시", live: true, left: null };
+      var left = dayDiff(today, it.deadline);
+      if (left === null) return { cls: "is-open", text: it.statusLabel || "접수 중", live: true, left: null };
+      if (left < 0) return { cls: "", text: "마감", live: false, left: left };
+      if (left === 0) return { cls: "is-soon", text: "오늘 마감", live: true, left: 0 };
+      if (left <= 3) return { cls: "is-soon", text: "접수 중 · D-" + left, live: true, left: left };
+      return { cls: "", text: "접수 중 · D-" + left, live: true, left: left };
+    }
+    function allItems() {
+      var out = [];
+      for (var i = 0; i < REGION_ORDER.length; i++) {
+        var k = REGION_ORDER[i];
+        var reg = (DATA.regions || {})[k] || {};
+        var items = reg.items || [];
+        for (var j = 0; j < items.length; j++) {
+          var it = items[j];
+          out.push(Object.assign({}, it, { region: it.region || k, _idx: out.length, _regionLabel: REGION_LABELS[k] || reg.label || k }));
+        }
+      }
+      return out;
+    }
+    function liveItems(today) {
+      return allItems().filter(function (it) { return statusOf(it, today).live; });
+    }
+    function sortItems(items) {
+      return items.slice().sort(function (a, b) {
+        if (a.deadline && b.deadline && a.deadline !== b.deadline) return a.deadline < b.deadline ? -1 : 1;
+        if (a.deadline && !b.deadline) return -1;
+        if (!a.deadline && b.deadline) return 1;
+        return (a._idx || 0) - (b._idx || 0);
+      });
+    }
+    function infoRow(k, v) {
+      if (!v) return "";
+      return '<div class="ln-row"><div class="ln-k">' + esc(k) + '</div><div class="ln-v">' + fmt(v) + "</div></div>";
+    }
+    function cardHtml(it, today) {
+      var st = statusOf(it, today);
       var imgs = it.images || [];
       var visual = imgs.map(function (name, i) {
         return '<div class="card-visual-box" id="vis-' + esc(it.id) + "-" + (i + 1) + '"><img src="' + imgSrc(name) +
@@ -7211,16 +7276,21 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var tags = (it.targets || []).map(function (t) {
         return '<span class="target-tag">' + esc(t) + "</span>";
       }).join("");
+      var rows = infoRow("지원 대상", it.target) + infoRow("지원 내용", it.benefit) + infoRow("접수 기간", it.period) + infoRow("신청 방법", it.apply) + infoRow("문의", it.contact);
       return '<article class="card mz-card local-card" id="' + esc(it.id) + '" data-page="' + esc(it.id) +
-        '" data-region-id="' + esc(it.region || "") + '" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">' +
-        '<div class="card-top"><div class="badges"><span class="num">' + esc(it.num) + '</span><span class="cat">' + esc(it.category) +
-        '</span></div><span class="date-tag">' + esc(it.date) + "</span></div>" +
+        '" data-region-id="' + esc(it.region) + '" data-deadline="' + esc(it.deadline || "") + '" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">' +
+        '<div class="card-top"><div class="badges"><span class="num">' + esc(it.num) + '</span><span class="cat">' + esc(it.category || "지원사업") +
+        '</span></div><span class="date-tag">' + esc(it.date || "") + "</span></div>" +
         "<h2>" + esc(it.title) + "</h2>" +
+        '<div class="ln-statusrow"><span class="ln-status ' + st.cls + '">' + esc(st.text) + '</span><span class="ln-region">📍 ' + esc(it._regionLabel) + "</span></div>" +
         visual +
-        '<p class="summary">' + fmt(it.summary) + "</p>" +
+        (it.summary ? '<p class="summary">' + fmt(it.summary) + "</p>" : "") +
+        (rows ? '<div class="ln-info">' + rows + "</div>" : "") +
         (points ? '<div class="box"><div class="box-title">✅ 한눈에 정리</div><ol class="steps">' + points + "</ol></div>" : "") +
         (tags ? '<div class="targets">' + tags + "</div>" : "") +
-        '<div class="source-row"><b>출처:</b> <a href="' + esc(it.sourceUrl) + '">' + esc(it.source) + "</a></div>" +
+        (it.sourceUrl
+          ? '<div class="source-row"><b>출처:</b> <a href="' + esc(it.sourceUrl) + '">' + esc(it.source) + "</a></div>"
+          : '<div class="source-row"><b>출처:</b> <span>' + esc(it.source || "") + "</span></div>") +
         "</article>";
     }
     function setupCarousel(track, prev, next, counter) {
@@ -7267,44 +7337,70 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       update();
       return { update: update, goTo: goTo, index: index };
     }
-    function cap(key) { return key.charAt(0).toUpperCase() + key.slice(1); }
-    function renderRegion(key) {
-      var reg = (DATA.regions || {})[key] || { items: [] };
-      var items = reg.items || [];
-      var c = cap(key);
-      var track = document.getElementById("localList" + c);
-      var nav = document.getElementById("localNav" + c);
-      var empty = document.getElementById("localEmpty" + c);
-      var cnt = document.getElementById("localTabCnt" + c);
-      if (!track) return;
-      track.innerHTML = items.map(cardHtml).join("\n");
+    function renderChips(today) {
+      var chips = document.getElementById("localChips");
+      if (!chips) return;
+      var live = liveItems(today);
+      var counts = { all: live.length };
+      for (var i = 0; i < live.length; i++) counts[live[i].region] = (counts[live[i].region] || 0) + 1;
+      function chip(key, label, n) {
+        var on = key === current;
+        return '<button type="button" class="local-chip' + (on ? " on" : "") + (n ? "" : " is-zero") + '" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-region="' + key + '">' + esc(label) + ' <span class="local-chip-cnt">' + n + "</span></button>";
+      }
+      var html = chip("all", "전체", counts.all);
+      for (var r = 0; r < REGION_ORDER.length; r++) {
+        var k = REGION_ORDER[r];
+        html += chip(k, REGION_LABELS[k], counts[k] || 0);
+      }
+      chips.innerHTML = html;
+      var btns = chips.querySelectorAll(".local-chip");
+      for (var b = 0; b < btns.length; b++) {
+        (function (btn) { btn.addEventListener("click", function () { selectRegion(btn.getAttribute("data-region")); }); })(btns[b]);
+      }
+      var act = chips.querySelector(".local-chip.on");
+      if (act && chips.scrollTo && current !== "all") {
+        try {
+          var cr = chips.getBoundingClientRect(), ar = act.getBoundingClientRect();
+          var left = chips.scrollLeft + (ar.left - cr.left) - (chips.clientWidth - ar.width) / 2;
+          chips.scrollTo({ left: Math.max(0, Math.round(left)), behavior: "smooth" });
+        } catch (e) {}
+      }
+    }
+    function renderList() {
+      var today = kstToday();
+      var live = liveItems(today);
+      var items = current === "all" ? live : live.filter(function (it) { return it.region === current; });
+      items = sortItems(items);
+      var track = document.getElementById("localList");
+      var nav = document.getElementById("localNav");
+      var empty = document.getElementById("localEmpty");
+      var cnt = document.getElementById("localCounter");
+      var navRegion = document.getElementById("localNavRegion");
+      var summary = document.getElementById("localSummary");
+      if (summary) summary.innerHTML = "오늘(KST) 신청 가능한 공고 <b>" + live.length + "건</b> · 마감 임박 순으로 보여 드립니다.";
+      track.innerHTML = items.map(function (it) { return cardHtml(it, today); }).join("\n");
       track.classList.toggle("is-single", items.length <= 1);
       if (nav) nav.hidden = !items.length;
       if (empty) empty.hidden = !!items.length;
-      if (cnt) cnt.textContent = String(items.length);
+      if (navRegion) navRegion.textContent = current === "all" ? "전체" : REGION_LABELS[current];
+      if (empty && !items.length) {
+        document.getElementById("localEmptyTitle").textContent = current === "all" ? "지금 신청할 수 있는 새 소식이 없어요" : REGION_LABELS[current] + " 지역은 지금 접수 중인 공고가 없어요";
+        document.getElementById("localEmptyText").textContent = "새 공고가 확인되는 대로 이곳에 올려 드립니다. 마감이 지난 공고는 자동으로 내려갑니다.";
+      }
       if (items.length) {
-        carousels[key] = setupCarousel(track, document.getElementById("localPrev" + c), document.getElementById("localNext" + c), document.getElementById("localCounter" + c));
+        carousel = setupCarousel(track, document.getElementById("localPrev"), document.getElementById("localNext"), cnt);
+      } else {
+        carousel = null;
+        if (cnt) cnt.textContent = "0 / 0";
       }
     }
     function selectRegion(key) {
-      var tabs = view.querySelectorAll(".local-tab");
-      var panels = view.querySelectorAll("[data-region-panel]");
-      for (var i = 0; i < tabs.length; i++) {
-        var on = tabs[i].getAttribute("data-region") === key;
-        tabs[i].classList.toggle("on", on);
-        tabs[i].setAttribute("aria-selected", on ? "true" : "false");
-      }
-      for (var j = 0; j < panels.length; j++) {
-        panels[j].hidden = panels[j].getAttribute("data-region-panel") !== key;
-      }
-      if (carousels[key]) carousels[key].update();
+      current = key || "all";
+      var today = kstToday();
+      renderChips(today);
+      renderList();
+      if (carousel) carousel.update();
       try { window.dispatchEvent(new Event("resize")); } catch (e) {}
-    }
-    var tabEls = view.querySelectorAll(".local-tab");
-    for (var t = 0; t < tabEls.length; t++) {
-      (function (tab) {
-        tab.addEventListener("click", function () { selectRegion(tab.getAttribute("data-region")); });
-      })(tabEls[t]);
     }
     view.addEventListener("click", function (e) {
       var img = e.target.closest ? e.target.closest(".card-visual-box img") : null;
@@ -7313,8 +7409,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var ms = document.getElementById("imgModalSrc");
       if (mo && ms) { ms.src = img.src; mo.classList.add("open"); }
     });
-    for (var r = 0; r < REGIONS.length; r++) renderRegion(REGIONS[r]);
-    selectRegion("gyeongnam");
+    selectRegion("all");
     window.localNewsSelect = selectRegion;
   })();
   </script>
