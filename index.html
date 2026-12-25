@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 116;</script>
+  <script>window.__LOUNGE_VER__ = 117;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 116;
+    var VER = window.__LOUNGE_VER__ || 117;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=116" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=117" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=116" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=117" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2614,6 +2614,19 @@
     .at-edit{display:flex;align-items:center;gap:6px;margin-top:7px}
     .at-edit .tool-input{flex:1;min-width:0;min-height:46px;padding:6px 8px;font-size:16px}
     .at-bk #atCsv{grid-column:1/-1}
+    /* v=117 📊 네이버 플레이스 30초 노출 점수 평가 */
+    .score-banner{min-height:84px;margin-top:10px;padding:11px 12px 11px 13px;gap:10px;background:radial-gradient(circle at 90% 0,rgba(251,146,60,.45),transparent 45%),linear-gradient(135deg,#0F3D3A,#0F766E 56%,#0D9488);}
+    .score-banner .rank-banner-t{font-size:20px;}
+    .score-banner .rank-banner-s{font-size:13px;}
+    .score-banner .rank-banner-go{min-height:40px;padding:0 12px;background:#FFFFFF;color:#0F766E;font-size:14.5px;}
+    @media (max-width:400px){.score-banner .rank-banner-k{display:none;}.score-banner .rank-banner-t{font-size:min(18px,4.6vw);letter-spacing:-.05em;}.score-banner .rank-banner-s{font-size:12px;}}
+    .ps-open{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 14px;border-radius:999px;border:2px solid #0F766E;background:#ECFDF5;color:#115E59;font-size:14.5px;font-weight:900;text-decoration:none;}
+    .ps-open[hidden]{display:none;}
+    .ps-g-s{background:#DCFCE7;color:#14532D;}
+    .ps-g-a{background:#DBEAFE;color:#1E3A8A;}
+    .ps-g-b{background:#FEF3C7;color:#92400E;}
+    .ps-g-c{background:#FEE2E2;color:#991B1B;}
+    .req-btn-sms.ps-sms{background:linear-gradient(135deg,#FB923C,#EA580C);box-shadow:0 8px 18px rgba(194,65,12,.26);}
   </style>
 </head>
 <body>
@@ -2651,6 +2664,16 @@
           <span class="rank-banner-s">우리 가게는 지역에서 몇 위일까요? 30초 무료 확인</span>
         </span>
         <span class="rank-banner-go" aria-hidden="true">확인 →</span>
+      </button>
+
+      <button type="button" class="rank-banner score-banner" id="scoreBanner" data-open="place-score">
+        <span class="rank-banner-ic" aria-hidden="true">📊</span>
+        <span class="rank-banner-tx">
+          <span class="rank-banner-k">30초 무료 체크 · 네이버 플레이스</span>
+          <span class="rank-banner-t">우리 가게 노출 점수 확인</span>
+          <span class="rank-banner-s">사진·메뉴·리뷰 체크 → 100점 진단</span>
+        </span>
+        <span class="rank-banner-go" aria-hidden="true">체크 →</span>
       </button>
     </div>
 
@@ -2852,6 +2875,7 @@
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매장 운영 실전 도구함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="place-rank"><span class="db-acc-t">🔍 내 매장 순위 확인<small>실시간 · 네이버 모바일 순위</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="place-score"><span class="db-acc-t">📊 네이버 플레이스 30초 노출 점수 평가<small>10개 항목 체크 → 100점 진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
           <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
@@ -4314,6 +4338,36 @@
 </div>
 </section>
 
+<!-- v=117 📊 네이버 플레이스 30초 노출 점수 평가 -->
+<section class="view-window" id="view-place-score" data-view="place-score" hidden aria-hidden="true">
+<div class="view-bar"><button type="button" class="view-back" data-home>← 홈으로</button><span class="view-title">📊 네이버 플레이스 노출 점수 평가</span></div>
+<div class="view-body tool-body" id="place-score">
+<div class="tool-head"><h2>📊 네이버 플레이스 30초 노출 점수 평가</h2><p>네이버 플레이스 정보를 10개 항목으로 30초 만에 점수로 확인해 보세요. 체크하면 점수와 부족한 항목 TOP 3가 바로 바뀝니다.</p></div>
+<div class="tool-card">
+<div class="tool-card-title">우리 가게 <small>선택 입력</small></div>
+<div class="tool-grid2">
+<label class="tool-field"><span>가게명</span><input id="psShop" class="tool-input" placeholder="예: 동림주류" /></label>
+<label class="tool-field"><span>네이버 플레이스 주소</span><input id="psUrl" class="tool-input" inputmode="url" placeholder="예: naver.me/xxxx" /></label>
+</div>
+<a class="ps-open" id="psLink" href="#" hidden>🔗 내 플레이스 바로 열기</a>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">30초 체크리스트 <small>탭 체크 · 항목당 10점</small></div>
+<div class="check-list" id="psList"></div>
+</div>
+<div class="tool-result" aria-live="polite">
+<div class="promo-score-top"><div><span class="promo-score-label">플레이스 노출 점수</span><div class="promo-score-num"><b id="psScore">0</b><em> / 100점</em></div></div><div class="promo-grade ps-g-c" id="psGrade">C등급 · 기초부터 채우기</div></div>
+<div class="promo-meter" aria-hidden="true"><i id="psMeter"></i></div>
+<div class="promo-fix"><div class="promo-fix-title" id="psFixT">🛠️ 부족한 항목 TOP 3 · 바로 고치기</div><ol class="promo-fix-list" id="psFix"></ol></div>
+</div>
+<div class="req-actions">
+<button type="button" class="req-btn req-btn-sms" id="psCopy">📋 진단 결과 복사</button>
+<a class="req-btn req-btn-sms ps-sms" id="psSms" href="sms:01045544145?body=">📩 상무님께 무료 상담 문자 보내기</a>
+<button type="button" class="req-btn req-btn-call" id="psReset">↺ 초기화</button>
+</div>
+<div class="tool-hint">💡 실제 순위는 경쟁·리뷰·거리 등에 따라 달라지는 <b>참고용 점수</b>예요.</div>
+</div>
+</section>
 <div class="toast" id="toolToast" role="status" aria-live="polite"></div>
 
   <section class="view-window" id="view-callback-trial" data-view="callback-trial" hidden aria-hidden="true">
@@ -8532,6 +8586,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "sales-upgrade": "#sales-upgrade",
       "beer-manager": "#beer-manager",
       "place-rank": "#place-rank",
+      "place-score": "#place-score",
       "ai-promo": "#ai-promo",
       "notices": "#notices",
       "co2-video": "#co2-video",
@@ -8560,6 +8615,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "sales-upgrade": document.getElementById("view-sales-upgrade"),
       "beer-manager": document.getElementById("view-beer-manager"),
       "place-rank": document.getElementById("view-place-rank"),
+      "place-score": document.getElementById("view-place-score"),
       "ai-promo": document.getElementById("view-ai-promo"),
       "notices": document.getElementById("view-notices"),
       "co2-video": document.getElementById("view-co2-video"),
@@ -8571,7 +8627,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "menu-calc": document.getElementById("view-menu-calc"),
       "attend": document.getElementById("view-attend")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo", "notices", "co2-video", "coupon-maker", "promo-kit", "sms-maker", "loyal-mgr", "qr-survey", "menu-calc", "attend"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "place-score", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo", "notices", "co2-video", "coupon-maker", "promo-kit", "sms-maker", "loyal-mgr", "qr-survey", "menu-calc", "attend"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1, "local-news": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
@@ -8690,7 +8746,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 116;
+              var extVer = window.__LOUNGE_VER__ || 117;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -9887,6 +9943,33 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       smsMissingToast([["bnShop", "가게 상호"], ["bnPhone", "연락처"]]);
     });
     refreshBn();
+
+    /* v=117 📊 네이버 플레이스 30초 노출 점수 평가 */
+    (function(){var V=$("view-place-score");if(!V)return;
+var D=[["대표 사진(외관·간판·분위기) 5장 이상 선명하게 등록","외관·간판·메뉴·홀 사진 밝은 낮 5장 이상, 첫 장은 간판으로."],["메뉴 사진·가격·설명이 빠짐없이 등록됨","메뉴 사진·가격·설명을 빠짐없이 적으세요."],["영업시간·브레이크타임·휴무일 정확히 입력","브레이크타임·라스트오더·임시휴무까지 입력하세요."],["검색 키워드가 업체 소개글·메뉴명에 자연스럽게 들어감","소개글·메뉴명에 '동네+업종+시그니처 메뉴'를 넣으세요."],["최근 방문자 리뷰에 48시간 이내 정성 답글 작성","새 리뷰는 48시간 안에 정성 답글을 다세요."],["네이버 예약 / 톡톡 / 쿠폰 중 1개 이상 켜져 있음","예약·톡톡·쿠폰 중 하나만 켜도 바로 문의됩니다."],["찾아오는 길(주차·대중교통·입구) 친절하게 안내","주차·가까운 역·입구 사진을 한 줄씩 적어 주세요."],["최근 한 달 내 소식·이벤트 공지 1건 이상 올림","신메뉴·할인·휴무 소식을 한 달에 1건 이상 올리세요."],["대표 키워드(업종·동네·시그니처 메뉴) 5개 설정됨","검색어 5개를 골라 소개글·메뉴명에 넣으세요."],["가게 전화번호·인스타그램·지도 핀 위치 정확","전화번호·지도 핀 위치를 실제와 맞추세요."]];
+var K=$("psList"),h="",i;
+for(i=0;i<D.length;i++)h+='<label class="check-item"><input type=checkbox><i class="check-box"></i><span class="check-tx">'+D[i][0]+"</span></label>";
+K.innerHTML=h;
+var BX=K.querySelectorAll("input[type=checkbox]"),GR=["C등급","B등급","A등급","S등급"],GC=["c","b","a","s"];
+function sum(){var m=[],j;for(j=0;j<BX.length;j++)if(!BX[j].checked)m.push(j);var s=(BX.length-m.length)*10;return{m:m,s:s,g:s>=90?3:s>=70?2:s>=50?1:0}}
+function body(){var a=sum(),L=["[네이버 플레이스 노출 점수 진단]","• 가게명 : "+(val("psShop")||"우리 가게"),"• 점수 : "+a.s+" / 100점 ("+GR[a.g]+")"],j;
+if(a.m.length){L.push("• 부족한 항목 ("+a.m.length+"개) : ");for(j=0;j<a.m.length&&j<3;j++)L.push("  "+(a.m[j]+1)+". "+D[a.m[j]][0]);L.push("• 바로 고치기 : "+D[a.m[0]][1])}else L.push("• 부족한 항목 : 없음 · 100점 달성!");
+return L.join("\n")}
+function up(){var a=sum(),gr=$("psGrade"),ft=$("psFixT"),fx=$("psFix"),x="",j;
+$("psScore").textContent=a.s;$("psMeter").style.width=a.s+"%";gr.textContent=GR[a.g];gr.className="promo-grade ps-g-"+GC[a.g];
+for(j=0;j<BX.length;j++)BX[j].parentNode.classList.toggle("on",BX[j].checked);
+if(!a.m.length){ft.textContent="🎉 100점 달성!";fx.innerHTML='<div class="promo-fix-ok">완벽해요! 이제 주간 리뷰·소식 관리만 유지하세요!</div>'}
+else{ft.textContent="🛠️ 부족한 항목 TOP 3 · 바로 고치기";for(j=0;j<a.m.length&&j<3;j++){var k=a.m[j];x+='<li class="promo-fix-item"><b>'+(k+1)+". "+D[k][0]+"</b><span>"+D[k][1]+"</span></li>"}fx.innerHTML=x}
+$("psSms").href="sms:01045544145?body="+encodeURIComponent(body())}
+function ufix(){var v=val("psUrl"),ln=$("psLink"),u="";
+if(v){u=/^https?:\/\//i.test(v)?v.replace(/^http:\/\//i,"https://"):"https://"+v.replace(/^\/+/,"");if(!/^https:\/\/[^\s\/]+\.[^\s]+$/i.test(u))u=""}
+if(u){ln.href=u;ln.hidden=false}else{ln.href="#";ln.hidden=true}}
+for(i=0;i<BX.length;i++)BX[i].onchange=up;
+$("psCopy").onclick=function(){copyText(body(),"📋 진단 결과를 복사했어요. 카톡·문자에 붙여넣어 보세요!","복사가 안 되면 결과를 길게 눌러 직접 복사해 주세요")};
+$("psShop").oninput=up;
+$("psUrl").oninput=ufix;
+$("psReset").onclick=function(){for(var j=0;j<BX.length;j++)BX[j].checked=false;$("psShop").value="";$("psUrl").value="";ufix();up();toast("↺ 처음 상태로 초기화했어요")};
+up()})();
 
     /* 초기 계산 */
     calcGlass();
@@ -11368,7 +11451,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 116; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 117; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
