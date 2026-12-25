@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=102" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=103" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=102" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=103" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2333,6 +2333,55 @@
        · v=101에서 중복으로 뺀 아코디언 항목(전체 주류 라인업·혜택몰·노트 전체·도구함 4항목·혜택몰 전체) 복원
        · 전체 보기에서 연 창의 왼쪽 위 버튼은 '← 뒤로 가기' — 누르면 직전 탭·스크롤의 전체 보기로 복귀
        ═══════════════════════════════════════════════════════════════ */
+
+    /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=103 — 홈 배너 · 주요 전달 사항 좌우 슬라이드 · 🔔 알림 점 읽음 · 탭 정리
+       · 주요 전달 사항: 좌우 스와이프 슬라이드(.nb-carousel) — 2장 이상이면 다음 장이 살짝 보이고 ‹ › · 1 / N · 점 표시
+       · 내 매장 순위 확인 배너(.rank-banner) — 📢 주요 전달 사항 바로 위
+       · 🔔 알림 점(.db-ico-dot)은 localStorage 읽음 기록과 연동 — 새 공지가 올라오면 표시, 눌러 보면 사라짐
+       ═══════════════════════════════════════════════════════════════ */
+    .db-ico-dot[hidden] { display: none !important; }
+
+    /* 🔍 내 매장 순위 확인 배너 */
+    .rank-banner { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 98px; margin: 0 0 10px; padding: 15px 14px 15px 15px; border: 0; border-radius: 22px; font-family: inherit; text-align: left; cursor: pointer; overflow: hidden; color: #FFFFFF;
+      background: radial-gradient(circle at 88% 0%, rgba(249, 115, 22, 0.55), transparent 42%), linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 58%, #2563EB 100%);
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.32), 0 1px 3px rgba(15, 23, 42, 0.12); }
+    .rank-banner:active { transform: translateY(1px); }
+    .rank-banner-ic { flex: none; display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 18px; background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.32); font-size: 30px; line-height: 1; }
+    .rank-banner-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+    .rank-banner-k { display: block; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: #BFDBFE; line-height: 1.3; }
+    .rank-banner-t { display: block; margin-top: 1px; font-size: 25px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.2; color: #FFFFFF; white-space: nowrap; }
+    .rank-banner-s { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; color: #DBEAFE; word-break: keep-all; }
+    .rank-banner-go { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 13px; border-radius: 999px; background: linear-gradient(135deg, #FB923C, #EA580C); color: #FFFFFF; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 5px 12px rgba(124, 45, 18, 0.35); }
+
+    /* 📢 주요 전달 사항 — 좌우 슬라이드 */
+    .nb-carousel { position: relative; }
+    .nb-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+    .nb-track::-webkit-scrollbar { display: none; }
+    .nb-track .nb-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+    .nb-track.is-multi .nb-card { flex-basis: calc(100% - 30px); }
+    .nb-nav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; min-height: 34px; }
+    .nb-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1.5px solid #DBEAFE; border-radius: 50%; background: #FFFFFF; color: var(--dz-blue); font-family: inherit; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; }
+    .nb-nav-btn[disabled] { opacity: 0.3; cursor: default; }
+    .nb-counter { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; padding: 4px 10px; border-radius: 999px; background: #EFF6FF; color: var(--dz-blue); font-size: 13.5px; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; }
+    .nb-dots { display: flex; align-items: center; gap: 5px; }
+    .nb-dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: #CBD5E1; cursor: pointer; transition: width 0.2s ease, background 0.2s ease; }
+    .nb-dot.on { width: 18px; background: var(--dz-blue); }
+
+    /* 🤖 AI에 물으면 우리 가게도 나올까요? */
+    .aiv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .aiv-list li { padding: 11px 12px; border: 1.5px solid #E2E8F0; border-radius: 14px; background: #F8FAFF; }
+    .aiv-list b { display: block; font-size: 15.5px; font-weight: 900; color: var(--navy); letter-spacing: -0.02em; line-height: 1.4; }
+    .aiv-list span { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.55; color: #334155; word-break: keep-all; }
+    .aiv-lead { margin: 0 0 10px; font-size: 15px; font-weight: 700; line-height: 1.55; color: #334155; word-break: keep-all; }
+    .aiv-trial { text-decoration: none; }
+    @media (max-width: 380px) {
+      .rank-banner { gap: 9px; padding: 13px 11px 13px 12px; }
+      .rank-banner-ic { width: 46px; height: 46px; border-radius: 15px; font-size: 26px; }
+      .rank-banner-t { font-size: 20px; }
+      .rank-banner-s { font-size: 13px; }
+      .rank-banner-go { padding: 0 10px; font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -2423,11 +2472,24 @@
     </section>
 
     <div class="db-wrap">
-      <!-- 📢 주요 전달 사항 (기존 보드 그대로 · 날짜 배지 자동) -->
+      <!-- 🔍 내 매장 순위 확인 배너 (v=103 · 📢 주요 전달 사항 바로 위) -->
+      <button type="button" class="rank-banner" id="rankBanner" data-open="place-rank" aria-label="🔍 내 매장 순위 확인 — 우리 가게는 지역에서 몇 위일까요? 30초 무료 확인">
+        <span class="rank-banner-ic" aria-hidden="true">🔍</span>
+        <span class="rank-banner-tx">
+          <span class="rank-banner-k">네이버 지도 실시간 순위</span>
+          <span class="rank-banner-t">내 매장 순위 확인</span>
+          <span class="rank-banner-s">우리 가게는 지역에서 몇 위일까요? 30초 무료 확인</span>
+        </span>
+        <span class="rank-banner-go" aria-hidden="true">확인 →</span>
+      </button>
+
+      <!-- 📢 주요 전달 사항 (v=103 · 좌우 슬라이드 · 날짜 배지 자동)
+           새 전달 사항은 #noticeBoardSlot 안 맨 위에 <article class="nb-slot nb-text nb-card" data-notice-id="…">…</article> 을 이어서 넣습니다. -->
       <section class="notice-board db-notice" id="dbNotice" aria-label="📢 동림주류 주요 전달 사항">
       <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
-      <!-- [공지 문구·이미지 슬롯] 전달 사항 문구·포스터는 이 박스 안에 넣습니다 (예: <p>…</p> 또는 <img src="notice_01.jpg" alt="공지 포스터" />) -->
-      <div class="nb-slot nb-text" id="noticeBoardSlot">
+      <div class="nb-carousel" id="noticeCarousel">
+      <div class="nb-track" id="noticeBoardSlot" aria-label="주요 전달 사항 — 좌우로 넘겨 보세요">
+        <article class="nb-slot nb-text nb-card" data-notice-id="2008-born-2027">
         <span class="nb-badge">12.23 안내 · 연말연시 필독</span>
         <p class="nb-headline">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</p>
         <ol class="nb-points">
@@ -2454,6 +2516,14 @@
             </div>
           </li>
         </ol>
+        </article>
+      </div>
+      <div class="nb-nav" id="noticeNav" role="group" aria-label="주요 전달 사항 넘기기">
+        <button type="button" class="nb-nav-btn" id="nbPrev" aria-label="이전 주요 전달 사항">‹</button>
+        <span class="nb-counter" id="nbCounter" aria-live="polite">1 / 1</span>
+        <span class="nb-dots" id="nbDots" aria-hidden="true"></span>
+        <button type="button" class="nb-nav-btn" id="nbNext" aria-label="다음 주요 전달 사항">›</button>
+      </div>
       </div>
       </section>
 
@@ -3572,6 +3642,52 @@
     </div>
   </section>
 
+  <section class="view-window" id="view-ai-search" data-view="ai-search" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">AI에 물으면, 우리 가게도 나올까요?</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>🤖 AI에 물으면, 우리 가게도 나올까요?</h2>
+        <p>요즘 손님들은 챗GPT · 제미나이 · 퍼플렉시티 같은 AI 검색에 "○○동 맛집 추천"을 물어요. AI가 우리 가게를 골라 추천하게 만드는 핵심 포인트를 확인해 보세요.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">✅ AI가 우리 가게를 고르게 만드는 6가지 <small>하나씩 점검해 보세요</small></div>
+        <ol class="aiv-list">
+          <li><b>① 기본 정보 일치</b><span>상호 · 주소 · 전화 · 영업시간이 네이버 플레이스 · 지도 · 홈페이지에 똑같이 적혀 있는지 확인하세요.</span></li>
+          <li><b>② 메뉴와 업종을 문장으로</b><span>"○○동 술집, 하이볼 · 사케 · 와인"처럼 AI가 읽을 수 있는 메뉴와 가게 특징을 소개글에 넣어 주세요.</span></li>
+          <li><b>③ 사진과 리뷰</b><span>대표 사진과 메뉴 이름이 들어간 리뷰가 많을수록 AI가 추천 근거로 삼기 좋아요.</span></li>
+          <li><b>④ 지역 · 상황 키워드</b><span>동네 이름 · 역 이름 · 상황(회식 · 데이트 · 혼술)을 소개글에 자연스럽게 넣어 주세요.</span></li>
+          <li><b>⑤ 최신 정보 유지</b><span>가격 · 영업시간 · 휴무가 바뀌면 바로 고쳐 주세요. 오래된 정보는 추천에서 멀어집니다.</span></li>
+          <li><b>⑥ AI에 직접 물어보기</b><span>챗GPT · 제미나이 · 퍼플렉시티에 "○○동 ○○ 추천"을 물어 우리 가게가 나오는지 30초만 확인해 보세요.</span></li>
+        </ol>
+        <p class="tool-hint">※ AI 검색 결과는 질문과 시점에 따라 달라질 수 있어요. 그래서 정기적인 점검이 중요합니다.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">🤖 AI 답변 속 우리 가게 홍보 <small>30일 무료 체험 지원</small></div>
+        <p class="aiv-lead">AI가 손님 질문에 우리 가게를 소개하도록 30일 동안 무료로 체험해 보세요.</p>
+        <a class="req-btn req-btn-sms aiv-trial" href="https://www.loneat.kr/free-trial?src=expo2611">30일 무료 체험 신청하기 →</a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card-title">📝 무료 진단 신청 <small>주상돈 상무가 직접 확인해 드립니다</small></div>
+        <div class="tool-grid2">
+          <label class="tool-field"><span>가게 상호</span><input class="tool-input" id="aivShop" type="text" placeholder="예: 동림포차 해운대점" autocomplete="organization" /></label>
+          <label class="tool-field"><span>지역 (예: 부산 해운대)</span><input class="tool-input" id="aivArea" type="text" placeholder="예: 부산 해운대" autocomplete="address-level2" /></label>
+        </div>
+      </div>
+
+      <div class="req-actions">
+        <a class="req-btn req-btn-sms" id="aivSmsBtn" href="sms:01045544145">💬 AI 검색 노출 무료 진단 신청하기</a>
+        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+      <div class="tool-hint">💬 무료 진단 신청을 누르면 가게 상호와 지역이 문자에 그대로 채워집니다. 상무님이 AI 검색에서 우리 가게가 나오는지 직접 확인해 드립니다.</div>
+    </div>
+  </section>
+
   <section class="view-window" id="view-cost-consulting" data-view="cost-consulting" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
@@ -4027,12 +4143,12 @@
             <span class="cb-card-sub">놓치는 전화를 단골로!</span>
             <span class="cb-card-btn">👉 한 달 무료 체험 신청하기</span>
           </button>
-          <a class="ai-search-card" id="aiSearchCard" href="https://www.loneat.kr/free-trial?src=expo2611" aria-label="AI에 물으면, 우리 가게도 나올까요? — AI 답변 속 우리 가게 홍보, 30일 무료 체험 지원. 눌러서 30일 무료 체험 신청">
-            <span class="ai-search-card-badge">30일 무료 체험 지원</span>
+          <button type="button" class="ai-search-card" id="aiSearchCard" data-open="ai-search" aria-label="AI에 물으면, 우리 가게도 나올까요? — AI 검색에 우리 가게가 나오게 하는 핵심 포인트와 무료 진단 안내 보기">
+            <span class="ai-search-card-badge">AI 검색 노출 점검</span>
             <span class="ai-search-card-title">🤖 AI에 물으면, <span class="asc-hl">우리 가게도 나올까요?</span></span>
-            <span class="ai-search-card-sub">AI 답변 속 우리 가게 홍보 · 30일 무료 체험 지원</span>
-            <span class="ai-search-card-btn">30일 무료 체험 신청 →</span>
-          </a>
+            <span class="ai-search-card-sub">AI 검색에 우리 가게가 나오게 하는 핵심 포인트 확인</span>
+            <span class="ai-search-card-btn">핵심 포인트 보기 →</span>
+          </button>
           <button type="button" class="cost-card" data-open="cost-consulting" aria-label="💼 매장 운영비 절감 컨설팅 무료 절감 진단·자료 받기">
             <span class="cost-card-badge">무료 절감 진단</span>
             <span class="cost-card-title">💼 매장 운영비 절감 컨설팅</span>
@@ -4421,8 +4537,14 @@
             <button type="button" class="db-acc-head" aria-expanded="true"><span>동림주류 소식</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-db-notice><span class="db-acc-t">📢 동림주류 주요 전달 사항</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="local-news"><span class="db-acc-t">📍 경남·부산 지역 새 소식</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 1분 최신 장사 뉴스</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open" id="dbAccField">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>동림주류 현장 지원</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+                            <button type="button" class="db-acc-item" data-open="beer-manager"><span class="db-acc-t">🍺 생맥주 맛 차별화하기<small>비어매니저 생맥주 관 청소</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+                            <button type="button" class="db-acc-item" data-open="calc"><span class="db-acc-t">🧮 주류 수익 계산기<small>술 팔면 얼마 남을까?</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+                            <a class="db-acc-item" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM"><span class="db-acc-t">🍺 생맥주 CO2 압력 조절 영상<small>유튜브 바로 보기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
             </div>
           </section>
           <section class="db-acc open">
@@ -4430,14 +4552,6 @@
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🤝 주변 사장님 소개 이벤트<small>감사 주류 선물 증정</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">📚 「장사는 설계다」 도서 추첨</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>내 명함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🪪 주상돈 상무 명함 보기<small>명함 공유 · 소개 성사 문자</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <a class="db-acc-item" href="tel:01045544145"><span class="db-acc-t">📞 010-4554-4145 전화하기</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
             </div>
           </section>
         </div>
@@ -4453,7 +4567,6 @@
               <button type="button" class="db-acc-item" data-open="mz-strategy"><span class="db-acc-t">🎯 요즘 젊은 손님 잡는 법<small>MZ 영업 전략</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="commercial-area"><span class="db-acc-t">📍 우리 동네 상권 분석</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="local-news"><span class="db-acc-t">📍 경남·부산 지역 새 소식</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="beer-manager"><span class="db-acc-t">🍺 생맥주 맛 차별화하기<small>비어매니저 생맥주 관 청소</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <a class="db-acc-item" href="#franchise"><span class="db-acc-t">🏪 검증된 프랜차이즈 업종 변경</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
             </div>
           </section>
@@ -4468,10 +4581,8 @@
           <section class="db-acc open" id="dbAccTools">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매장 운영 실전 도구함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="calc"><span class="db-acc-t">🧮 주류 수익 계산기<small>술 팔면 얼마 남을까?</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="place-rank"><span class="db-acc-t">🔍 내 매장 순위 확인<small>실시간 · 네이버 모바일 순위</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">📣 홍보 자가진단 · 문구 생성<small>홍보 점수 · 문구 만들기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <a class="db-acc-item" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM"><span class="db-acc-t">🍺 생맥주 CO2 압력 조절 영상<small>유튜브 바로 보기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
             </div>
           </section>
           <section class="db-acc open">
@@ -4479,10 +4590,11 @@
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-search"><span class="db-acc-t">🤖 AI에 물으면 우리 가게도 나올까요?<small>AI 검색 노출 점검 · 무료 진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></button>
               <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
-          <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
+          <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
         </div>
       </div>
     </div>
@@ -4503,7 +4615,7 @@
         <li><button type="button" class="db-sheet-item" data-open="sales-upgrade"><span><b>📈 매출 업그레이드 노트</b><small>만화 가이드 · 성장 인사이트 · 상권 · 지역 소식</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="ai-promo"><span><b>📢 AI 홍보물 제작소</b><small>① 홍보 자가진단 ② 리뷰 답글 ③ 플레이스 사진 디자인</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="benefit-mall"><span><b>🎁 거래처 전용 혜택몰</b><small>AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
-        <li><button type="button" class="db-sheet-item" data-db-drawer="#dbAccTools"><span><b>🛠️ 매장 운영 실전 도구함</b><small>수익 계산기 · 내 매장 순위 · 홍보 자가진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-db-drawer="#dbAccTools"><span><b>🛠️ 매장 운영 실전 도구함</b><small>내 매장 순위 · 홍보 자가진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="namecard-share"><span><b>🤝 주변 사장님 소개 이벤트</b><small>감사 주류 선물 · 「장사는 설계다」 도서 추첨</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
       </ul>
       <a class="db-sheet-call" href="tel:01045544145">📞 주상돈 상무 전화상담 010-4554-4145</a>
@@ -7727,7 +7839,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
 
 </script>
   <script>
-  /* 전용 창 전환(홈 ↔ 4개 창) + 해시·뒤로가기 연동 */
+  /* 전용 창 전환(홈 ↔ 18개 창) + 해시·뒤로가기 연동
+     (v=103) 휴대폰 뒤로 가기가 '진짜 이전 화면'으로 가도록 기록을 단계별로 쌓는다.
+     홈 → ≡ 전체 보기(drawer) → 창(view) → 이용안내 시트(sheet) → 사진 확대(modal) 순서로 한 단계씩 뒤로 간다. */
   (function () {
     var HASHES = {
       "archive": "#archive",
@@ -7746,7 +7860,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "sales-upgrade": "#sales-upgrade",
       "beer-manager": "#beer-manager",
       "place-rank": "#place-rank",
-      "ai-promo": "#ai-promo"
+      "ai-promo": "#ai-promo",
+      "ai-search": "#ai-search"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -7765,13 +7880,15 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "sales-upgrade": document.getElementById("view-sales-upgrade"),
       "beer-manager": document.getElementById("view-beer-manager"),
       "place-rank": document.getElementById("view-place-rank"),
-      "ai-promo": document.getElementById("view-ai-promo")
+      "ai-promo": document.getElementById("view-ai-promo"),
+      "ai-search": document.getElementById("view-ai-search")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo", "ai-search"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1, "local-news": 1 };
-    var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
+    var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1, "ai-search": 1 };
     var current = null;
-    var pendingDrawerReturn = null; /* (v=102) '← 뒤로 가기'로 돌아갈 때 다시 열 전체 보기 문맥 */
+    var pendingHomeJump = null;      /* (v=103) 전체 보기·시트를 히스토리로 닫으면서 홈 안 위치로 스크롤할 예약 */
+    var pendingDrawerScroll = null;  /* (v=103) 이용안내 시트 → 도구함: 뒤로 간 전체 보기에서 스크롤할 위치 */
 
     function viewFromHash() {
       var h = location.hash || "";
@@ -7818,10 +7935,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
     }
 
-    function openView(key, dwCtxIn) {
+    function openView(key, ctxIn) {
       if (location.hash !== HASHES[key]) {
-        var nextState = { view: key, from: current };
-        if (dwCtxIn) nextState.dw = dwCtxIn; /* (v=102) 전체 보기에서 들어온 창 — 뒤로 가기 시 드로어 복귀 */
+        var nextState = { layer: "view", view: key, from: current, dw: ctxIn || null };
         try { history.pushState(nextState, "", HASHES[key]); } catch (e) { location.hash = HASHES[key]; }
       }
       show(key);
@@ -7832,29 +7948,91 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var hs = null;
       try { hs = history.state; } catch (e) {}
       if (location.hash && hs && hs.view) {
-        /* (v=102) 전체 보기에서 연 창이면 한 단계 뒤로 간 뒤 전체 보기를 다시 연다 */
-        if (hs.dw && typeof window.__dbOpenDrawer === "function") pendingDrawerReturn = hs.dw;
         try { history.back(); return; } catch (e) {}
       }
       if (location.hash) {
         try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {}
       }
       show(null);
-      if (pendingDrawerReturn) {
-        var dw = pendingDrawerReturn; pendingDrawerReturn = null;
-        if (typeof window.__dbOpenDrawer === "function") window.__dbOpenDrawer(dw);
-      }
     }
 
+    /* (v=103) popstate·hashchange·초기 로드에서 모두 불린다.
+       지금 해시와 history.state를 보고 창·전체 보기·시트를 맞춘다. */
     function sync() {
-      if (location.hash === "#franchise") { show(null); return; }
+      var st = null;
+      try { st = history.state; } catch (e) {}
+      if (location.hash === "#franchise") {
+        show(null);
+        if (window.__dbCloseDrawerSilently) window.__dbCloseDrawerSilently();
+        if (window.__dbCloseSheetSilently) window.__dbCloseSheetSilently();
+        if (window.__dbCloseModalSilently) window.__dbCloseModalSilently();
+        return;
+      }
+      /* 뒤로 가기로 모달(사진 확대·공유 안내)을 빠져나오면 모달만 닫는다 */
+      if (window.__dbCloseModalSilently) window.__dbCloseModalSilently();
       var v = viewFromHash();
-      show(v);
-      if (!v && pendingDrawerReturn) {
-        var dw = pendingDrawerReturn; pendingDrawerReturn = null;
-        if (typeof window.__dbOpenDrawer === "function") window.__dbOpenDrawer(dw);
+      if (v) {
+        if (window.__dbCloseDrawerSilently) window.__dbCloseDrawerSilently();
+        if (window.__dbCloseSheetSilently) window.__dbCloseSheetSilently();
+        show(v);
+      } else if (st && st.layer === "drawer") {
+        show(null);
+        if (window.__dbCloseSheetSilently) window.__dbCloseSheetSilently();
+        var sel = pendingDrawerScroll; pendingDrawerScroll = null;
+        if (typeof window.__dbOpenDrawer === "function") window.__dbOpenDrawer({ tab: st.dbTab || "liquor", scroll: typeof st.dbScroll === "number" ? st.dbScroll : 0 }, sel);
+      } else if (st && st.layer === "sheet") {
+        show(null);
+        if (window.__dbCloseDrawerSilently) window.__dbCloseDrawerSilently();
+        if (typeof window.__dbOpenSheet === "function") window.__dbOpenSheet();
+      } else {
+        show(null);
+        if (window.__dbCloseDrawerSilently) window.__dbCloseDrawerSilently();
+        if (window.__dbCloseSheetSilently) window.__dbCloseSheetSilently();
+      }
+      if (!v && !(st && (st.layer === "drawer" || st.layer === "sheet")) && pendingHomeJump) {
+        var jump = pendingHomeJump; pendingHomeJump = null;
+        if (typeof window.__dbHomeJumpScroll === "function") window.__dbHomeJumpScroll(jump.sel, jump.flash);
       }
       if (location.hash === "#promo-tool" && typeof window.aiPromoTab === "function") window.aiPromoTab("check");
+    }
+
+    /* ── 사진 확대·공유 안내 모달: 열리면 기록을 하나 쌓고, 뒤로 가기로 나오면 모달만 닫힌다 ── */
+    var MODAL_IDS = ["imgModal", "lnLightbox", "kakaoShareModal"];
+    var modalOpen = false;
+    function anyModalOpen() {
+      for (var m = 0; m < MODAL_IDS.length; m++) {
+        var el = document.getElementById(MODAL_IDS[m]);
+        if (el && el.classList.contains("open")) return true;
+      }
+      return false;
+    }
+    function onModalChange() {
+      var nowOpen = anyModalOpen();
+      if (nowOpen === modalOpen) return;
+      modalOpen = nowOpen;
+      var hs = null;
+      try { hs = history.state; } catch (e) {}
+      if (nowOpen) {
+        if (!(hs && hs.layer === "modal")) {
+          try { history.pushState({ layer: "modal" }, "", location.href); } catch (e2) {}
+        }
+      } else if (hs && hs.layer === "modal") {
+        try { history.back(); } catch (e3) {}
+      }
+    }
+    window.__dbCloseModalSilently = function () {
+      for (var m = 0; m < MODAL_IDS.length; m++) {
+        var el = document.getElementById(MODAL_IDS[m]);
+        if (el && el.classList.contains("open")) el.classList.remove("open");
+      }
+      modalOpen = false;
+    };
+    if (window.MutationObserver) {
+      var modalObs = new MutationObserver(onModalChange);
+      for (var mi = 0; mi < MODAL_IDS.length; mi++) {
+        var mel = document.getElementById(MODAL_IDS[mi]);
+        if (mel) modalObs.observe(mel, { attributes: true, attributeFilter: ["class"] });
+      }
     }
 
     var openers = document.querySelectorAll("[data-open]");
@@ -7862,11 +8040,15 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       (function (btn) {
         btn.addEventListener("click", function (e) {
           e.preventDefault();
-          var dwIn = null;
-          if (btn.closest && btn.closest("#dbDrawer") && typeof window.__dbGetDrawerCtx === "function") {
-            try { dwIn = window.__dbGetDrawerCtx(); } catch (e1) {}
+          var ctxIn = null;
+          if (btn.closest && typeof window.__dbGetDrawerCtx === "function") {
+            if (btn.closest("#dbDrawer")) {
+              try { ctxIn = window.__dbGetDrawerCtx(); } catch (e1) {}
+            } else if (btn.closest("#dbGuide")) {
+              ctxIn = { sheet: true }; /* (v=103) 이용안내 시트에서 연 창도 '← 뒤로 가기' */
+            }
           }
-          openView(btn.getAttribute("data-open"), dwIn);
+          openView(btn.getAttribute("data-open"), ctxIn);
           var sub = btn.getAttribute("data-ai-tab");
           if (sub && typeof window.aiPromoTab === "function") window.aiPromoTab(sub);
         });
@@ -7894,6 +8076,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (e.key === "Escape" && current) goHome();
     });
 
+    window.__loungeSync = sync;
+    window.__loungeSetHomeJump = function (j) { pendingHomeJump = j; };
+    window.__loungeSetDrawerScroll = function (sel) { pendingDrawerScroll = sel; };
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
     sync();
@@ -9493,6 +9678,52 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   })();
   </script>
   <script>
+  /* 🤖 AI에 물으면 우리 가게도 나올까요? — 무료 진단 문자 신청 (원클릭 문자) */
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
+    var smsBtn = $("aivSmsBtn");
+    function uaIsIOS() {
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) return true;
+      return (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+    function buildBody() {
+      return [
+        "[AI 검색 노출 무료 진단 신청]",
+        "• 가게 상호 : " + val("aivShop"),
+        "• 지역 : " + val("aivArea")
+      ].join("\n");
+    }
+    function refresh() {
+      var body = buildBody();
+      if (smsBtn) smsBtn.setAttribute("href", "sms:01045544145" + (uaIsIOS() ? "&" : "?") + "body=" + encodeURIComponent(body));
+    }
+    var fields = ["aivShop", "aivArea"];
+    for (var i = 0; i < fields.length; i++) {
+      (function (id) {
+        var el = $(id);
+        if (el) {
+          el.addEventListener("input", refresh);
+          el.addEventListener("change", refresh);
+        }
+      })(fields[i]);
+    }
+    if (smsBtn) smsBtn.addEventListener("click", function () {
+      refresh();
+      if (!val("aivShop")) {
+        var t = $("toolToast");
+        if (t) {
+          t.textContent = "가게 상호를 아직 입력하지 않았어요. 문자에서 빈 칸에 바로 입력해 보내셔도 돼요.";
+          t.classList.add("show");
+          setTimeout(function () { t.classList.remove("show"); }, 2600);
+        }
+      }
+    });
+    refresh();
+  })();
+  </script>
+  <script>
   /* 📚 동림주류 주류 라인업 — 15개 주종 목록 ↔ 주종별 품목표 · 전체 검색 */
   (function () {
     var DATA = window.LINEUP_DATA || { cats: [], total: 0 };
@@ -9837,8 +10068,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   <script>
   /* 📅 주요 전달 사항 날짜 배지 — 한국 시간(Asia/Seoul) 오늘 날짜로 자동 갱신 */
   (function () {
-    var badge = document.querySelector("#noticeBoardSlot .nb-badge");
-    if (!badge) return;
+    var badges = document.querySelectorAll("#noticeBoardSlot .nb-badge");
+    if (!badges.length) return;
     var mm = "", dd = "";
     try {
       var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
@@ -9852,16 +10083,20 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       mm = ("0" + (kst.getUTCMonth() + 1)).slice(-2);
       dd = ("0" + kst.getUTCDate()).slice(-2);
     }
-    badge.textContent = mm + "." + dd + " 안내 · 연말연시 필독";
+    for (var b = 0; b < badges.length; b++) badges[b].textContent = mm + "." + dd + " 안내 · 연말연시 필독";
   })();
   </script>
   <script>
-  /* 🧭 2026-12-25 v=98 — 동백전 스타일 홈:
+  /* 🧭 2026-12-25 v=103 — 동백전 스타일 홈:
      스티키 명함·소개 이벤트 카드 접기/펼치기 · 와이드 슬라이드 배너(‹ › · 점) ·
-     ≡ 전체 메뉴(2탭 · 아코디언 · 퀵 아이콘 · 공지 바) · 라운지 이용안내 시트 */
+     📢 주요 전달 사항 좌우 슬라이드(‹ › · 1 / N · 점) · 🔔 알림 점 읽음(localStorage) ·
+     ≡ 전체 메뉴(2탭 · 아코디언 · 퀵 아이콘 · 공지 바) · 라운지 이용안내 시트 ·
+     뒤로 가기 기록: 홈 → 전체 보기 → 창 → 이용안내 시트 → 사진 모달 */
   (function () {
     function $(id) { return document.getElementById(id); }
     var docEl = document.documentElement;
+    var dwPushed = false;    /* (v=103) 지금 보이는 전체 보기 기록을 이 스크립트가 쌓았는지 */
+    var sheetPushed = false; /* (v=103) 지금 보이는 이용안내 시트 기록을 이 스크립트가 쌓았는지 */
 
     /* ── 1) 스티키 카드 접기 / 펼치기 ─────────────────────── */
     var stick = $("dbStick"), stickBtn = $("dbStickToggle");
@@ -9929,17 +10164,101 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       slUpdate();
     }
 
-    /* ── 3) 홈 안의 요소로 스크롤 (스티키 카드에 가리지 않게 여백) ── */
-    function jumpHome(sel, flash, tries) {
-      tries = tries || 0;
-      closeDrawer();
-      closeSheet();
-      if (docEl.classList.contains("view-open") && tries < 5) {
-        var back = document.querySelector(".view-window.open .view-back");
-        if (back) back.click();
-        setTimeout(function () { jumpHome(sel, flash, tries + 1); }, 200);
-        return;
+    /* ── 2-b) 📢 주요 전달 사항 좌우 슬라이드 + 🔔 알림 점 읽음 ── */
+    var nbTrack = $("noticeBoardSlot");
+    var NOTICE_SEEN_KEY = "dl_lounge_notice_seen_v1";
+    function nbCards() { return nbTrack ? Array.prototype.slice.call(nbTrack.querySelectorAll(".nb-slot")) : []; }
+    function nbStep() {
+      var first = nbCards()[0];
+      if (!first) return 0;
+      var cs = window.getComputedStyle(nbTrack);
+      var g = parseFloat(cs.columnGap || cs.gap);
+      if (isNaN(g)) g = 0;
+      return first.getBoundingClientRect().width + g;
+    }
+    function nbIndex() {
+      var list = nbCards();
+      var stp = nbStep();
+      if (!list.length || !stp) return 0;
+      return Math.max(0, Math.min(list.length - 1, Math.round(nbTrack.scrollLeft / stp)));
+    }
+    var nbDotsEl = $("nbDots"), nbPrevBtn = $("nbPrev"), nbNextBtn = $("nbNext"), nbCounterEl = $("nbCounter");
+    function nbUpdate() {
+      if (!nbTrack) return;
+      var list = nbCards();
+      var n = list.length;
+      var i = nbIndex();
+      if (nbCounterEl) nbCounterEl.textContent = (n ? i + 1 : 0) + " / " + n;
+      if (nbDotsEl) {
+        var dts = nbDotsEl.querySelectorAll(".nb-dot");
+        for (var d = 0; d < dts.length; d++) dts[d].classList.toggle("on", d === i);
       }
+      var maxLeft = Math.max(0, nbTrack.scrollWidth - nbTrack.clientWidth);
+      if (nbPrevBtn) nbPrevBtn.disabled = n < 2 || nbTrack.scrollLeft <= 1;
+      if (nbNextBtn) nbNextBtn.disabled = n < 2 || nbTrack.scrollLeft >= maxLeft - 1;
+    }
+    function nbGo(i) {
+      var list = nbCards();
+      if (!list.length) return;
+      i = Math.max(0, Math.min(list.length - 1, i));
+      var left = Math.round(i * nbStep());
+      try { nbTrack.scrollTo({ left: left, behavior: "smooth" }); } catch (e) { nbTrack.scrollLeft = left; }
+    }
+    if (nbTrack) {
+      var nbList = nbCards();
+      nbTrack.classList.toggle("is-multi", nbList.length > 1);
+      if (nbDotsEl) {
+        for (var nb = 0; nb < nbList.length; nb++) {
+          (function (n) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "nb-dot";
+            b.setAttribute("aria-label", (n + 1) + "번째 주요 전달 사항 보기");
+            b.addEventListener("click", function () { nbGo(n); });
+            nbDotsEl.appendChild(b);
+          })(nb);
+        }
+      }
+      if (nbPrevBtn) nbPrevBtn.addEventListener("click", function () { nbGo(nbIndex() - 1); });
+      if (nbNextBtn) nbNextBtn.addEventListener("click", function () { nbGo(nbIndex() + 1); });
+      var nbRaf = null;
+      nbTrack.addEventListener("scroll", function () {
+        if (nbRaf) return;
+        nbRaf = window.requestAnimationFrame(function () { nbRaf = null; nbUpdate(); });
+      }, { passive: true });
+      window.addEventListener("resize", nbUpdate);
+      nbUpdate();
+    }
+
+    /* 🔔 알림 점: 가장 위(최신) 전달 사항의 키가 마지막으로 본 키와 다르면 표시, 보고 나면 저장·숨김 */
+    function noticeKey() {
+      var first = nbCards()[0];
+      if (!first) return "";
+      var id = first.getAttribute("data-notice-id");
+      if (id) return id;
+      var t = (first.textContent || "").replace(/\s+/g, " ").trim();
+      var h = 5381;
+      for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+      return "h" + (h >>> 0).toString(36) + "-" + t.length;
+    }
+    function noticeSeen() { try { return window.localStorage.getItem(NOTICE_SEEN_KEY) || ""; } catch (e) { return ""; } }
+    function noticeSeenSet(v) { try { window.localStorage.setItem(NOTICE_SEEN_KEY, v); } catch (e) {} }
+    var bellBtn = $("dbTopBell"), bellDot = bellBtn ? bellBtn.querySelector(".db-ico-dot") : null;
+    function refreshNoticeDot() {
+      var k = noticeKey();
+      var isNew = !!k && k !== noticeSeen();
+      if (bellDot) bellDot.hidden = !isNew;
+      if (bellBtn) bellBtn.setAttribute("aria-label", isNew ? "새 주요 전달 사항 있음 — 주요 전달 사항 보기" : "주요 전달 사항 보기");
+    }
+    function markNoticeRead() {
+      var k = noticeKey();
+      if (k) noticeSeenSet(k);
+      refreshNoticeDot();
+    }
+    window.addEventListener("storage", function (e) { if (e.key === NOTICE_SEEN_KEY) refreshNoticeDot(); });
+    refreshNoticeDot();
+
+    /* ── 3) 홈 안의 요소로 스크롤 (스티키 카드에 가리지 않게 여백) ── */
+    function doJumpScroll(sel, flash) {
       var el = sel ? document.querySelector(sel) : null;
       if (!el) {
         try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
@@ -9955,21 +10274,64 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         setTimeout(function () { el.classList.remove("db-flash"); }, 1500);
       }
     }
+    function jumpHome(sel, flash, tries) {
+      tries = tries || 0;
+      if (docEl.classList.contains("view-open") && tries < 5) {
+        var back = document.querySelector(".view-window.open .view-back");
+        if (back) back.click();
+        setTimeout(function () { jumpHome(sel, flash, tries + 1); }, 200);
+        return;
+      }
+      var hs = null;
+      try { hs = history.state; } catch (e) {}
+      /* (v=103) 전체 보기·시트 기록이 있으면 그 기록을 되돌린 뒤(popstate) 홈 안 위치로 스크롤한다 */
+      if (hs && hs.layer === "drawer" && dwPushed) {
+        if (window.__loungeSetHomeJump) window.__loungeSetHomeJump({ sel: sel, flash: flash });
+        try { history.back(); return; } catch (e1) {}
+      }
+      if (hs && hs.layer === "sheet" && sheetPushed) {
+        if (window.__loungeSetHomeJump) window.__loungeSetHomeJump({ sel: sel, flash: flash });
+        try { history.go(-(hs.steps || 1)); return; } catch (e2) {}
+      }
+      if (hs && (hs.layer === "drawer" || hs.layer === "sheet")) {
+        try { history.replaceState(null, "", location.href); } catch (e3) {}
+      }
+      closeDrawerSilently();
+      closeSheetSilently();
+      doJumpScroll(sel, flash);
+    }
 
     /* ── 4) ≡ 전체 메뉴 (전체 화면) ───────────────────────── */
     var drawer = $("dbDrawer"), burger = $("dbBurger");
-    /* (v=102) 뷰의 "← 뒤로 가기"로 돌아올 때 복원할 직전 탭·스크롤 */
+    /* (v=102) 창을 열었다가 '← 뒤로 가기'·휴대폰 뒤로 가기로 돌아올 때 복원할 탭·스크롤 */
     var dwCtx = { tab: "liquor", scroll: 0 };
-    function openDrawer(scrollSel) {
+    var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
+    function histState() { try { return history.state; } catch (e) { return null; } }
+    function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
+    /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
+    function syncDrawerState() {
+      if (dwRestoring || !isDrawerState() || !drawer) return;
+      try { history.replaceState({ layer: "drawer", dbTab: dwCtx.tab, dbScroll: Math.round(drawer.scrollTop) }, "", location.href); } catch (e) {}
+    }
+    function showDrawer() {
       if (!drawer) return;
       drawer.hidden = false;
       drawer.classList.add("open");
       drawer.setAttribute("aria-hidden", "false");
       docEl.classList.add("db-drawer-open");
       if (burger) burger.setAttribute("aria-expanded", "true");
-      drawer.scrollTop = 0;
-      var c = $("dbDwClose");
-      if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function openDrawer(scrollSel, fromHistory) {
+      if (!drawer) return;
+      showDrawer();
+      if (!fromHistory) {
+        drawer.scrollTop = 0;
+        if (!isDrawerState()) {
+          try { history.pushState({ layer: "drawer", dbTab: dwCtx.tab, dbScroll: 0 }, "", location.href); dwPushed = true; } catch (e) { dwPushed = false; }
+        }
+        var c = $("dbDwClose");
+        if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e2) {} }
+      }
       /* (v=101) 이용안내 시트에서 도구함처럼 특정 위치를 콕 집어 열 때 */
       if (typeof scrollSel === "string") {
         var target = drawer.querySelector(scrollSel);
@@ -9983,10 +10345,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           }
           var top = target.getBoundingClientRect().top - drawer.getBoundingClientRect().top + drawer.scrollTop - 10;
           drawer.scrollTop = Math.max(0, top);
+          syncDrawerState();
         }
       }
     }
-    function closeDrawer() {
+    function closeDrawerSilently() {
       if (!drawer || drawer.hidden) return;
       drawer.classList.remove("open");
       drawer.hidden = true;
@@ -9994,13 +10357,22 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (!sheet || sheet.hidden) docEl.classList.remove("db-drawer-open");
       if (burger) burger.setAttribute("aria-expanded", "false");
     }
+    function closeDrawer() {
+      if (!drawer || drawer.hidden) return;
+      /* (v=103) 전체 보기 기록이 있으면 한 단계 뒤로(popstate가 닫는다). 우리가 쌓지 않은 기록이면 조용히 닫는다 */
+      if (isDrawerState()) {
+        if (dwPushed) { try { history.back(); return; } catch (e) {} }
+        try { history.replaceState(null, "", location.href); } catch (e2) {}
+      }
+      closeDrawerSilently();
+    }
     if (burger) burger.addEventListener("click", function () { openDrawer(); });
     var dwClose = $("dbDwClose");
     if (dwClose) dwClose.addEventListener("click", closeDrawer);
     var dwHome = $("dbDwHome");
-    if (dwHome) dwHome.addEventListener("click", function () { closeDrawer(); jumpHome(null); });
+    if (dwHome) dwHome.addEventListener("click", function () { jumpHome(null); });
     var dwBell = $("dbDwBell");
-    if (dwBell) dwBell.addEventListener("click", function () { jumpHome("#dbNotice", true); });
+    if (dwBell) dwBell.addEventListener("click", function () { markNoticeRead(); jumpHome("#dbNotice", true); });
 
     /* ── 5) 📖 라운지 이용안내 시트 ───────────────────────── */
     var sheet = $("dbGuide");
@@ -10010,20 +10382,37 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       sheet.setAttribute("aria-hidden", "false");
       docEl.classList.add("db-drawer-open");
     }
-    function closeSheet() {
+    function closeSheetSilently() {
       if (!sheet || sheet.hidden) return;
       sheet.hidden = true;
       sheet.setAttribute("aria-hidden", "true");
       if (!drawer || drawer.hidden) docEl.classList.remove("db-drawer-open");
     }
+    function closeSheet() {
+      if (!sheet || sheet.hidden) return;
+      var hs = histState();
+      /* (v=103) 시트 기록이 있으면 한 단계 뒤로(popstate가 닫는다) */
+      if (hs && hs.layer === "sheet") {
+        if (sheetPushed) { try { history.back(); return; } catch (e) {} }
+        try { history.replaceState(null, "", location.href); } catch (e2) {}
+      }
+      closeSheetSilently();
+    }
+    /* (v=103) 이 스크립트가 만들어 둔 창구 — 창 전환 스크립트(sync)가 쓴다 */
+    window.__dbOpenSheet = function () { sheetPushed = false; openSheet(); };
+    window.__dbCloseDrawerSilently = closeDrawerSilently;
+    window.__dbCloseSheetSilently = closeSheetSilently;
+    window.__dbHomeJumpScroll = doJumpScroll;
 
     if (drawer) {
       /* 메뉴 항목을 누르면 메뉴를 닫고 해당 창/섹션으로 이동한다. */
       drawer.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target.closest("[data-open], [data-db-notice], [data-db-scroll], a[href]") : null;
         if (!t) return;
-        if (t.hasAttribute("data-db-notice")) { jumpHome("#dbNotice", true); return; }
+        if (t.hasAttribute("data-db-notice")) { markNoticeRead(); jumpHome("#dbNotice", true); return; }
         if (t.hasAttribute("data-db-scroll")) { jumpHome(t.getAttribute("data-db-scroll"), true); return; }
+        /* (v=103) #franchise 해시 이동은 브라우저가 기록을 쌓고 hashchange가 드로어를 닫는다 */
+        if (t.tagName === "A" && t.getAttribute("href") === "#franchise") return;
         closeDrawer();
       });
 
@@ -10038,17 +10427,41 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         }
         for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-dbpanel") !== k;
         dwCtx.tab = k;
+        syncDrawerState();
       }
       /* (v=102) 창 전환 스크립트와 이어 주는 창구 — 뷰를 열 때의 탭·스크롤을 기억/복원한다 */
-      window.__dbGetDrawerCtx = function () { return { tab: dwCtx.tab, scroll: drawer ? drawer.scrollTop : 0 }; };
-      window.__dbOpenDrawer = function (ctx) {
+      window.__dbGetDrawerCtx = function () { return { tab: dwCtx.tab, scroll: drawer ? Math.round(drawer.scrollTop) : 0 }; };
+      window.__dbOpenDrawer = function (ctx, scrollSel) {
         if (!drawer) return;
-        if (ctx && ctx.tab) selectTab(ctx.tab);
-        openDrawer();
+        dwPushed = false; /* (v=103) 뒤로 가기로 다시 연 전체 보기 기록 — 닫을 때 history.back()을 또 부르지 않는다 */
         var y = ctx && typeof ctx.scroll === "number" ? ctx.scroll : 0;
+        dwRestoring = true; /* selectTab의 syncDrawerState가 스크롤 0을 기록에 덮어쓰지 않게 */
+        if (ctx && ctx.tab) selectTab(ctx.tab);
+        showDrawer();
         drawer.scrollTop = y;
-        try { window.requestAnimationFrame(function () { drawer.scrollTop = y; }); } catch (e) {}
+        try { history.replaceState({ layer: "drawer", dbTab: dwCtx.tab, dbScroll: y }, "", location.href); } catch (e0) {}
+        dwRestoring = false;
+        try { window.requestAnimationFrame(function () { dwRestoring = true; drawer.scrollTop = y; dwRestoring = false; }); } catch (e) {}
+        if (typeof scrollSel === "string") {
+          var target = drawer.querySelector(scrollSel);
+          if (target) {
+            var tPanel = target.closest ? target.closest("[data-dbpanel]") : null;
+            if (tPanel && tPanel.hidden) {
+              var tBtn = drawer.querySelector('[data-dbtab="' + tPanel.getAttribute("data-dbpanel") + '"]');
+              if (tBtn) tBtn.click();
+            }
+            var top = target.getBoundingClientRect().top - drawer.getBoundingClientRect().top + drawer.scrollTop - 10;
+            drawer.scrollTop = Math.max(0, top);
+            syncDrawerState();
+          }
+        }
       };
+      /* (v=103) 전체 보기 스크롤 위치를 기록에 적어 둔다(뒤로 가기 복귀용) */
+      var dwScrollT = null;
+      drawer.addEventListener("scroll", function () {
+        if (dwScrollT) return;
+        dwScrollT = setTimeout(function () { dwScrollT = null; syncDrawerState(); }, 120);
+      }, { passive: true });
       for (var tb = 0; tb < tabBtns.length; tb++) {
         (function (b) {
           b.addEventListener("click", function () { selectTab(b.getAttribute("data-dbtab")); });
@@ -10077,7 +10490,14 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
 
       /* 이용안내 버튼 → 시트 열기 */
       var gBtn = $("dbDwGuideBtn");
-      if (gBtn) gBtn.addEventListener("click", function () { closeDrawer(); openSheet(); });
+      if (gBtn) gBtn.addEventListener("click", function () {
+        /* (v=103) 전체 보기 기록은 아래에 남겨 두고 시트 기록을 쌓는다 — 뒤로 가기 → 전체 보기 → 홈 */
+        var hs = histState();
+        var steps = (hs && hs.layer === "drawer") ? 2 : 1;
+        closeDrawerSilently();
+        openSheet();
+        try { history.pushState({ layer: "sheet", steps: steps }, "", location.href); sheetPushed = true; } catch (e) { sheetPushed = false; }
+      });
     }
 
     if (sheet) {
@@ -10086,9 +10506,21 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       sheet.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target.closest("[data-open], [data-db-notice], [data-db-scroll], [data-db-drawer]") : null;
         if (!t) return;
-        if (t.hasAttribute("data-db-notice")) { jumpHome("#dbNotice", true); return; }
+        if (t.hasAttribute("data-db-notice")) { markNoticeRead(); jumpHome("#dbNotice", true); return; }
         if (t.hasAttribute("data-db-scroll")) { jumpHome(t.getAttribute("data-db-scroll"), true); return; }
-        if (t.hasAttribute("data-db-drawer")) { closeSheet(); openDrawer(t.getAttribute("data-db-drawer")); return; }
+        if (t.hasAttribute("data-db-drawer")) {
+          /* (v=103) 시트를 열기 전 기록(전체 보기)으로 되돌아가며 그 위치를 연다 */
+          var sel = t.getAttribute("data-db-drawer");
+          var hs = histState();
+          if (hs && hs.layer === "sheet" && sheetPushed) {
+            closeSheetSilently();
+            if (window.__loungeSetDrawerScroll) window.__loungeSetDrawerScroll(sel);
+            try { history.back(); return; } catch (e1) {}
+          }
+          closeSheetSilently();
+          openDrawer(sel);
+          return;
+        }
         closeSheet();
       });
     }
@@ -10097,7 +10529,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var brand = $("dbBrand");
     if (brand) brand.addEventListener("click", function () { jumpHome(null); });
     var topBell = $("dbTopBell");
-    if (topBell) topBell.addEventListener("click", function () { jumpHome("#dbNotice", true); });
+    if (topBell) topBell.addEventListener("click", function () { markNoticeRead(); jumpHome("#dbNotice", true); });
 
     /* Esc: 시트 → 메뉴 순서로 닫기 */
     document.addEventListener("keydown", function (e) {
@@ -10105,6 +10537,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (sheet && !sheet.hidden) { closeSheet(); return; }
       if (drawer && !drawer.hidden) closeDrawer();
     });
+
+    /* (v=103) 새로고침으로 돌아왔을 때 기록에 남은 전체 보기·시트를 다시 연다 */
+    if (typeof window.__loungeSync === "function") window.__loungeSync();
   })();
   </script>
 </body>
