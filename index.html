@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 111;</script>
+  <script>window.__LOUNGE_VER__ = 112;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 111;
+    var VER = window.__LOUNGE_VER__ || 112;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=111" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=112" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=111" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=112" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2152,9 +2152,12 @@
     /* ── 중앙 와이드 슬라이드 배너 ──────────────────────────────── */
     .db-hero { padding: 12px 0 2px; }
     .db-slider { position: relative; max-width: 960px; margin: 0 auto; }
-    .db-slides { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 12px 4px; }
+    .db-slides { display: flex; gap: 10px; overflow-x: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; scrollbar-width: none; padding: 2px 12px 4px; } /* v=112: 네이티브 scroll-snap 대신 rAF 감속 슬라이드(아래 JS) — 가로 스와이프만 JS가 받고 세로 스크롤은 pan-y로 그대로 */
     .db-slides::-webkit-scrollbar { display: none; }
-    .db-slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 162px; padding: 20px 86px 20px 54px; border: 0; border-radius: 26px; font-family: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+    .db-slides.is-dragging { cursor: grabbing; }
+    .db-slides.is-dragging .db-slide { cursor: grabbing; }
+    .db-slides.is-dragging .db-slide:active { transform: none; }
+    .db-slide { position: relative; flex: 0 0 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 162px; padding: 20px 86px 20px 54px; border: 0; border-radius: 26px; font-family: inherit; text-align: left; cursor: pointer; overflow: hidden; }
     .db-slide:active { transform: translateY(1px); }
     .db-slide-k { display: block; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; color: #374151; word-break: keep-all; }
     .db-slide-t { display: block; margin-top: 2px; font-size: 21.5px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.32; color: #1F2937; word-break: keep-all; }
@@ -2496,6 +2499,13 @@
        2026-12-25 v=111 — 홈 배너 위아래 교체: 헤더 → 🔍 내 매장 순위 확인(#rankBanner) → 와이드 슬라이드 배너 → 📢 주요 전달 사항
        · .db-rank : .db-wrap 밖으로 나온 순위 배너 컨테이너 (좌우 12px = .db-wrap·.db-slides 와 동일, 위 10px)
        · .db-rank .rank-banner : 아래 10px 여백 제거(순위 배너 → 슬라이드 간격은 .db-hero padding-top 이 담당)
+       ═══════════════════════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=112 — 홈 와이드 슬라이드 배너(.db-hero) 좌우 전환을 부드럽고 느리게
+       · scroll-snap + scrollTo(smooth)(200~300ms) → requestAnimationFrame 감속(680ms · easeOutCubic)
+       · ‹ › 버튼 · 점 4개 · 손가락 좌우 스와이프(드래그 추적 → 손 뗀 뒤 650ms 안착) 모두 같은 애니메이션
+       · .db-slides touch-action: pan-y — 가로 끌기만 JS가 받고 세로 페이지 스크롤은 그대로
+       · prefers-reduced-motion: reduce → 즉시 이동
        ═══════════════════════════════════════════════════════════════ */
     .db-rank { max-width: 960px; margin: 0 auto; padding: 10px 12px 0; }
     .db-rank .rank-banner { margin-bottom: 0; }
@@ -8265,7 +8275,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 111;
+              var extVer = window.__LOUNGE_VER__ || 112;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -10412,11 +10422,21 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       });
     }
 
-    /* ── 2) 중앙 와이드 슬라이드 배너 ─────────────────────── */
+    /* ── 2) 중앙 와이드 슬라이드 배너 (v=112 rAF 감속 슬라이드 · 드래그 스와이프) ── */
     var slTrack = $("dbSlides"), slPrev = $("dbSlPrev"), slNext = $("dbSlNext"), slDots = $("dbDots");
     if (slTrack) {
       var slEls = Array.prototype.slice.call(slTrack.querySelectorAll(".db-slide"));
       var dots = [];
+      var SL_DUR = 680;       /* 클릭·점 이동 지속 시간(ms) — easeOutCubic 감속 */
+      var SL_DRAG_DUR = 650;  /* 스와이프에서 손을 뗀 뒤 안착 시간(ms) */
+      var slTarget = 0;       /* 지금 향하고 있거나 멈춰 있는 배너 번호 */
+      var slAnim = null;      /* 진행 중인 rAF 애니메이션 상태 */
+      var slDrag = null;      /* 손가락·마우스 드래그 상태 */
+      var slSuppressClickUntil = 0; /* 드래그 직후 따라오는 click 한 번을 막는다 */
+      function slReduced() {
+        try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+        catch (e) { return false; }
+      }
       function slStep() {
         if (!slEls.length) return 0;
         var cs = window.getComputedStyle(slTrack);
@@ -10424,26 +10444,54 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         if (isNaN(g)) g = 0;
         return slEls[0].getBoundingClientRect().width + g;
       }
+      function slMax() { return Math.max(0, slTrack.scrollWidth - slTrack.clientWidth); }
+      function slClampIndex(i) { return Math.max(0, Math.min(slEls.length - 1, i)); }
+      function slLeftOf(i) { return Math.max(0, Math.min(slMax(), Math.round(i * slStep()))); }
       function slIndex() {
         var stp = slStep();
         if (!stp) return 0;
-        return Math.max(0, Math.min(slEls.length - 1, Math.round(slTrack.scrollLeft / stp)));
+        return slClampIndex(Math.round(slTrack.scrollLeft / stp));
       }
-      function slUpdate() {
-        var i = slIndex();
+      function slPaint() {
+        var i = slClampIndex(slTarget);
         for (var d = 0; d < dots.length; d++) {
           dots[d].classList.toggle("on", d === i);
           if (d === i) dots[d].setAttribute("aria-current", "true"); else dots[d].removeAttribute("aria-current");
         }
-        var maxLeft = Math.max(0, slTrack.scrollWidth - slTrack.clientWidth);
-        if (slPrev) slPrev.disabled = slTrack.scrollLeft <= 1;
-        if (slNext) slNext.disabled = slTrack.scrollLeft >= maxLeft - 1;
+        if (slPrev) slPrev.disabled = i <= 0;
+        if (slNext) slNext.disabled = i >= slEls.length - 1;
       }
-      function slGo(i) {
+      function slStopAnim() {
+        if (slAnim) {
+          if (slAnim.raf) window.cancelAnimationFrame(slAnim.raf);
+          slAnim = null;
+        }
+      }
+      function slEase(t) { return 1 - Math.pow(1 - t, 3); } /* easeOutCubic */
+      /* 지금 scrollLeft 에서 to(px)까지 감속 이동. 도중에 다시 부르면 지금 위치에서 새 목표로 자연스럽게 이어진다. */
+      function slSlideTo(to, dur) {
+        slStopAnim();
+        var from = slTrack.scrollLeft;
+        to = Math.max(0, Math.min(slMax(), to));
+        if (slReduced() || !(dur > 0) || Math.abs(to - from) < 0.5) { slTrack.scrollLeft = to; return; }
+        var st = { raf: 0 };
+        slAnim = st;
+        var t0 = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+        function frame() {
+          if (slAnim !== st) return;
+          var now = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+          var t = Math.min(1, (now - t0) / dur);
+          slTrack.scrollLeft = from + (to - from) * slEase(t);
+          if (t < 1) st.raf = window.requestAnimationFrame(frame);
+          else { slTrack.scrollLeft = to; slAnim = null; }
+        }
+        st.raf = window.requestAnimationFrame(frame);
+      }
+      function slGo(i, dur) {
         if (!slEls.length) return;
-        i = Math.max(0, Math.min(slEls.length - 1, i));
-        try { slTrack.scrollTo({ left: Math.round(i * slStep()), behavior: "smooth" }); }
-        catch (e) { slTrack.scrollLeft = Math.round(i * slStep()); }
+        slTarget = slClampIndex(i);
+        slPaint();
+        slSlideTo(slLeftOf(slTarget), dur == null ? SL_DUR : dur);
       }
       if (slDots) {
         for (var s = 0; s < slEls.length; s++) {
@@ -10457,15 +10505,95 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           })(s);
         }
       }
-      if (slPrev) slPrev.addEventListener("click", function () { slGo(slIndex() - 1); });
-      if (slNext) slNext.addEventListener("click", function () { slGo(slIndex() + 1); });
-      var slRaf = null;
+      if (slPrev) slPrev.addEventListener("click", function () { slGo(slTarget - 1); });
+      if (slNext) slNext.addEventListener("click", function () { slGo(slTarget + 1); });
+
+      /* ── 손가락 좌우 스와이프: 드래그 중에는 손가락을 따라가고, 놓으면 감속 안착 ── */
+      function slDragCleanup() {
+        window.removeEventListener("pointermove", slDragMove);
+        window.removeEventListener("pointerup", slDragEnd);
+        window.removeEventListener("pointercancel", slDragCancel);
+        slTrack.classList.remove("is-dragging");
+      }
+      function slDragMove(e) {
+        if (!slDrag || e.pointerId !== slDrag.id) return;
+        var dx = e.clientX - slDrag.x;
+        var dy = e.clientY - slDrag.y;
+        if (!slDrag.horiz) {
+          if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+          if (Math.abs(dy) > Math.abs(dx)) { slDragCancel(e); return; } /* 세로 스크롤에 양보 */
+          slDrag.horiz = true;
+          slTrack.classList.add("is-dragging");
+        }
+        if (e.cancelable) e.preventDefault();
+        var now = Date.now();
+        if (now > slDrag.tLast) {
+          var v = (e.clientX - slDrag.xLast) / (now - slDrag.tLast);
+          slDrag.vx = slDrag.vx ? (slDrag.vx * 0.4 + v * 0.6) : v;
+          slDrag.xLast = e.clientX;
+          slDrag.tLast = now;
+        }
+        slTrack.scrollLeft = Math.max(0, Math.min(slMax(), slDrag.left - dx));
+        var stp = slStep();
+        var near = slClampIndex(stp ? Math.round(slTrack.scrollLeft / stp) : 0);
+        if (near !== slTarget) { slTarget = near; slPaint(); }
+      }
+      function slDragCancel(e) {
+        if (!slDrag) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== slDrag.id) return;
+        var wasHoriz = slDrag.horiz;
+        slDrag = null;
+        slDragCleanup();
+        if (wasHoriz) { slSuppressClickUntil = Date.now() + 300; slGo(slIndex(), SL_DRAG_DUR); }
+      }
+      function slDragEnd(e) {
+        if (!slDrag || (e && e.pointerId !== slDrag.id)) return;
+        var d = slDrag;
+        slDrag = null;
+        slDragCleanup();
+        if (!d.horiz) return; /* 그냥 탭이면 배너 버튼의 click(바로가기)에 맡긴다 */
+        slSuppressClickUntil = Date.now() + 300;
+        var stp = slStep();
+        var dx = d.xLast - d.x; /* 왼쪽으로 밀면 음수 */
+        var base = stp ? Math.round(d.left / stp) : 0;
+        var fresh = (Date.now() - d.tLast) < 80;
+        var v = fresh ? d.vx : 0; /* px/ms — 왼쪽으로 빠르게 밀면 음수 */
+        var thresh = Math.max(36, stp * 0.18);
+        var target = base;
+        if (dx <= -thresh || v <= -0.35) target = base + 1;
+        else if (dx >= thresh || v >= 0.35) target = base - 1;
+        slGo(target, SL_DRAG_DUR);
+      }
+      slTrack.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (slDrag) return; /* 손가락 여러 개 중 첫 손가락만 */
+        slSuppressClickUntil = 0;
+        if (slAnim) { slStopAnim(); slTarget = slIndex(); slPaint(); }
+        slDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: slTrack.scrollLeft,
+                   xLast: e.clientX, tLast: Date.now(), vx: 0, horiz: false };
+        window.addEventListener("pointermove", slDragMove, { passive: false });
+        window.addEventListener("pointerup", slDragEnd);
+        window.addEventListener("pointercancel", slDragCancel);
+      });
+      slTrack.addEventListener("click", function (e) {
+        if (Date.now() < slSuppressClickUntil) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+
+      /* 다른 경로(키보드 포커스 등)로 scrollLeft 가 움직이면 점·화살표 상태만 맞춘다 */
       slTrack.addEventListener("scroll", function () {
-        if (slRaf) return;
-        slRaf = window.requestAnimationFrame(function () { slRaf = null; slUpdate(); });
+        if (slAnim || slDrag) return;
+        var i = slIndex();
+        if (i !== slTarget) { slTarget = i; slPaint(); }
       }, { passive: true });
-      window.addEventListener("resize", slUpdate);
-      slUpdate();
+      window.addEventListener("resize", function () {
+        slStopAnim();
+        slTarget = slClampIndex(slTarget);
+        slTrack.scrollLeft = slLeftOf(slTarget);
+        slPaint();
+      });
+      slTarget = 0;
+      slTrack.scrollLeft = 0;
+      slPaint();
     }
 
     /* ── 2-b) 📢 주요 전달 사항 좌우 슬라이드 + 🔔 알림 점 읽음 ── */
@@ -10612,7 +10740,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 111; /* (v=111) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 112; /* (v=112) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
