@@ -2549,6 +2549,145 @@
     </div>
   </div>
 
+  <!-- ═══ ≡ 전체 메뉴 (동백전 햄버거 메뉴 화면 스타일) ═══ -->
+  <div class="db-drawer" id="dbDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <div class="db-dw-in">
+      <div class="db-dw-top">
+        <button type="button" class="db-dw-ico" id="dbDwHome" aria-label="홈으로 (메뉴 닫기)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.6 9.4v11.2h12.8V9.4"/><path d="M9.8 20.6v-5.2h4.4v5.2"/></svg></button>
+        <div class="db-dw-topright">
+          <button type="button" class="db-dw-ico" id="dbDwBell" data-open="notices" aria-label="주요 전달 사항 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.6 8.5-2.6 8.5h17.2S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></svg></button>
+          <button type="button" class="db-dw-ico" data-open="namecard-share" aria-label="명함 · 소개 이벤트 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.4" cy="10.6" r="1.9"/><path d="M12.8 9.6h5.2M12.8 13.4h5.2M5.7 16c.7-1.6 1.6-2.4 2.7-2.4s2 .8 2.7 2.4"/></svg></button>
+          <button type="button" class="db-dw-ico" id="dbDwClose" aria-label="전체 메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+
+      <button type="button" class="db-dw-profile" data-open="namecard-share" aria-label="주상돈 상무님 명함 · 연락처 보기">
+        <span class="db-dw-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="44" height="44" decoding="async" /></span>
+        <span class="db-dw-name">주상돈 상무님 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span>
+      </button>
+      <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
+        <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
+        <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">사장님 플랫폼</button>
+      </div>
+
+      <div class="db-dw-body">
+        <div class="db-dw-quick" aria-label="빠른 메뉴">
+          <a class="db-dw-q" href="tel:01045544145"><span class="db-dw-q-ic db-q-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><path d="M6.7 3.9 9 3.3l1.7 3.9-1.9 1.4a12.6 12.6 0 0 0 5.7 5.7l1.4-1.9 3.9 1.7-.6 2.3a1.9 1.9 0 0 1-2 1.4C10.6 17.2 6.8 13.4 5.2 5.8a1.9 1.9 0 0 1 1.5-1.9z"/></svg></span><span>전화상담</span></a>
+          <button type="button" class="db-dw-q" id="dbDwGuideBtn"><span class="db-dw-q-ic db-q-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><circle cx="12" cy="12" r="8.6"/><path d="M12 10.9v5.2"/><circle cx="12" cy="8" r="0.95" fill="currentColor" stroke="none"/></svg></span><span>이용안내</span></button>
+          <button type="button" class="db-dw-q" data-open="namecard-share"><span class="db-dw-q-ic db-q-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><rect x="3.6" y="8.6" width="16.8" height="3.8" rx="1.1"/><path d="M5.2 12.4v6.8h13.6v-6.8M12 8.6v10.6"/><path d="M12 8.5c-1.5-3.4-5-4.2-5.5-2.1-.5 1.8 3 2.1 5.5 2.1zm0 0c1.5-3.4 5-4.2 5.5-2.1.5 1.8-3 2.1-5.5 2.1z"/></svg></span><span>소개이벤트</span></button>
+          <button type="button" class="db-dw-q" data-open="local-news"><span class="db-dw-q-ic db-q-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><path d="M12 21s6.6-5.8 6.6-11A6.6 6.6 0 0 0 5.4 10c0 5.2 6.6 11 6.6 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span>지역소식</span></button>
+        </div>
+
+        <button type="button" class="db-dw-notice" data-open="notices" aria-label="공지 — 주요 전달 사항 전용 창 열기">
+          <b>공지</b><span class="db-dw-notice-tx" id="dbDwNoticeTx">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg>
+        </button>
+
+        <!-- 탭 1: 동림주류 -->
+        <div class="db-dw-panel" id="dbPanelLiquor" role="tabpanel" aria-labelledby="dbTabLiquor" data-dbpanel="liquor">
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>주류 라인업</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="liquor-lineup"><span class="db-acc-t">📚 전체 주류 라인업<small>15개 주종 · 562개 품목</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="new-liquors"><span class="db-acc-t">🆕 새로 나온 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="recommended-liquors"><span class="db-acc-t">⭐ 사장님 추천 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>동림주류 소식</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="notices"><span class="db-acc-t">📢 동림주류 주요 전달 사항</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open" id="dbAccField">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>동림주류 현장 지원</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+                            <button type="button" class="db-acc-item" data-open="beer-manager"><span class="db-acc-t">🍺 생맥주 맛 차별화하기<small>비어매니저 생맥주 관 청소</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+                            <button type="button" class="db-acc-item" data-open="calc"><span class="db-acc-t">🧮 주류 수익 계산기<small>술 팔면 얼마 남을까?</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+                            <button type="button" class="db-acc-item" data-open="co2-video"><span class="db-acc-t">🍺 생맥주 CO2 압력 조절 영상<small>영상 보기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>소개 · 혜택</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🤝 주변 사장님 소개 이벤트<small>감사 주류 선물 증정</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 탭 2: 사장님 플랫폼 -->
+        <div class="db-dw-panel" id="dbPanelPlatform" role="tabpanel" aria-labelledby="dbTabPlatform" data-dbpanel="platform" hidden>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>매출 업그레이드 노트</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="sales-upgrade"><span class="db-acc-t">📈 매출 업그레이드 노트 전체<small>가게 매출 올리는 비법 7가지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 1분 최신 장사 뉴스<small>실전 가이드</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="growth-mind"><span class="db-acc-t">🚀 잘 되는 가게들의 비법<small>성장 인사이트</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="mz-strategy"><span class="db-acc-t">🎯 요즘 젊은 손님 잡는 법<small>MZ 영업 전략</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="commercial-area"><span class="db-acc-t">📍 우리 동네 상권 분석</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="local-news"><span class="db-acc-t">📍 경남·부산 지역 새 소식</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <a class="db-acc-item" href="#franchise"><span class="db-acc-t">🏪 검증된 프랜차이즈 업종 변경</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>AI 홍보물 제작소</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">① 홍보 자가진단<small>무료 홍보 점수 · 부족한 점 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="reply"><span class="db-acc-t">② 리뷰 답글<small>손님 리뷰에 바로 붙여넣는 답글</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="photo"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open" id="dbAccTools">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>매장 운영 실전 도구함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="place-rank"><span class="db-acc-t">🔍 내 매장 순위 확인<small>실시간 · 네이버 모바일 순위</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>거래처 전용 혜택몰</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <a class="db-acc-item db-acc-ext" href="https://www.loneat.kr/free-trial?src=expo2611"><span class="db-acc-t">🤖 AI에 물으면 우리 가게도 나올까요?<small>AI 검색 노출 점검 · 무료 진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
+              <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🍺 생맥주 CO2 압력 조절 영상 전용 창 (v=104 · 20번째 창) — 유튜브 임베드 + 유튜브에서 크게 보기 -->
+  <section class="view-window" id="view-co2-video" data-view="co2-video" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">🍺 생맥주 CO2 압력 조절 영상</span>
+    </div>
+    <div class="view-body tool-body">
+      <div class="tool-head">
+        <h2>🍺 생맥주 CO2 압력 조절 영상</h2>
+        <p>생맥주 거품이 과하거나 부족할 때 CO2 압력 조절 레버를 어느 쪽으로 돌리는지 영상으로 바로 확인해 보세요.</p>
+      </div>
+      <div class="co2-frame" id="co2Frame">
+        <template id="co2FrameTpl"><iframe src="https://www.youtube.com/embed/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM" title="생맥주 CO2 압력 조절 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
+      </div>
+      <a class="co2-open" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM">▶ 유튜브 앱에서 크게 보기</a>
+      <div class="tool-card">
+        <div class="tool-card-title">✅ 영상에서 확인할 핵심 <small>거품 이상은 압력 · 온도에서 옵니다</small></div>
+        <ol class="aiv-list">
+          <li><b>① 거품이 너무 많을 때</b><span>압력이 높으면 거품이 과해집니다. 영상에서 압력계 눈금을 보며 레귤레이터를 조금씩 낮추는 방향을 확인하세요.</span></li>
+          <li><b>② 거품이 적고 밍밍할 때</b><span>압력이 낮을 때 생깁니다. 레귤레이터를 조금씩 높이는 방향을 확인하세요.</span></li>
+          <li><b>③ 맥주가 따뜻해지면 압력도 올려야</b><span>탱크 온도가 높으면 CO2가 녹아드는 양이 줄어 거품과 탄산이 약해집니다. 온도와 압력을 함께 맞춰 주세요.</span></li>
+          <li><b>④ 조절은 천천히, 안정될 때까지 잠시</b><span>레귤레이터를 돌린 뒤에는 잔에 따라보며 거품 상태를 확인하고, 눈금이 안정된 다음에 마무리하세요.</span></li>
+        </ol>
+      </div>
+      <div class="tool-hint">💬 영상이 안 보이면 위 <b>유튜브 앱에서 크게 보기</b>를 눌러 주세요. 압력 조절이 안 되면 주상돈 상무 010-4554-4145로 전화 주세요.</div>
+      <div class="req-actions">
+        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
+      </div>
+    </div>
+  </section>
+
   <section class="view-window" id="view-archive" data-view="archive" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
@@ -4400,37 +4539,6 @@
     </div>
   </section>
 
-  <!-- 🍺 생맥주 CO2 압력 조절 영상 전용 창 (v=104 · 20번째 창) — 유튜브 임베드 + 유튜브에서 크게 보기 -->
-  <section class="view-window" id="view-co2-video" data-view="co2-video" hidden aria-hidden="true">
-    <div class="view-bar">
-      <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">🍺 생맥주 CO2 압력 조절 영상</span>
-    </div>
-    <div class="view-body tool-body">
-      <div class="tool-head">
-        <h2>🍺 생맥주 CO2 압력 조절 영상</h2>
-        <p>생맥주 거품이 과하거나 부족할 때 CO2 압력 조절 레버를 어느 쪽으로 돌리는지 영상으로 바로 확인해 보세요.</p>
-      </div>
-      <div class="co2-frame" id="co2Frame">
-        <template id="co2FrameTpl"><iframe src="https://www.youtube.com/embed/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM" title="생맥주 CO2 압력 조절 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
-      </div>
-      <a class="co2-open" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM">▶ 유튜브 앱에서 크게 보기</a>
-      <div class="tool-card">
-        <div class="tool-card-title">✅ 영상에서 확인할 핵심 <small>거품 이상은 압력 · 온도에서 옵니다</small></div>
-        <ol class="aiv-list">
-          <li><b>① 거품이 너무 많을 때</b><span>압력이 높으면 거품이 과해집니다. 영상에서 압력계 눈금을 보며 레귤레이터를 조금씩 낮추는 방향을 확인하세요.</span></li>
-          <li><b>② 거품이 적고 밍밍할 때</b><span>압력이 낮을 때 생깁니다. 레귤레이터를 조금씩 높이는 방향을 확인하세요.</span></li>
-          <li><b>③ 맥주가 따뜻해지면 압력도 올려야</b><span>탱크 온도가 높으면 CO2가 녹아드는 양이 줄어 거품과 탄산이 약해집니다. 온도와 압력을 함께 맞춰 주세요.</span></li>
-          <li><b>④ 조절은 천천히, 안정될 때까지 잠시</b><span>레귤레이터를 돌린 뒤에는 잔에 따라보며 거품 상태를 확인하고, 눈금이 안정된 다음에 마무리하세요.</span></li>
-        </ol>
-      </div>
-      <div class="tool-hint">💬 영상이 안 보이면 위 <b>유튜브 앱에서 크게 보기</b>를 눌러 주세요. 압력 조절이 안 되면 주상돈 상무 010-4554-4145로 전화 주세요.</div>
-      <div class="req-actions">
-        <a class="req-btn req-btn-call" href="tel:01045544145">📞 010-4554-4145 바로 전화</a>
-      </div>
-    </div>
-  </section>
-
   <div class="img-modal" id="imgModal">
     <button type="button" class="img-modal-close" id="imgModalClose" aria-label="닫기">×</button>
     <img id="imgModalSrc" src="" alt="가이드 이미지 크게 보기" />
@@ -4497,114 +4605,6 @@
 
     <div class="fr-callbar">
       <a class="fr-call" href="tel:01045544145">📞 주상돈 상무 상담 <b>010-4554-4145</b></a>
-    </div>
-  </div>
-
-  <!-- ═══ ≡ 전체 메뉴 (동백전 햄버거 메뉴 화면 스타일) ═══ -->
-  <div class="db-drawer" id="dbDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="전체 메뉴">
-    <div class="db-dw-in">
-      <div class="db-dw-top">
-        <button type="button" class="db-dw-ico" id="dbDwHome" aria-label="홈으로 (메뉴 닫기)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.6 9.4v11.2h12.8V9.4"/><path d="M9.8 20.6v-5.2h4.4v5.2"/></svg></button>
-        <div class="db-dw-topright">
-          <button type="button" class="db-dw-ico" id="dbDwBell" data-open="notices" aria-label="주요 전달 사항 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.6 8.5-2.6 8.5h17.2S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></svg></button>
-          <button type="button" class="db-dw-ico" data-open="namecard-share" aria-label="명함 · 소개 이벤트 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.4" cy="10.6" r="1.9"/><path d="M12.8 9.6h5.2M12.8 13.4h5.2M5.7 16c.7-1.6 1.6-2.4 2.7-2.4s2 .8 2.7 2.4"/></svg></button>
-          <button type="button" class="db-dw-ico" id="dbDwClose" aria-label="전체 메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        </div>
-      </div>
-
-      <button type="button" class="db-dw-profile" data-open="namecard-share" aria-label="주상돈 상무님 명함 · 연락처 보기">
-        <span class="db-dw-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="44" height="44" decoding="async" /></span>
-        <span class="db-dw-name">주상돈 상무님 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span>
-      </button>
-      <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
-        <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
-        <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">사장님 플랫폼</button>
-      </div>
-
-      <div class="db-dw-body">
-        <div class="db-dw-quick" aria-label="빠른 메뉴">
-          <a class="db-dw-q" href="tel:01045544145"><span class="db-dw-q-ic db-q-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><path d="M6.7 3.9 9 3.3l1.7 3.9-1.9 1.4a12.6 12.6 0 0 0 5.7 5.7l1.4-1.9 3.9 1.7-.6 2.3a1.9 1.9 0 0 1-2 1.4C10.6 17.2 6.8 13.4 5.2 5.8a1.9 1.9 0 0 1 1.5-1.9z"/></svg></span><span>전화상담</span></a>
-          <button type="button" class="db-dw-q" id="dbDwGuideBtn"><span class="db-dw-q-ic db-q-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><circle cx="12" cy="12" r="8.6"/><path d="M12 10.9v5.2"/><circle cx="12" cy="8" r="0.95" fill="currentColor" stroke="none"/></svg></span><span>이용안내</span></button>
-          <button type="button" class="db-dw-q" data-open="namecard-share"><span class="db-dw-q-ic db-q-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><rect x="3.6" y="8.6" width="16.8" height="3.8" rx="1.1"/><path d="M5.2 12.4v6.8h13.6v-6.8M12 8.6v10.6"/><path d="M12 8.5c-1.5-3.4-5-4.2-5.5-2.1-.5 1.8 3 2.1 5.5 2.1zm0 0c1.5-3.4 5-4.2 5.5-2.1.5 1.8-3 2.1-5.5 2.1z"/></svg></span><span>소개이벤트</span></button>
-          <button type="button" class="db-dw-q" data-open="local-news"><span class="db-dw-q-ic db-q-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><path d="M12 21s6.6-5.8 6.6-11A6.6 6.6 0 0 0 5.4 10c0 5.2 6.6 11 6.6 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span>지역소식</span></button>
-        </div>
-
-        <button type="button" class="db-dw-notice" data-open="notices" aria-label="공지 — 주요 전달 사항 전용 창 열기">
-          <b>공지</b><span class="db-dw-notice-tx" id="dbDwNoticeTx">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg>
-        </button>
-
-        <!-- 탭 1: 동림주류 -->
-        <div class="db-dw-panel" id="dbPanelLiquor" role="tabpanel" aria-labelledby="dbTabLiquor" data-dbpanel="liquor">
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>주류 라인업</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="liquor-lineup"><span class="db-acc-t">📚 전체 주류 라인업<small>15개 주종 · 562개 품목</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="new-liquors"><span class="db-acc-t">🆕 새로 나온 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="recommended-liquors"><span class="db-acc-t">⭐ 사장님 추천 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>동림주류 소식</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="notices"><span class="db-acc-t">📢 동림주류 주요 전달 사항</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <section class="db-acc open" id="dbAccField">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>동림주류 현장 지원</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-                            <button type="button" class="db-acc-item" data-open="beer-manager"><span class="db-acc-t">🍺 생맥주 맛 차별화하기<small>비어매니저 생맥주 관 청소</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-                            <button type="button" class="db-acc-item" data-open="calc"><span class="db-acc-t">🧮 주류 수익 계산기<small>술 팔면 얼마 남을까?</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-                            <button type="button" class="db-acc-item" data-open="co2-video"><span class="db-acc-t">🍺 생맥주 CO2 압력 조절 영상<small>영상 보기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>소개 · 혜택</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🤝 주변 사장님 소개 이벤트<small>감사 주류 선물 증정</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-        </div>
-
-        <!-- 탭 2: 사장님 플랫폼 -->
-        <div class="db-dw-panel" id="dbPanelPlatform" role="tabpanel" aria-labelledby="dbTabPlatform" data-dbpanel="platform" hidden>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>매출 업그레이드 노트</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="sales-upgrade"><span class="db-acc-t">📈 매출 업그레이드 노트 전체<small>가게 매출 올리는 비법 7가지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 1분 최신 장사 뉴스<small>실전 가이드</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="growth-mind"><span class="db-acc-t">🚀 잘 되는 가게들의 비법<small>성장 인사이트</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="mz-strategy"><span class="db-acc-t">🎯 요즘 젊은 손님 잡는 법<small>MZ 영업 전략</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="commercial-area"><span class="db-acc-t">📍 우리 동네 상권 분석</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="local-news"><span class="db-acc-t">📍 경남·부산 지역 새 소식</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <a class="db-acc-item" href="#franchise"><span class="db-acc-t">🏪 검증된 프랜차이즈 업종 변경</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
-            </div>
-          </section>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>AI 홍보물 제작소</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">① 홍보 자가진단<small>무료 홍보 점수 · 부족한 점 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="reply"><span class="db-acc-t">② 리뷰 답글<small>손님 리뷰에 바로 붙여넣는 답글</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="photo"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <section class="db-acc open" id="dbAccTools">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>매장 운영 실전 도구함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="place-rank"><span class="db-acc-t">🔍 내 매장 순위 확인<small>실시간 · 네이버 모바일 순위</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>거래처 전용 혜택몰</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <a class="db-acc-item db-acc-ext" href="https://www.loneat.kr/free-trial?src=expo2611"><span class="db-acc-t">🤖 AI에 물으면 우리 가게도 나올까요?<small>AI 검색 노출 점검 · 무료 진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
-              <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
-        </div>
-      </div>
     </div>
   </div>
 
