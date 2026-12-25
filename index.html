@@ -3,18 +3,102 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- (v=109) 구버전 HTML 캐시·bfcache 재사용 차단 -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <script>window.__LOUNGE_VER__ = 109;</script>
+  <script>
+  /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
+     미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
+     · 페이지 로드 · pageshow(bfcache 복원 포함) · visibilitychange(visible) 때 version.json(no-store)을 확인
+     · version.json의 v가 이 페이지의 window.__LOUNGE_VER__보다 크면, 지금 해시(전체 보기 상태 포함)를 유지한 채
+       location.replace('현재 경로?v=<새 버전>')로 최신 페이지를 다시 불러온다
+     · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
+     · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
+  (function () {
+    var VER = window.__LOUNGE_VER__ || 109;
+    var GUARD_KEY = "dl_lounge_ver_guard";
+    var GUARD_MS = 10000;
+    var isHttp = /^https?:$/i.test(location.protocol || "");
+    var checking = false;
+    /* 남아 있는 Service Worker · Cache Storage 는 모두 해제·정리 */
+    try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) { navigator.serviceWorker.getRegistrations().then(function (rs) { for (var i = 0; i < rs.length; i++) { try { rs[i].unregister(); } catch (e) {} } }).catch(function () {}); } } catch (e) {}
+    try { if (window.caches && window.caches.keys) { window.caches.keys().then(function (ks) { for (var j = 0; j < ks.length; j++) { try { window.caches.delete(ks[j]); } catch (e) {} } }).catch(function () {}); } } catch (e) {}
+    /* 구버전(ver !== VER) 복귀 기록은 남겨 두지 않는다 */
+    (function () {
+      var keys = ["dl_lounge_back_v2", "dl_lounge_back_v1", "dl_lounge_stack_v1"];
+      var stores = [];
+      try { stores.push(window.localStorage); } catch (e) {}
+      try { stores.push(window.sessionStorage); } catch (e) {}
+      for (var s = 0; s < stores.length; s++) {
+        for (var k = 0; k < keys.length; k++) {
+          try {
+            var raw = stores[s].getItem(keys[k]);
+            if (!raw) continue;
+            var o = null;
+            try { o = JSON.parse(raw); } catch (e2) { o = null; }
+            if (!o || o.ver !== VER) stores[s].removeItem(keys[k]);
+          } catch (e3) {}
+        }
+      }
+    })();
+    function readGuard() { try { return JSON.parse(window.sessionStorage.getItem(GUARD_KEY) || "null"); } catch (e) { return null; } }
+    function saveGuard(to) { try { window.sessionStorage.setItem(GUARD_KEY, JSON.stringify({ ts: Date.now(), from: VER, to: to })); } catch (e) {} }
+    function queryV() { var m = /[?&]v=(\d+)/.exec(location.search || ""); return m ? parseInt(m[1], 10) : null; }
+    function targetHash() {
+      var h = location.hash || "";
+      try {
+        var st = history.state;
+        if (st && st.layer === "drawer" && typeof st.dbTab === "string") h = "#drawer=" + st.dbTab + "&sy=" + (Math.round(st.dbScroll || 0) || 0);
+      } catch (e) {}
+      return h;
+    }
+    function goVersion(v) {
+      var g = readGuard();
+      if (g && g.to === v && Date.now() - (g.ts || 0) < GUARD_MS) return false;
+      saveGuard(v);
+      try { location.replace(location.pathname + "?v=" + v + targetHash()); } catch (e) { try { location.reload(); } catch (e2) {} }
+      return true;
+    }
+    function checkVersion() {
+      if (!isHttp || checking) return;
+      checking = true;
+      try {
+        fetch("./version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          checking = false;
+          if (d && typeof d.v === "number" && d.v > VER) goVersion(d.v);
+        }).catch(function () { checking = false; });
+      } catch (e) { checking = false; }
+    }
+    /* 주소에 구버전 ?v=숫자가 남아 있으면 최신으로 갈아타고, 지금 버전·더 높은 버전이면 ?v=를 지워 평소 주소로 되돌린다 */
+    function settleUrl() {
+      if (!isHttp) return;
+      var qv = queryV();
+      if (qv === null) return;
+      if (qv < VER) { goVersion(VER); return; }
+      try { history.replaceState(history.state, "", location.pathname + (location.hash || "")); } catch (e) {}
+    }
+    window.__loungeCheckVersion = checkVersion;
+    window.__loungeForceVersion = goVersion;
+    settleUrl();
+    checkVersion();
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { settleUrl(); checkVersion(); } });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { settleUrl(); checkVersion(); } });
+  })();
+  </script>
   <meta name="theme-color" content="#F2F4F8" />
   <title>동림주류 사장님 라운지 · 주류해결사</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=108" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=109" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=108" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=109" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2170,8 +2254,11 @@
     .db-dw-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; display: block; }
     .db-dw-name { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 900; letter-spacing: -0.035em; color: #111827; }
     .db-dw-name svg { width: 20px; height: 20px; color: #6B7280; display: block; }
-    .db-dw-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 8px; border-bottom: 1px solid #E5E7EB; } /* v=107: 3탭(동림주류·사장님 플랫폼·전용 혜택몰) */
+    .db-dw-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 8px; border-bottom: 1px solid #E5E7EB; } /* v=109: 3탭(동림주류·매출 성장 가이드·전용 혜택몰) · 3등분 한 줄 */
     .db-dw-tab { position: relative; min-width: 0; min-height: 50px; padding: 0 2px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.035em; color: #9CA3AF; white-space: nowrap; cursor: pointer; }
+    /* v=109: '매출 성장 가이드'(7자+공백 2)가 3등분 칸 안에 잘리지 않게 폭별 글자 크기 — 412px 17px · 400px 16px · 380px 15px · 345px 13.5px */
+    @media (max-width: 420px) { .db-dw-tab { font-size: 17px; letter-spacing: -0.04em; } }
+    @media (max-width: 400px) { .db-dw-tab { font-size: 16px; letter-spacing: -0.045em; } }
     .db-dw-tab.on { color: #111827; font-weight: 900; }
     .db-dw-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: #111827; }
     .db-dw-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 16px 8px 12px; } /* v=104: 퀵 아이콘 4개(공지사항 삭제) */
@@ -2218,8 +2305,8 @@
 
     /* 좁은 화면(360px대)에서도 제목·이름이 잘리지 않게 */
     @media (max-width: 380px) {
-      .db-dw-tabs { padding: 0 4px; } /* v=107: 360px에서도 3탭 한 줄 */
-      .db-dw-tab { font-size: 15.5px; letter-spacing: -0.045em; }
+      .db-dw-tabs { padding: 0 4px; } /* v=109: 360px에서도 3탭 한 줄 */
+      .db-dw-tab { font-size: 15px; letter-spacing: -0.045em; } /* v=109: '매출 성장 가이드'가 칸 안에 들어가게 */
       .db-top { padding-left: 10px; padding-right: 8px; }
       .db-brand { gap: 8px; }
       .db-brand-ava { width: 36px; height: 36px; border-radius: 11px; }
@@ -2257,6 +2344,7 @@
       .db-tool-b { font-size: 14.5px; }
       .db-tool-s { font-size: 12px; }
     }
+    @media (max-width: 345px) { .db-dw-tab { font-size: 13.5px; letter-spacing: -0.05em; } } /* v=109: 아주 좁은 화면 */
 
     @media (min-width: 760px) {
       .db-brand-t { font-size: 21px; }
@@ -2331,7 +2419,7 @@
 
     /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=102 — ≡ 전체 보기 상단 '📌 바로가기' 블록 삭제
-       · 드로어: 툴바 → 주상돈 상무님 → 동림주류 | 사장님 플랫폼 2탭 → 빠른 메뉴·공지·아코디언
+       · 드로어: 툴바 → 주상돈 상무님 → 동림주류 | 매출 성장 가이드 | 전용 혜택몰 3탭 → 빠른 메뉴·공지·아코디언
        · v=101에서 중복으로 뺀 아코디언 항목(전체 주류 라인업·혜택몰·노트 전체·도구함 4항목·혜택몰 전체) 복원
        · 전체 보기에서 연 창의 왼쪽 위 버튼은 '← 뒤로 가기' — 누르면 직전 탭·스크롤의 전체 보기로 복귀
        ═══════════════════════════════════════════════════════════════ */
@@ -2397,6 +2485,9 @@
     .co2-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
     .co2-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: 2px solid #1E3A8A; color: #1E3A8A; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; box-sizing: border-box; }
     .co2-open:active { transform: translateY(1px); }
+    /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=109 — ≡ 전체 보기 2번째 탭 '사장님 플랫폼' → '매출 성장 가이드' · 구버전(캐시·bfcache) 뒤로 가기 차단
+       ═══════════════════════════════════════════════════════════════ */
     /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=108 — 명함·소개 이벤트 카드(#dbStick) ≡ 전체 보기 상단으로 이동
        ═══════════════════════════════════════════════════════════════ */
@@ -2601,7 +2692,7 @@
       </div>
       <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
         <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
-        <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">사장님 플랫폼</button>
+        <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">매출 성장 가이드</button>
         <button type="button" class="db-dw-tab" role="tab" id="dbTabBenefit" aria-selected="false" aria-controls="dbPanelBenefit" data-dbtab="benefit">전용 혜택몰</button>
       </div>
 
@@ -2649,7 +2740,7 @@
           </section>
         </div>
 
-        <!-- 탭 2: 사장님 플랫폼 -->
+        <!-- 탭 2: 매출 성장 가이드 (v=109: 구 '사장님 플랫폼') -->
         <div class="db-dw-panel" id="dbPanelPlatform" role="tabpanel" aria-labelledby="dbTabPlatform" data-dbpanel="platform" hidden>
           <section class="db-acc open">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매출 업그레이드 노트</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
@@ -8165,7 +8256,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              if (extO && extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
+              var extVer = window.__LOUNGE_VER__ || 109;
+              if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
+                try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
+              } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
                 try { history.replaceState(extO.state, "", location.href); st = extO.state; } catch (e0) {}
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (e1) {}
               }
@@ -10504,6 +10598,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
+    var DW_VER = window.__LOUNGE_VER__ || 109; /* (v=109) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
@@ -10622,7 +10717,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           /* (v=106) URL 해시에 지금 탭·스크롤을 남긴다 — 실기 휴대폰에서 history.state·저장소가 비워져도 해시로 복원 */
           var xTab = extTabKey(dwCtx.tab);
           var xScroll = drawer ? Math.round(drawer.scrollTop) : 0;
-          var xRec = JSON.stringify({ ts: Date.now(), kind: "drawer", tab: xTab, scroll: xScroll });
+          var xRec = JSON.stringify({ ts: Date.now(), ver: DW_VER, kind: "drawer", tab: xTab, scroll: xScroll });
           try { window.localStorage.setItem(EXT_BACK_LS_KEY, xRec); } catch (e1) {}
           try { window.sessionStorage.setItem(EXT_BACK_KEY, xRec); } catch (e2) {}
           try { history.replaceState({ layer: "drawer", dbTab: xTab, dbScroll: xScroll }, "", location.pathname + location.search + extBackHash(xTab, xScroll)); } catch (e3) {}
@@ -10631,7 +10726,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         closeDrawer();
       });
 
-      /* 3탭 전환 (동림주류 / 사장님 플랫폼 / 전용 혜택몰) — v=107 */
+      /* 3탭 전환 (동림주류 / 매출 성장 가이드 / 전용 혜택몰) — v=107 · v=109 탭2 문구 교체 */
       var tabBtns = drawer.querySelectorAll("[data-dbtab]");
       var panels = drawer.querySelectorAll("[data-dbpanel]");
       function selectTab(k) {
@@ -10761,15 +10856,15 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var extRestoring = false;
     /* (v=107) 지금 화면(전체 보기 탭·스크롤 / 전체 보기에서 연 창)의 세션 표 — 휴대폰에서 기록이 지워져도 돌아갈 곳 */
     var DW_STACK_KEY = "dl_lounge_stack_v1";
-    function saveDwStack(o) { try { window.sessionStorage.setItem(DW_STACK_KEY, JSON.stringify(o)); } catch (e1) {} }
+    function saveDwStack(o) { try { if (o && !o.ver) o.ver = DW_VER; window.sessionStorage.setItem(DW_STACK_KEY, JSON.stringify(o)); } catch (e1) {} }
     function readDwStack() {
       try {
         var raw = window.sessionStorage.getItem(DW_STACK_KEY);
         if (!raw) return null;
         var o = JSON.parse(raw);
-        if (!o || (o.ts && Date.now() - o.ts > EXT_BACK_TTL)) return null;
+        if (!o || o.ver !== DW_VER || (o.ts && Date.now() - o.ts > EXT_BACK_TTL)) { clearDwStack(); return null; } /* (v=109) 구버전 표는 무시·삭제 */
         return o;
-      } catch (e2) { return null; }
+      } catch (e2) { clearDwStack(); return null; }
     }
     function clearDwStack() { try { window.sessionStorage.removeItem(DW_STACK_KEY); } catch (e3) {} }
     window.__loungeClearStack = clearDwStack;
@@ -10782,7 +10877,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var rec = { ts: Date.now(), layer: "view", view: viewKey, tab: extTabKey(ctx.tab), scroll: Math.round(ctx.scroll) || 0 };
       saveDwStack(rec);
       var stv = { layer: "view", view: viewKey, from: null, dw: { tab: rec.tab, scroll: rec.scroll } };
-      var payload = JSON.stringify({ ts: Date.now(), kind: "view", view: viewKey, hash: "#" + viewKey, state: stv });
+      var payload = JSON.stringify({ ts: Date.now(), ver: DW_VER, kind: "view", view: viewKey, hash: "#" + viewKey, state: stv });
       try { window.localStorage.setItem(EXT_BACK_LS_KEY, payload); } catch (e5) {}
       try { window.sessionStorage.setItem(EXT_BACK_KEY, payload); } catch (e6) {}
     };
@@ -10800,12 +10895,13 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     }
     function readExtBack() {
       var raws = [];
-      try { var a1 = window.localStorage.getItem(EXT_BACK_LS_KEY); if (a1) raws.push(a1); } catch (e1) {}
-      try { var a2 = window.sessionStorage.getItem(EXT_BACK_KEY); if (a2) raws.push(a2); } catch (e2) {}
+      try { var a1 = window.localStorage.getItem(EXT_BACK_LS_KEY); if (a1) raws.push(["l", a1]); } catch (e1) {}
+      try { var a2 = window.sessionStorage.getItem(EXT_BACK_KEY); if (a2) raws.push(["s", a2]); } catch (e2) {}
       for (var i = 0; i < raws.length; i++) {
         try {
-          var o = JSON.parse(raws[i]);
-          if (o && (!o.ts || Date.now() - o.ts <= EXT_BACK_TTL)) return o;
+          var o = JSON.parse(raws[i][1]);
+          if (!o || o.ver !== DW_VER) { /* (v=109) 구버전 기록은 무시하고 지운다 */ if (raws[i][0] === "l") { try { window.localStorage.removeItem(EXT_BACK_LS_KEY); } catch (e6) {} } else { try { window.sessionStorage.removeItem(EXT_BACK_KEY); } catch (e7) {} } continue; }
+          if (!o.ts || Date.now() - o.ts <= EXT_BACK_TTL) return o;
         } catch (e3) {}
       }
       return null;
@@ -10859,7 +10955,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (a2.closest("#dbDrawer")) return; /* 드로어 외부 링크는 드로어 핸들러가 저장 */
       var wOpen = a2.closest(".view-window.open");
       if (!wOpen) return;
-      var payload = JSON.stringify({ ts: Date.now(), kind: "view", view: wOpen.getAttribute("data-view") || "", hash: location.hash || "", state: histState() });
+      var payload = JSON.stringify({ ts: Date.now(), ver: DW_VER, kind: "view", view: wOpen.getAttribute("data-view") || "", hash: location.hash || "", state: histState() });
       try { window.localStorage.setItem(EXT_BACK_LS_KEY, payload); } catch (e1) {}
       try { window.sessionStorage.setItem(EXT_BACK_KEY, payload); } catch (e2) {}
     }, true);
