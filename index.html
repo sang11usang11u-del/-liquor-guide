@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 113;</script>
+  <script>window.__LOUNGE_VER__ = 114;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 113;
+    var VER = window.__LOUNGE_VER__ || 114;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=113" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=114" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=113" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=114" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2257,11 +2257,11 @@
     .db-dw-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; display: block; }
     .db-dw-name { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 900; letter-spacing: -0.035em; color: #111827; }
     .db-dw-name svg { width: 20px; height: 20px; color: #6B7280; display: block; }
-    .db-dw-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 8px; border-bottom: 1px solid #E5E7EB; } /* v=109: 3탭(동림주류·매출 성장 가이드·전용 혜택몰) · 3등분 한 줄 */
-    .db-dw-tab { position: relative; min-width: 0; min-height: 50px; padding: 0 2px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.035em; color: #9CA3AF; white-space: nowrap; cursor: pointer; }
-    /* v=109: '매출 성장 가이드'(7자+공백 2)가 3등분 칸 안에 잘리지 않게 폭별 글자 크기 — 412px 17px · 400px 16px · 380px 15px · 345px 13.5px */
-    @media (max-width: 420px) { .db-dw-tab { font-size: 17px; letter-spacing: -0.04em; } }
-    @media (max-width: 400px) { .db-dw-tab { font-size: 16px; letter-spacing: -0.045em; } }
+    /* v=114: 3탭(동림주류 · 매출 성장 가이드 · 서비스 및 지출 절감) — 내용 너비 flex 한 줄(양 끝 정렬), 412px 16px · 360px 15px */
+    .db-dw-tabs { display: flex; align-items: stretch; justify-content: space-between; gap: 6px; padding: 0 12px; border-bottom: 1px solid #E5E7EB; }
+    .db-dw-tab { position: relative; flex: 0 0 auto; min-width: 0; min-height: 50px; padding: 0 1px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.035em; color: #9CA3AF; white-space: nowrap; cursor: pointer; }
+    @media (max-width: 420px) { .db-dw-tab { font-size: 16px; letter-spacing: -0.045em; } }
+    @media (max-width: 380px) { .db-dw-tabs { gap: 3px; padding: 0 9px; } .db-dw-tab { font-size: 15px; letter-spacing: -0.05em; } }
     .db-dw-tab.on { color: #111827; font-weight: 900; }
     .db-dw-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: #111827; }
     .db-dw-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 16px 8px 12px; } /* v=104: 퀵 아이콘 4개(공지사항 삭제) */
@@ -2308,8 +2308,8 @@
 
     /* 좁은 화면(360px대)에서도 제목·이름이 잘리지 않게 */
     @media (max-width: 380px) {
-      .db-dw-tabs { padding: 0 4px; } /* v=109: 360px에서도 3탭 한 줄 */
-      .db-dw-tab { font-size: 15px; letter-spacing: -0.045em; } /* v=109: '매출 성장 가이드'가 칸 안에 들어가게 */
+      .db-dw-tabs { padding: 0 9px; } /* v=114: 360px에서도 3탭 한 줄(내용 너비 flex) */
+      .db-dw-tab { font-size: 15px; letter-spacing: -0.05em; } /* v=114: '서비스 및 지출 절감'까지 한 줄 */
       .db-top { padding-left: 10px; padding-right: 8px; }
       .db-brand { gap: 8px; }
       .db-brand-ava { width: 36px; height: 36px; border-radius: 11px; }
@@ -2422,7 +2422,7 @@
 
     /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=102 — ≡ 전체 보기 상단 '📌 바로가기' 블록 삭제
-       · 드로어: 툴바 → 주상돈 상무님 → 동림주류 | 매출 성장 가이드 | 전용 혜택몰 3탭 → 빠른 메뉴·공지·아코디언
+       · 드로어: 툴바 → 주상돈 상무님 → 동림주류 | 매출 성장 가이드 | 서비스 및 지출 절감 3탭(v=114 이름 변경) → 빠른 메뉴·공지·아코디언
        · v=101에서 중복으로 뺀 아코디언 항목(전체 주류 라인업·혜택몰·노트 전체·도구함 4항목·혜택몰 전체) 복원
        · 전체 보기에서 연 창의 왼쪽 위 버튼은 '← 뒤로 가기' — 누르면 직전 탭·스크롤의 전체 보기로 복귀
        ═══════════════════════════════════════════════════════════════ */
@@ -2511,6 +2511,7 @@
        2026-12-25 v=113 — ≡ 전체 보기 → 전용 혜택몰 → 매출·지출 건강검진 → 📱 개인 프로필 · 콜백 서비스
        · 부제 'AI 30일 무료 체험' → '모바일명함 온밸' (홈 슬라이드 배너 4번·하단 시트의 같은 문구는 그대로)
        ═══════════════════════════════════════════════════════════════ */
+    /* v=114 서비스 및 지출 절감 — 실전 도구 6종 · 트럭 계좌 포스터 저장 (소스: work/_v114_new.css) */ .lv-p4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:0;}.lv-p4 .preset-btn{min-height:46px;padding:6px 2px;font-size:12.5px;letter-spacing:-0.045em;}.lv-p4 .preset-btn[data-th="1"]{background:#FFF7ED;border-color:#C2410C;}.lv-p4 .preset-btn[data-th="2"]{background:#FFF6DF;border-color:#B45309;}.lv-p4 .preset-btn[data-th="3"]{background:#1F1B14;color:#F3D27A;border-color:#D4AF37;}.lv-p4 .preset-btn[data-th="1"].on{background:linear-gradient(135deg,#C2410C,#F97316);color:#FFFFFF;border-color:#7C2D12;}.lv-p4 .preset-btn[data-th="2"].on{background:linear-gradient(135deg,#B45309,#F59E0B);color:#FFFFFF;border-color:#92400E;}.lv-p4 .preset-btn[data-th="3"].on{background:#111111;color:#F3D27A;border-color:#D4AF37;box-shadow:0 0 0 2px #D4AF37 inset;}.lv-canvas{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,0.14);background:#FFFFFF;}.lv-center{text-align:center;}.lv-tabs4{grid-template-columns:repeat(2,minmax(0,1fr));}.lv-out{display:block;width:100%;min-height:240px;height:340px;padding:12px;line-height:1.55;font-size:15px;font-weight:600;font-family:inherit;resize:vertical;background:#F8FAFC;color:var(--navy);border:2px solid var(--line-strong);border-radius:14px;white-space:pre-wrap;outline:none;}.lv-out:focus{border-color:var(--orange);}.lv-safe{margin:0 0 12px;padding:11px 13px;border-radius:14px;border:2px solid #1E3A8A;background:#EFF6FF;color:#1E3A8A;font-size:13.5px;font-weight:800;line-height:1.5;}.lv-consent{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 12px;border-radius:13px;border:2px solid var(--line-strong);background:var(--card);font-size:14.5px;font-weight:800;color:var(--navy);cursor:pointer;}.lv-consent input{flex:0 0 auto;width:22px;height:22px;accent-color:#1E3A8A;}.ly-list{display:grid;gap:8px;margin-top:10px;}.ly-empty{padding:16px 8px;text-align:center;font-size:14px;font-weight:700;color:var(--muted);}.ly-item{border:2px solid var(--line);border-radius:15px;padding:11px 12px;background:#F8FAFC;}.ly-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}.ly-name{font-size:17px;font-weight:900;color:var(--navy);word-break:break-all;}.ly-visit{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:#1E3A8A;color:#FFFFFF;font-size:13px;font-weight:900;white-space:nowrap;}.ly-meta{margin-top:4px;font-size:13.5px;font-weight:700;color:var(--navy-2);line-height:1.45;word-break:break-all;}.ly-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;}.ly-btn{min-height:46px;padding:6px 8px;border-radius:12px;border:2px solid #1E3A8A;background:#FFFFFF;color:#1E3A8A;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;}.ly-btn.ly-plus{background:#1E3A8A;color:#FFFFFF;}.ly-btn.ly-del.armed{background:#D93025;border-color:#D93025;color:#FFFFFF;}.lv-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.lv-kpi-t{background:#FFFFFF;border:1.5px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0;}.lv-kpi-t.lv-kpi-main{border-color:#1E3A8A;background:#EFF6FF;}.lv-kpi-t span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);}.lv-kpi-t b{display:block;margin-top:3px;font-size:clamp(19px,5.2vw,24px);font-weight:900;color:var(--navy);letter-spacing:-0.03em;font-variant-numeric:tabular-nums;}.lv-kpi-t small{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4;}.lv-rec-grid{display:grid;gap:7px;margin-top:4px;}.lv-rec{display:block;width:100%;padding:10px 12px;border-radius:13px;border:2px solid rgba(30,58,138,0.35);background:#EFF6FF;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}.lv-rec:active{transform:translateY(1px);}.lv-rec-cat{display:block;font-size:12px;font-weight:800;color:var(--muted);}.lv-rec b{display:block;font-size:15.5px;font-weight:900;color:var(--navy);line-height:1.35;word-break:keep-all;}.lv-rec small{display:block;margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);}.lv-pick{display:grid;grid-template-columns:1fr;gap:8px;margin-top:4px;}.lv-sub{margin:14px 2px 8px;font-size:15px;font-weight:900;color:var(--navy);letter-spacing:-0.02em;}.lv-count{font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;}#mcSel{height:auto;padding:6px;font-size:15px;font-weight:800;line-height:1.5;}#mcSel option{padding:6px 4px;}.lv-set-head{padding-bottom:9px;margin-bottom:9px;border-bottom:2px dashed var(--line-strong);}.lv-set-kind{display:inline-block;padding:3px 10px;border-radius:999px;background:#1E3A8A;color:#FFFFFF;font-size:12.5px;font-weight:900;}.lv-set-name{display:block;margin-top:6px;font-size:18px;font-weight:900;color:var(--navy);line-height:1.35;word-break:keep-all;}.lv-set-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--navy-2);line-height:1.5;word-break:keep-all;}.lv-set-list li b{display:inline-block;min-width:68px;color:var(--muted);font-weight:800;}.lv-set-desc{font-size:12.5px;font-weight:600;color:var(--muted);}.lv-pop{margin-top:10px;padding:11px 12px;border-radius:14px;border:2px solid #C2410C;background:#FFF7ED;}.lv-pop span{display:block;font-size:12px;font-weight:900;color:#C2410C;letter-spacing:0.02em;}.lv-pop b{display:block;margin-top:3px;font-size:16.5px;font-weight:900;color:#7C2D12;line-height:1.4;word-break:keep-all;}.lv-pop small{display:block;margin-top:4px;font-size:13px;font-weight:700;color:#9A3412;}.lv-pop-btn .req-btn{min-height:48px;font-size:15px;}.db-truck-btn{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}.db-truck-btn:active{transform:translateY(1px);}.db-truck-badge{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:rgba(15,23,42,0.86);color:#FFFFFF;font-size:13px;font-weight:800;letter-spacing:-0.02em;box-shadow:0 4px 12px rgba(0,0,0,0.25);pointer-events:none;}.db-truck-fb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:10px 12px;border-radius:14px;border:2px solid #1E3A8A;background:#EFF6FF;color:#1E3A8A;font-size:13.5px;font-weight:800;line-height:1.4;}.db-truck-fb[hidden]{display:none;}.db-truck-fb button{flex:0 0 auto;min-height:42px;padding:6px 12px;border-radius:11px;border:0;background:#1E3A8A;color:#FFFFFF;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;}
     .db-rank { max-width: 960px; margin: 0 auto; padding: 10px 12px 0; }
     .db-rank .rank-banner { margin-bottom: 0; }
     /* ═══════════════════════════════════════════════════════════════
@@ -2672,9 +2673,16 @@
       </div>
       </section>
 
-      <!-- 🚚 기존 트럭 카드 -->
-      <section class="db-truck" aria-label="동림주류 · 주류해결사 주상돈 상무">
-        <img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무 010-4554-4145" decoding="async" />
+      <!-- 🚚 동림주류 트럭 캐릭터 · 계좌 포스터 (v=114: 탭하면 이미지 저장) -->
+      <section class="db-truck" aria-label="동림주류 · 주류해결사 주상돈 상무 계좌 포스터">
+        <button type="button" class="db-truck-btn" id="truckPosterBtn" aria-label="동림주류 계좌 포스터 탭해서 저장">
+          <img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무 010-4554-4145 — 전용계좌 경남은행 671-35-0000770 예금주 동림주류" decoding="async" />
+          <span class="db-truck-badge">📥 탭해서 저장</span>
+        </button>
+        <div class="db-truck-fb" id="truckFb" hidden>
+          <span>📌 이미지를 <b>길게 눌러 '이미지 저장'</b>을 눌러 주세요.</span>
+          <button type="button" id="truckCopy">📋 계좌번호 복사</button>
+        </div>
       </section>
 
       <p class="db-foot">동림주류 사장님 라운지 · 주류해결사 주상돈 상무</p>
@@ -2722,7 +2730,7 @@
       <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
         <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
         <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">매출 성장 가이드</button>
-        <button type="button" class="db-dw-tab" role="tab" id="dbTabBenefit" aria-selected="false" aria-controls="dbPanelBenefit" data-dbtab="benefit">전용 혜택몰</button>
+        <button type="button" class="db-dw-tab" role="tab" id="dbTabBenefit" aria-selected="false" aria-controls="dbPanelBenefit" data-dbtab="benefit">서비스 및 지출 절감</button>
       </div>
 
       <div class="db-dw-body">
@@ -2786,7 +2794,7 @@
           <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
         </div>
 
-        <!-- 탭 3: 전용 혜택몰 (v=107 · v=113 개인 프로필 · 콜백 서비스 부제 '모바일명함 온밸') — 탭 이름은 '전용 혜택몰', 아코디언 제목은 '매출·지출 건강검진' -->
+        <!-- 탭 3: 서비스 및 지출 절감 (v=107 · v=113 부제 '모바일명함 온밸' · v=114 탭 이름 변경 + 실전 도구 6종) — 아코디언: 매출·지출 건강검진 / AI 홍보물 제작소 / 단골·재방문 도구 / 메뉴·수익 설계 -->
         <div class="db-dw-panel" id="dbPanelBenefit" role="tabpanel" aria-labelledby="dbTabBenefit" data-dbpanel="benefit" hidden>
           <section class="db-acc open">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매출·지출 건강검진</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
@@ -2802,6 +2810,22 @@
               <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">① 홍보 자가진단<small>무료 홍보 점수 · 부족한 점 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="reply"><span class="db-acc-t">② 리뷰 답글<small>손님 리뷰에 바로 붙여넣는 답글</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="placephoto"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="promo-kit"><span class="db-acc-t">④ 인스타·블로그·릴스·입간판 제작기<small>4종 홍보 문구 자동 완성 · 원터치 복사</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="sms-maker"><span class="db-acc-t">⑤ AI 고객 문자 제작기<small>신메뉴 · 휴무 · 이벤트 · 감사 인사 문자</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>단골·재방문 도구</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="coupon-maker"><span class="db-acc-t">🎟️ 재방문 쿠폰 제작기<small>혜택 문구만 적으면 쿠폰 이미지 완성 · PNG 저장·인쇄</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="loyal-mgr"><span class="db-acc-t">⭐ 단골손님 관리<small>방문 +1 · 선호 메뉴 메모 · 내 폰에만 저장</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="qr-survey"><span class="db-acc-t">📱 고객 만족도 조사 QR 생성기<small>설문·리뷰 주소로 실제 스캔되는 QR 이미지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>메뉴·수익 설계</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="menu-calc"><span class="db-acc-t">🧮 메뉴 원가 계산기 · 세트 메뉴 설계기<small>원가율·마진 계산 · 동림주류 562품목 추천·연결</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
           <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
@@ -3919,6 +3943,238 @@
       <button type="button" class="tool-cta tool-cta-sub" data-open="ai-promo" data-ai-tab="check">📣 무료 홍보 자가진단으로 순위 올리기</button>
     </div>
   </section>
+
+<!-- 🎟️ 재방문 쿠폰 제작기 (v=114) -->
+<section class="view-window" id="view-coupon-maker" data-view="coupon-maker" hidden aria-hidden="true">
+<div class="view-bar">
+<button type="button" class="view-back" data-home>← 홈으로</button>
+<span class="view-title">🎟️ 재방문 쿠폰 제작기</span>
+</div>
+<div class="view-body tool-body">
+<div class="tool-head">
+<h2>🎟️ 재방문 쿠폰 제작기</h2>
+<p>가게 이름과 혜택만 적으면 고해상도 쿠폰 이미지가 바로 완성됩니다. 저장하거나 인쇄해서 손님께 나눠 주세요.</p>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">쿠폰 내용 <small>입력하는 즉시 아래 미리보기가 바뀝니다</small></div>
+<div class="tool-grid2">
+<label class="tool-field"><span>가게명</span><input id="cpShop" class="tool-input" maxlength="18" value="우리 가게" /></label>
+<label class="tool-field"><span>유효기간</span><input id="cpDate" class="tool-input" maxlength="24" value="2027.01.31까지" /></label>
+<label class="tool-field tool-span2"><span>혜택 문구</span><input id="cpDeal" class="tool-input" maxlength="24" value="소주 1병 서비스" /></label>
+<label class="tool-field tool-span2"><span>사용 조건</span><input id="cpRule" class="tool-input" maxlength="40" value="2만 원 이상 주문 시 · 1인 1매 · 타 할인 중복 불가" /></label>
+</div>
+<div class="preset-row lv-p4" id="cpThemes" role="group" aria-label="배경 테마 색">
+<button type="button" class="preset-btn on" data-th="0" aria-pressed="true">딥 로열 블루</button>
+<button type="button" class="preset-btn" data-th="1" aria-pressed="false">오렌지</button>
+<button type="button" class="preset-btn" data-th="2" aria-pressed="false">크림</button>
+<button type="button" class="preset-btn" data-th="3" aria-pressed="false">블랙골드</button>
+</div>
+</div>
+<div class="tool-result lv-center">
+<canvas id="cpCv" width="1080" height="675" class="lv-canvas" aria-label="재방문 쿠폰 미리보기"></canvas>
+</div>
+<div class="req-actions">
+<button type="button" class="req-btn req-btn-sms" id="cpSave">💾 이미지 저장 (PNG)</button>
+<button type="button" class="req-btn req-btn-call" id="cpPrint">🖨️ 인쇄하기</button>
+<button type="button" class="req-btn req-btn-call" id="cpReset">↺ 초기화</button>
+</div>
+<div class="tool-hint">💡 <b>이미지 저장</b>을 누르면 휴대폰 사진첩·다운로드에 PNG(1080×675)로 저장됩니다. <b>인쇄하기</b>는 새 창에서 미리보기와 인쇄 화면을 띄웁니다.</div>
+</div>
+</section>
+<!-- 📣 인스타·블로그·릴스·입간판 제작기 (v=114) -->
+<section class="view-window" id="view-promo-kit" data-view="promo-kit" hidden aria-hidden="true">
+<div class="view-bar">
+<button type="button" class="view-back" data-home>← 홈으로</button>
+<span class="view-title">📣 인스타·블로그·릴스·입간판 제작기</span>
+</div>
+<div class="view-body tool-body">
+<div class="tool-head">
+<h2>📣 인스타·블로그·릴스·입간판 제작기</h2>
+<p>가게 정보를 한 번만 적으면 인스타그램 글·네이버 블로그 원고·30초 릴스 대본·입간판 POP 카피가 바로 나옵니다.</p>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">가게 정보 <small>4종 홍보물에 모두 반영됩니다</small></div>
+<div class="tool-grid2">
+<label class="tool-field"><span>가게명</span><input id="pkShop" class="tool-input" maxlength="20" placeholder="예: 동림식당" /></label>
+<label class="tool-field"><span>동네·상권</span><input id="pkArea" class="tool-input" maxlength="16" placeholder="예: 마산 합성동" /></label>
+<label class="tool-field"><span>대표 메뉴</span><input id="pkMenu" class="tool-input" maxlength="24" placeholder="예: 숯불 삼겹살" /></label>
+<label class="tool-field"><span>핵심 강점·이벤트</span><input id="pkPoint" class="tool-input" maxlength="40" placeholder="예: 점심 30분 빠른 세팅" /></label>
+</div>
+</div>
+<div class="tool-tabs lv-tabs4" id="pkTabs" role="tablist" aria-label="홍보물 종류">
+<button type="button" class="tool-tab on" data-pktab="insta" role="tab" aria-selected="true">① 인스타 피드</button>
+<button type="button" class="tool-tab" data-pktab="blog" role="tab" aria-selected="false">② 블로그 원고</button>
+<button type="button" class="tool-tab" data-pktab="reels" role="tab" aria-selected="false">③ 30초 릴스</button>
+<button type="button" class="tool-tab" data-pktab="pop" role="tab" aria-selected="false">④ 입간판 POP</button>
+</div>
+<div class="tool-card">
+<div class="tool-card-title"><span id="pkHead">① 인스타그램 피드</span> <small>원터치 복사해서 바로 붙여넣기</small></div>
+<textarea id="pkOut" class="lv-out" readonly aria-label="완성된 홍보 문구"></textarea>
+<div class="req-actions">
+<button type="button" class="req-btn req-btn-sms" id="pkCopy">📋 원터치 복사</button>
+</div>
+</div>
+<div class="tool-hint">💡 탭을 바꾸면 문구가 바로 바뀝니다. 해시태그·지역명·메뉴 이름이 자동으로 들어가요.</div>
+</div>
+</section>
+<!-- 💬 AI 고객 문자 제작기 (v=114) -->
+<section class="view-window" id="view-sms-maker" data-view="sms-maker" hidden aria-hidden="true">
+<div class="view-bar">
+<button type="button" class="view-back" data-home>← 홈으로</button>
+<span class="view-title">💬 AI 고객 문자 제작기</span>
+</div>
+<div class="view-body tool-body">
+<div class="tool-head">
+<h2>💬 AI 고객 문자 제작기</h2>
+<p>상황을 고르고 핵심 내용만 적으면 단골손님께 보낼 문자를 단문·장문으로 바로 만들어 드립니다.</p>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">문자 유형</div>
+<div class="preset-row" id="smTypes" role="group" aria-label="문자 유형">
+<button type="button" class="preset-btn on" data-smtype="new" aria-pressed="true">🍽️ 신메뉴 출시</button>
+<button type="button" class="preset-btn" data-smtype="off" aria-pressed="false">📅 휴무일 안내</button>
+<button type="button" class="preset-btn" data-smtype="ev" aria-pressed="false">🎁 이벤트·할인</button>
+<button type="button" class="preset-btn" data-smtype="thanks" aria-pressed="false">🎊 연말연시·감사 인사</button>
+</div>
+<div class="tool-grid2">
+<label class="tool-field"><span>가게명</span><input id="smShop" class="tool-input" maxlength="20" placeholder="예: 동림식당" /></label>
+<label class="tool-field"><span>연락처 (선택)</span><input id="smPhone" class="tool-input" type="tel" maxlength="20" placeholder="예: 010-0000-0000" /></label>
+<label class="tool-field tool-span2"><span>핵심 내용·날짜</span><input id="smInfo" class="tool-input" maxlength="60" placeholder="예: 겨울 신메뉴 출시 — 오늘부터 판매 시작" /></label>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">단문 안내 문자 <small>짧게 한 번에 전달</small></div>
+<textarea id="smShort" class="lv-out" style="height:118px" readonly aria-label="단문 안내 문자"></textarea>
+<div class="req-actions">
+<button type="button" class="req-btn req-btn-sms" id="smCopyS">📋 단문 복사</button>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">장문 안내 문자 <small>정중한 인사 포함</small></div>
+<textarea id="smLong" class="lv-out" style="height:230px" readonly aria-label="장문 안내 문자"></textarea>
+<div class="req-actions">
+<button type="button" class="req-btn req-btn-sms" id="smCopyL">📋 장문 복사</button>
+<a class="req-btn req-btn-call" id="smSend" href="sms:?body=">📩 문자 앱으로 보내기</a>
+</div>
+</div>
+<div class="tool-hint">💡 <b>문자 앱으로 보내기</b>는 휴대폰 기본 문자 앱을 열어 단문을 채워 둡니다. 미니앱 안에서는 문자 앱 이동이 막힐 수 있으니 <b>단문 복사</b> 후 붙여넣어 보내 주세요.</div>
+</div>
+</section>
+<!-- ⭐ 단골손님 관리 (v=114) -->
+<section class="view-window" id="view-loyal-mgr" data-view="loyal-mgr" hidden aria-hidden="true">
+<div class="view-bar">
+<button type="button" class="view-back" data-home>← 홈으로</button>
+<span class="view-title">⭐ 단골손님 관리</span>
+</div>
+<div class="view-body tool-body">
+<div class="tool-head">
+<h2>⭐ 단골손님 관리</h2>
+<p>자주 오는 손님의 선호 메뉴와 방문 횟수를 적어 두고, 방문할 때마다 +1로 기록해 보세요.</p>
+</div>
+<div class="lv-safe">🔒 고객 동의를 받은 정보만 휴대폰 브라우저에 안전하게 저장됩니다. 외부 서버로 전송되지 않아요.</div>
+<div class="tool-card">
+<div class="tool-card-title">단골손님 등록 <small>이름 + 동의 체크는 필수</small></div>
+<div class="tool-grid2">
+<label class="tool-field"><span>이름 *</span><input id="lyName" class="tool-input" maxlength="20" placeholder="예: 김손님" /></label>
+<label class="tool-field"><span>연락처 (선택)</span><input id="lyPhone" class="tool-input" type="tel" maxlength="20" placeholder="예: 010-0000-0000" /></label>
+<label class="tool-field"><span>선호 메뉴·주류 (선택)</span><input id="lyPref" class="tool-input" maxlength="30" placeholder="예: 소주 · 삼겹살" /></label>
+<label class="tool-field"><span>메모 (선택)</span><input id="lyMemo" class="tool-input" maxlength="40" placeholder="예: 금요일 저녁 단체로 옴" /></label>
+<label class="lv-consent tool-span2"><input type="checkbox" id="lyOk" /><span>고객이 정보 저장에 동의했습니다</span></label>
+</div>
+<div class="req-actions">
+<button type="button" class="req-btn req-btn-sms" id="lyAdd">＋ 단골손님 등록</button>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">단골손님 목록 <small class="lv-count" id="lyCount">등록 0명</small></div>
+<input id="lySearch" class="tool-input" type="search" placeholder="🔍 이름·연락처·선호 메뉴·메모 검색" aria-label="단골손님 검색" />
+<div class="ly-list" id="lyList"></div>
+</div>
+<div class="tool-hint">💡 <b>방문 +1</b>을 누르면 방문 횟수가 쌓여 자주 오는 손님이 위로 올라옵니다. <b>삭제</b>는 두 번 눌러야 지워져요.</div>
+</div>
+</section>
+<!-- 📱 고객 만족도 조사 QR 생성기 (v=114) -->
+<section class="view-window" id="view-qr-survey" data-view="qr-survey" hidden aria-hidden="true">
+<div class="view-bar">
+<button type="button" class="view-back" data-home>← 홈으로</button>
+<span class="view-title">📱 고객 만족도 조사 QR 생성기</span>
+</div>
+<div class="view-body tool-body">
+<div class="tool-head">
+<h2>📱 고객 만족도 조사 QR 생성기</h2>
+<p>네이버 플레이스·구글 폼 같은 설문·리뷰 주소를 넣으면 실제로 스캔되는 QR 이미지를 바로 만들어 드립니다.</p>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">QR 내용 입력 <small>주소를 넣으면 손님이 스캔해서 바로 설문으로 이동</small></div>
+<div class="tool-grid2">
+<label class="tool-field tool-span2"><span>가게명</span><input id="qrShop" class="tool-input" maxlength="22" value="우리 가게" /></label>
+<label class="tool-field tool-span2"><span>설문·리뷰 주소 (선택)</span><input id="qrUrl" class="tool-input" type="url" inputmode="url" maxlength="380" placeholder="https://..." /></label>
+<label class="tool-field tool-span2"><span>안내 문구 (주소가 없으면 이 문구로 QR을 만들어요)</span><input id="qrMsg" class="tool-input" maxlength="60" value="고객 만족도 조사 — 소중한 의견을 들려주세요" /></label>
+</div>
+</div>
+<div class="tool-result lv-center">
+<canvas id="qrCv" width="900" height="1200" class="lv-canvas" aria-label="고객 만족도 조사 QR 미리보기"></canvas>
+</div>
+<div class="req-actions">
+<button type="button" class="req-btn req-btn-sms" id="qrSave">💾 QR 이미지 저장 (PNG)</button>
+</div>
+<div class="tool-hint" id="qrInfo"></div>
+<div class="tool-hint">💡 QR은 이 페이지 안에서 직접 계산해요(외부 서버·인터넷 전송 없음). 테이블·계산대·입구에 붙여 두고 손님이 휴대폰 카메라로 스캔하게 하세요.</div>
+</div>
+</section>
+<!-- 🧮 메뉴 원가 계산기 · 세트 메뉴 설계기 (v=114) -->
+<section class="view-window" id="view-menu-calc" data-view="menu-calc" hidden aria-hidden="true">
+<div class="view-bar">
+<button type="button" class="view-back" data-home>← 홈으로</button>
+<span class="view-title">🧮 메뉴 원가 계산기 · 세트 메뉴 설계기</span>
+</div>
+<div class="view-body tool-body">
+<div class="tool-head">
+<h2>🧮 메뉴 원가 계산기 · 세트 메뉴 설계기</h2>
+<p>메뉴 원가와 권장 판매가·마진을 계산하고, 동림주류 562개 주류 라인업에서 음식에 어울리는 주류를 골라 세트 메뉴를 설계해 보세요.</p>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">① 메뉴 원가 계산기 <small>원가율·마진·권장 판매가 즉시 계산</small></div>
+<div class="tool-grid2">
+<label class="tool-field"><span>메뉴명</span><input id="mcName" class="tool-input" maxlength="24" placeholder="예: 숯불 삼겹살 1인분" /></label>
+<label class="tool-field"><span>목표 원가율 (%)</span><input id="mcRate" class="tool-input" type="number" inputmode="decimal" min="1" max="90" step="1" value="30" /></label>
+<label class="tool-field"><span>식재료비 (원)</span><input id="mcCost" class="tool-input" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 8000" /></label>
+<label class="tool-field"><span>포장·부자재비 (원)</span><input id="mcPack" class="tool-input" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 500" /></label>
+<label class="tool-field tool-span2"><span>현재 판매가 (원, 선택) <small>비우면 권장 판매가 기준으로 계산</small></span><input id="mcPrice" class="tool-input" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 15000" /></label>
+</div>
+<div class="lv-kpi" id="mcKpi" style="margin-top:11px"></div>
+</div>
+<div class="tool-card">
+<div class="tool-card-title">② 세트 메뉴 설계기 <small>동림주류 562개 주류 라인업 연결</small></div>
+<div class="tool-field"><span>음식 유형을 고르면 어울리는 주류 조합을 추천해요</span></div>
+<div class="preset-row" id="mcKinds" role="group" aria-label="음식 유형">
+<button type="button" class="preset-btn on" data-kind="0" aria-pressed="true">🥩 삼겹살·고기</button>
+<button type="button" class="preset-btn" data-kind="1" aria-pressed="false">🐟 회·해산물</button>
+<button type="button" class="preset-btn" data-kind="2" aria-pressed="false">🍢 양꼬치·튀김</button>
+<button type="button" class="preset-btn" data-kind="3" aria-pressed="false">🍗 치킨</button>
+<button type="button" class="preset-btn" data-kind="4" aria-pressed="false">🍲 한식·탕</button>
+<button type="button" class="preset-btn" data-kind="5" aria-pressed="false">🍸 안주 없음</button>
+</div>
+<div class="lv-sub">💡 추천 주류 조합 <small style="font-weight:700;color:var(--muted)">탭하면 세트에 들어갑니다</small></div>
+<div class="lv-rec-grid" id="mcRec"></div>
+<div class="lv-sub">🔎 동림주류 주류 라인업에서 직접 고르기 <small class="lv-count" id="mcCnt"></small></div>
+<div class="lv-pick">
+<input id="mcSearch" class="tool-input" type="search" placeholder="🔎 주류 이름·주종 검색 (예: 소주, 위스키, 하이볼)" aria-label="주류 검색" />
+<select id="mcSel" class="tool-input" size="6" aria-label="주류 선택"></select>
+</div>
+<div class="tool-grid2" style="margin-top:10px">
+<label class="tool-field"><span>가게명 (POP 문구용)</span><input id="mcShop" class="tool-input" maxlength="20" placeholder="예: 동림식당" /></label>
+<label class="tool-field"><span>주류 1병/1잔 매입 원가 (원, 선택)</span><input id="mcLiqCost" class="tool-input" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 2500" /></label>
+<label class="tool-field tool-span2"><span>세트 판매가 (원, 선택) <small>비우면 목표 원가율로 추천 판매가 계산</small></span><input id="mcSetPrice" class="tool-input" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 25000" /></label>
+</div>
+</div>
+<div class="tool-result" id="mcSetOut"></div>
+<div class="req-actions lv-pop-btn">
+<button type="button" class="req-btn req-btn-sms" id="mcPopCopy">📋 POP 한 줄 문구 복사</button>
+</div>
+<div class="tool-hint">💡 주류 정보는 라운지 「동림주류 주류 라인업」 562품목 데이터를 그대로 불러옵니다(가격은 거래처별 견적 안내). 주류 매입 원가·세트 판매가는 비워 두면 목표 원가율 기준 추천값으로 계산해요.</div>
+</div>
+</section>
 
   <div class="toast" id="toolToast" role="status" aria-live="polite"></div>
 
@@ -8114,7 +8370,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
 
 </script>
   <script>
-  /* 전용 창 전환(홈 ↔ 20개 창) + 해시·뒤로가기 연동
+  /* 전용 창 전환(홈 ↔ 26개 창) + 해시·뒤로가기 연동
      (v=103) 휴대폰 뒤로 가기가 '진짜 이전 화면'으로 가도록 기록을 단계별로 쌓는다.
      홈 → ≡ 전체 보기(drawer) → 창(view) → 이용안내 시트(sheet) → 사진 확대(modal) 순서로 한 단계씩 뒤로 간다. */
   (function () {
@@ -8137,7 +8393,13 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "place-rank": "#place-rank",
       "ai-promo": "#ai-promo",
       "notices": "#notices",
-      "co2-video": "#co2-video"
+      "co2-video": "#co2-video",
+      "coupon-maker": "#coupon-maker",
+      "promo-kit": "#promo-kit",
+      "sms-maker": "#sms-maker",
+      "loyal-mgr": "#loyal-mgr",
+      "qr-survey": "#qr-survey",
+      "menu-calc": "#menu-calc"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -8158,9 +8420,15 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "place-rank": document.getElementById("view-place-rank"),
       "ai-promo": document.getElementById("view-ai-promo"),
       "notices": document.getElementById("view-notices"),
-      "co2-video": document.getElementById("view-co2-video")
+      "co2-video": document.getElementById("view-co2-video"),
+      "coupon-maker": document.getElementById("view-coupon-maker"),
+      "promo-kit": document.getElementById("view-promo-kit"),
+      "sms-maker": document.getElementById("view-sms-maker"),
+      "loyal-mgr": document.getElementById("view-loyal-mgr"),
+      "qr-survey": document.getElementById("view-qr-survey"),
+      "menu-calc": document.getElementById("view-menu-calc")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo", "notices", "co2-video"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo", "notices", "co2-video", "coupon-maker", "promo-kit", "sms-maker", "loyal-mgr", "qr-survey", "menu-calc"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1, "local-news": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
@@ -8279,7 +8547,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 113;
+              var extVer = window.__LOUNGE_VER__ || 114;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -10351,6 +10619,109 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   })();
   </script>
   <script>
+  /* v=114 서비스 및 지출 절감 실전 도구 6종 + 트럭 계좌 포스터 저장 (소스: work/_v114_tools.js · rjsmin) */
+(function(){"use strict";function $(id){return document.getElementById(id);}
+function v(id){var e=$(id);return e?String(e.value||"").trim():"";}
+function num(id){var x=parseFloat(String(v(id)).replace(/,/g,""));return isFinite(x)?x:0;}
+function fmt(n){return Math.round(n).toLocaleString("ko-KR");}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function toast(msg){var el=$("toolToast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.__lvToastT);window.__lvToastT=setTimeout(function(){el.classList.remove("show");},2500);}
+function legacyCopy(t){try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:-999px;left:-999px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);var ok=document.execCommand("copy");ta.remove();return ok;}catch(e){return false;}}
+function copyText(text,okMsg){if(!text){toast("복사할 내용이 없어요. 먼저 내용을 입력해 주세요.");return;}
+function done(ok){toast(ok?okMsg:"복사가 안 되면 내용을 길게 눌러 전체 선택해 복사해 주세요.");}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(legacyCopy(text));});}else done(legacyCopy(text));}
+function dlBlob(blob,name){try{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){try{a.remove();URL.revokeObjectURL(u);}catch(e){}},1500);}catch(e){toast("저장이 안 되면 이미지를 길게 눌러 저장해 주세요.");}}
+function dlCanvas(cv,name){function b64blob(){var s=cv.toDataURL("image/png"),bin=atob(s.split(",")[1]),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:"image/png"});}
+if(cv.toBlob)cv.toBlob(function(b){dlBlob(b||b64blob(),name);},"image/png");else dlBlob(b64blob(),name);}
+(function(){var cv=$("cpCv");if(!cv||!cv.getContext)return;var ctx=cv.getContext("2d"),W=cv.width,H=cv.height,theme=0;var D={shop:"우리 가게",deal:"소주 1병 서비스",rule:"2만 원 이상 주문 시 · 1인 1매 · 타 할인 중복 불가",date:"2027.01.31까지"};var TH=[{a:"#0B2A6B",b:"#1D4ED8",tx:"#FFFFFF",sub:"#DBEAFE",ac:"#FF9A3D",st:"#FFFFFF",stx:"#1E3A8A",stsub:"#475569",pill:"#FFFFFF",pillt:"#1E3A8A"},{a:"#C2410C",b:"#F97316",tx:"#FFFFFF",sub:"#FFEDD5",ac:"#7C2D12",st:"#FFF7ED",stx:"#9A3412",stsub:"#7C2D12",pill:"#7C2D12",pillt:"#FFF7ED"},{a:"#FFF6DF",b:"#FFE3A8",tx:"#3B2A12",sub:"#6B4E2A",ac:"#C2410C",st:"#FFFFFF",stx:"#3B2A12",stsub:"#8A6A3E",pill:"#C2410C",pillt:"#FFFFFF"},{a:"#0B0B0D",b:"#221C10",tx:"#F3D27A",sub:"#C9B27A",ac:"#D4AF37",st:"#15120C",stx:"#F3D27A",stsub:"#B89F63",pill:"#D4AF37",pillt:"#1A1408"}];var FF="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif";function font(s,w){ctx.font=w+" "+s+"px "+FF;}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function fitSize(txt,size,w,maxW){var s=size;font(s,w);while(s>20&&ctx.measureText(txt).width>maxW){s-=2;font(s,w);}return s;}
+function wrap(txt,x,y,maxW,lh,maxLines){var line="",ly=y,n=0;for(var i=0;i<txt.length;i++){var test=line+txt.charAt(i);if(ctx.measureText(test).width>maxW&&line){n++;if(n>=maxLines){ctx.fillText(line.slice(0,-1)+"…",x,ly);return;}
+ctx.fillText(line,x,ly);ly+=lh;line=txt.charAt(i)===" "?"":txt.charAt(i);}else line=test;}
+ctx.fillText(line,x,ly);}
+function draw(){var t=TH[theme],shop=v("cpShop")||D.shop,deal=v("cpDeal")||"재방문 감사 쿠폰",rule=v("cpRule")||"사용 조건을 입력해 주세요",date=v("cpDate")||"기간 제한 없음";ctx.clearRect(0,0,W,H);ctx.save();rr(0,0,W,H,44);ctx.clip();var g=ctx.createLinearGradient(0,0,W*0.72,H);g.addColorStop(0,t.a);g.addColorStop(1,t.b);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle=t.st;ctx.fillRect(812,0,W-812,H);ctx.globalAlpha=0.12;ctx.strokeStyle=t.ac;ctx.lineWidth=26;ctx.beginPath();ctx.arc(40,H-10,160,0,6.2832);ctx.stroke();ctx.beginPath();ctx.arc(780,0,120,0,6.2832);ctx.stroke();ctx.globalAlpha=1;ctx.restore();ctx.save();rr(14,14,W-28,H-28,34);ctx.lineWidth=5;ctx.strokeStyle=t.ac;ctx.stroke();ctx.restore();ctx.save();ctx.setLineDash([14,12]);ctx.lineWidth=4;ctx.strokeStyle=t.ac;ctx.beginPath();ctx.moveTo(812,36);ctx.lineTo(812,H-36);ctx.stroke();ctx.restore();ctx.fillStyle="#FFFFFF";ctx.beginPath();ctx.arc(812,0,26,0,6.2832);ctx.fill();ctx.beginPath();ctx.arc(812,H,26,0,6.2832);ctx.fill();ctx.textAlign="left";ctx.textBaseline="alphabetic";font(30,800);ctx.fillStyle=t.ac;ctx.fillText("재방문 감사 쿠폰",62,108);font(fitSize(shop,54,900,700),900);ctx.fillStyle=t.tx;ctx.fillText(shop,62,186,700);ctx.fillStyle=t.ac;ctx.fillRect(62,214,96,8);ctx.textBaseline="middle";fitSize(deal,96,900,700);ctx.fillStyle=t.tx;ctx.fillText(deal,58,330,700);ctx.textBaseline="alphabetic";font(29,700);ctx.fillStyle=t.sub;wrap(rule,62,452,700,40,2);var pillTxt="유효기간 · "+date;font(30,800);var pw=Math.min(700,ctx.measureText(pillTxt).width+56);ctx.fillStyle=t.pill;rr(62,552,pw,64,32);ctx.fill();ctx.fillStyle=t.pillt;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(pillTxt,62+pw/2,585,pw-30);ctx.textAlign="left";ctx.textBaseline="alphabetic";font(24,700);ctx.fillStyle=t.sub;ctx.fillText("이 쿠폰을 보여 주시면 바로 적용됩니다",62,648,660);font(58,900);ctx.fillStyle=t.stx;ctx.textAlign="center";ctx.save();ctx.translate(946,250);ctx.rotate(Math.PI/2);ctx.fillText("COUPON",0,20);ctx.restore();font(34,900);ctx.fillStyle=t.stx;ctx.fillText("1매 한정",946,520,200);font(24,700);ctx.fillStyle=t.stsub;ctx.fillText("재방문 할인",946,566,200);font(22,700);ctx.fillStyle=t.stsub;ctx.fillText("✂ 절취선",946,615,200);ctx.textAlign="left";}
+function bind(el){if(el)el.addEventListener("input",draw);}
+bind($("cpShop"));bind($("cpDeal"));bind($("cpRule"));bind($("cpDate"));var thBtns=$("cpThemes")?$("cpThemes").querySelectorAll("[data-th]"):[];for(var i=0;i<thBtns.length;i++)(function(b){b.addEventListener("click",function(){theme=parseInt(b.getAttribute("data-th"),10)||0;for(var j=0;j<thBtns.length;j++){thBtns[j].classList.toggle("on",thBtns[j]===b);thBtns[j].setAttribute("aria-pressed",thBtns[j]===b?"true":"false");}
+draw();});})(thBtns[i]);$("cpSave").addEventListener("click",function(){draw();dlCanvas(cv,"재방문쿠폰_"+(v("cpShop")||"가게").replace(/\s+/g,"")+".png");toast("🎟️ 쿠폰 이미지(PNG)를 저장했어요!");});$("cpPrint").addEventListener("click",function(){draw();var url=cv.toDataURL("image/png"),w=null;try{w=window.open("","_blank");}catch(e){}
+if(!w){toast("인쇄 창이 막혔어요. '이미지 저장' 후 인쇄해 주세요.");return;}
+try{w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>재방문 쿠폰 인쇄</title><style>@page{margin:8mm}body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh}img{max-width:100%;height:auto}</style></head><body><img src="'+url+'" alt="쿠폰" onload="setTimeout(function(){window.focus();window.print();},200)"></body></html>');w.document.close();}catch(e2){toast("인쇄 창을 열지 못했어요. '이미지 저장' 후 인쇄해 주세요.");}});$("cpReset").addEventListener("click",function(){$("cpShop").value=D.shop;$("cpDeal").value=D.deal;$("cpRule").value=D.rule;$("cpDate").value=D.date;theme=0;for(var j=0;j<thBtns.length;j++){thBtns[j].classList.toggle("on",j===0);thBtns[j].setAttribute("aria-pressed",j===0?"true":"false");}
+draw();toast("↺ 처음 상태로 되돌렸어요.");});draw();})();(function(){var out=$("pkOut");if(!out)return;var tab="insta";function tag(x){return String(x||"").replace(/[^0-9A-Za-z가-힣]/g,"");}
+function make(t){var shop=v("pkShop")||"우리 가게",area=v("pkArea")||"동네",menu=v("pkMenu")||"대표 메뉴",point=v("pkPoint")||"정성껏 준비한 메뉴와 넉넉한 한 상";var ta=tag(area),ts=tag(shop),tm=tag(menu);if(t==="insta"){return"📍 "+area+"의 숨은 맛집, "+shop+" 🍽️\n\n오늘의 추천 메뉴는 바로 「"+menu+"」!\n"+point+"\n\n"+area+"에서 "+menu+" 드실 곳 찾고 계셨다면 "+shop+"에서 편하게 한 끼 어떠세요?\n첫 방문도, 오랜만에 오시는 단골님도 환영합니다. 🙌\n\n📌 영업시간·주차·단체 예약은 프로필 링크와 DM으로 문의해 주세요.\n\n#"+ta+"맛집 #"+ts+" #"+tm+" #맛집추천 #동네맛집 #점심맛집 #저녁맛집 #회식장소 #모임장소 #오늘뭐먹지 #술한잔 #안주맛집 #"+ta;}
+if(t==="blog"){return"["+area+" 맛집] "+menu+" 맛집 "+shop+" 방문 후기 — "+point+"\n\n안녕하세요. 오늘은 "+area+"에서 "+menu+"로 소문난 "+shop+"을 소개해 드릴게요.\n\n■ 위치와 분위기\n"+shop+"은 "+area+"에서 찾아가기 편한 곳에 있어요. 첫 방문이라도 어렵지 않게 들어오실 수 있고, 단골손님이 많은 만큼 편안한 분위기입니다.\n\n■ 대표 메뉴\n이곳의 대표 메뉴는 「"+menu+"」입니다. "+point+" 그래서인지 점심이든 저녁이든 찾는 손님이 꾸준합니다.\n\n■ 이런 분께 추천\n· "+area+" 근처에서 "+menu+"를 찾는 분\n· 친구·가족과 편하게 한 끼 하실 분\n· 회식·모임 장소를 찾는 분\n\n■ 총평\n"+area+"에서 "+menu+"가 생각날 때 다시 찾게 되는 곳, "+shop+"입니다. 방문 전 영업시간을 확인해 두시면 좋아요.\n\n※ 이 글은 매장 정보를 바탕으로 작성한 방문 후기 템플릿입니다.";}
+if(t==="reels"){return"[0~3초 · 후킹]\n자막: \""+area+"에서 "+menu+" 제대로 먹고 싶다면?\"\n대사: \"멈추세요! 오늘 소개할 곳은 "+area+"의 "+shop+"입니다.\"\n\n[3~20초 · 본론]\n대사: \"여기 대표 메뉴가 "+menu+"인데요, "+point+".\"\n자막: \"오늘의 추천 메뉴 → "+menu+"\"\n자막: \"핵심 한 줄 → "+point+"\"\n대사: \"한 입 먹으면 왜 사람들이 찾는지 바로 아실 거예요.\"\n\n[20~30초 · 마무리]\n대사: \""+area+"에서 "+menu+" 생각나면 저장해 두고 "+shop+"로 오세요!\"\n자막: \"📍 "+shop+" · "+area+" · 저장 & 팔로우\"";}
+var jm=(function(w){var c=w.charCodeAt(w.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?"은":"는";})(menu);return"[ 입간판 · POP 한 줄 카피 ]\n\n▶ 메인 (36~44pt)\n"+menu+jm+" 여기서! — "+shop+"\n\n▶ 서브 (20~24pt)\n"+point+" · "+area+"\n\n▶ 짧은 버전 (배너·전단지)\n오늘 뭐 먹지? "+shop+" "+menu+"\n\n▶ 단골 문자·배달앱 공지\n"+area+" "+shop+" 오늘의 추천은 "+menu+"입니다. "+point;}
+function refresh(){out.value=make(tab);var h=$("pkHead");if(h)h.textContent=tab==="insta"?"① 인스타그램 피드":tab==="blog"?"② 네이버 블로그 원고":tab==="reels"?"③ 30초 릴스 대본":"④ 입간판·POP 한 줄 카피";}
+var tabs=$("pkTabs")?$("pkTabs").querySelectorAll("[data-pktab]"):[];for(var i=0;i<tabs.length;i++)(function(b){b.addEventListener("click",function(){tab=b.getAttribute("data-pktab");for(var j=0;j<tabs.length;j++){tabs[j].classList.toggle("on",tabs[j]===b);tabs[j].setAttribute("aria-selected",tabs[j]===b?"true":"false");}
+refresh();});})(tabs[i]);var f=["pkShop","pkArea","pkMenu","pkPoint"];for(i=0;i<f.length;i++)if($(f[i]))$(f[i]).addEventListener("input",refresh);$("pkCopy").addEventListener("click",function(){refresh();copyText(out.value,"📋 복사했어요! 인스타·블로그·릴스에 붙여넣기만 하면 됩니다.");});refresh();})();(function(){var s1=$("smShort");if(!s1)return;var type="new";var DEF={new:"겨울 신메뉴 출시 — 오늘부터 판매 시작",off:"12월 31일(수) 휴무",ev:"연말 감사 이벤트 — 1만 원 이상 주문 시 음료 서비스",thanks:"한 해 동안 보내 주신 성원에 감사드립니다"};function build(){var shop=v("smShop")||"우리 가게",info=v("smInfo")||DEF[type],phone=v("smPhone");var sign=shop+(phone?" · "+phone:"");var s,l;if(type==="new"){s="["+shop+"] 새 메뉴 출시! "+info+"\n오늘부터 바로 드실 수 있어요.\n"+sign;l="안녕하세요, "+shop+"입니다.\n\n"+info+"\n\n직접 준비해 보니 반응이 좋아요. 찾아 주시면 정성껏 대접하겠습니다.\n\n예약·문의는 이 문자에 편하게 답장해 주세요.\n"+sign;}else if(type==="off"){s="["+shop+"] 휴무 안내 — "+info+" (이날은 쉽니다)\n"+sign;l="안녕하세요, "+shop+"입니다.\n\n"+info+"\n이날은 매장 정비를 위해 하루 쉽니다.\n\n오시기 전에 일정 꼭 확인해 주세요. 다음 방문 때 더 좋은 모습으로 뵙겠습니다.\n"+sign;}else if(type==="ev"){s="["+shop+"] "+info+" — 놓치지 마세요!";l="안녕하세요, "+shop+"입니다.\n\n"+info+"\n\n기간 내 방문해 주신 손님께 드리는 혜택이에요. 방문 시 말씀해 주시면 바로 챙겨 드립니다.\n\n예약·문의는 이 문자에 편하게 답장해 주세요.\n"+sign;}else{s="["+shop+"] "+info+" 새해에도 건강과 행복 가득하세요!";l="안녕하세요, "+shop+"입니다.\n\n"+info+"\n\n올 한 해 "+shop+"을 찾아 주신 덕분에 마음까지 따뜻한 한 해였습니다.\n남은 한 해도, 새해도 정성껏 대접하겠습니다.\n\n미리 새해 복 많이 받으세요.\n"+sign;}
+s1.value=s;$("smLong").value=l;var a=$("smSend");if(a){a.href="sms:?body="+encodeURIComponent(s);}}
+var btns=$("smTypes")?$("smTypes").querySelectorAll("[data-smtype]"):[];for(var i=0;i<btns.length;i++)(function(b){b.addEventListener("click",function(){type=b.getAttribute("data-smtype");for(var j=0;j<btns.length;j++){btns[j].classList.toggle("on",btns[j]===b);btns[j].setAttribute("aria-pressed",btns[j]===b?"true":"false");}
+var f=$("smInfo");if(f)f.placeholder="예: "+DEF[type];build();});})(btns[i]);var fs=["smShop","smInfo","smPhone"];for(i=0;i<fs.length;i++)if($(fs[i]))$(fs[i]).addEventListener("input",build);$("smCopyS").addEventListener("click",function(){build();copyText(s1.value,"📋 단문 문자를 복사했어요!");});$("smCopyL").addEventListener("click",function(){build();copyText($("smLong").value,"📋 장문 문자를 복사했어요!");});$("smSend").addEventListener("click",function(){build();});build();})();(function(){var listEl=$("lyList");if(!listEl)return;var KEY="dl_lounge_loyal_v1",arr=[];try{arr=JSON.parse(window.localStorage.getItem(KEY)||"[]");if(!Array.isArray(arr))arr=[];}catch(e){arr=[];}
+function save(){try{window.localStorage.setItem(KEY,JSON.stringify(arr));}catch(e){}}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function card(o){var c=el("div","ly-item"),top=el("div","ly-top");top.appendChild(el("b","ly-name",o.n));top.appendChild(el("span","ly-visit","방문 "+(o.v||1)+"회"));c.appendChild(top);if(o.p)c.appendChild(el("div","ly-meta","📞 "+o.p));if(o.m)c.appendChild(el("div","ly-meta","🍶 선호: "+o.m));if(o.memo)c.appendChild(el("div","ly-meta","📝 "+o.memo));var acts=el("div","ly-acts");var b1=el("button","ly-btn ly-plus","방문 +1");b1.type="button";b1.addEventListener("click",function(){o.v=(o.v||1)+1;o.ts=Date.now();save();render();toast("👍 "+o.n+"님 방문 "+o.v+"회째로 기록했어요!");});var b2=el("button","ly-btn ly-del","삭제");b2.type="button";var armed=false,t=null;b2.addEventListener("click",function(){if(!armed){armed=true;b2.textContent="한 번 더 누르면 삭제";b2.classList.add("armed");t=setTimeout(function(){armed=false;b2.textContent="삭제";b2.classList.remove("armed");},3000);return;}
+clearTimeout(t);arr=arr.filter(function(x){return x!==o;});save();render();toast("🗑️ "+o.n+"님 기록을 삭제했어요.");});acts.appendChild(b1);acts.appendChild(b2);c.appendChild(acts);return c;}
+function render(){var q=v("lySearch").toLowerCase();var shown=arr.filter(function(o){return!q||((o.n||"")+" "+(o.p||"")+" "+(o.m||"")+" "+(o.memo||"")).toLowerCase().indexOf(q)>=0;});$("lyCount").textContent="등록 "+arr.length+"명"+(q?" · 검색 "+shown.length+"명":"");listEl.innerHTML="";if(!shown.length){listEl.appendChild(el("div","ly-empty",arr.length?"검색 결과가 없어요.":"아직 등록한 단골손님이 없어요. 위에서 첫 손님을 등록해 보세요."));return;}
+shown.slice().sort(function(a,b){return(b.v||1)-(a.v||1)||(b.ts||0)-(a.ts||0);}).forEach(function(o){listEl.appendChild(card(o));});}
+$("lyAdd").addEventListener("click",function(){var n=v("lyName");if(!n){toast("고객 이름을 입력해 주세요.");$("lyName").focus();return;}
+if(!$("lyOk").checked){toast("고객 동의 체크가 필요해요. 동의받은 정보만 저장해 주세요.");$("lyOk").focus();return;}
+arr.push({n:n,p:v("lyPhone"),m:v("lyPref"),memo:v("lyMemo"),v:1,ts:Date.now()});save();$("lyName").value="";$("lyPhone").value="";$("lyPref").value="";$("lyMemo").value="";$("lyOk").checked=false;render();toast("✅ "+n+"님을 단골손님으로 등록했어요!");});$("lySearch").addEventListener("input",render);render();})();function lvQR(text){var bytes=(function(s){if(window.TextEncoder)return Array.prototype.slice.call(new TextEncoder().encode(s));var u=unescape(encodeURIComponent(s)),a=[];for(var i=0;i<u.length;i++)a.push(u.charCodeAt(i));return a;})(text);var ECCM=[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24];var BLKM=[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10];function rawMods(v){var r=(16*v+128)*v+64;if(v>=2){var na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36;}return r;}
+function dataBits(v){return(Math.floor(rawMods(v)/8)-ECCM[v]*BLKM[v])*8;}
+var v=0,t;for(t=1;t<=15;t++){if(4+(t<10?8:16)+bytes.length*8<=dataBits(t)){v=t;break;}}
+if(!v)return null;var bits=[];function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>i)&1);}
+put(4,4);put(bytes.length,v<10?8:16);for(var i=0;i<bytes.length;i++)put(bytes[i],8);var dbits=dataBits(v);for(i=0;i<4&&bits.length<dbits;i++)bits.push(0);while(bits.length%8)bits.push(0);var cw=[];for(i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b);}
+var pad=[0xEC,0x11],pi=0,ndata=dbits/8;while(cw.length<ndata)cw.push(pad[pi++%2]);var EXP=new Array(512),LOG=new Array(256),x=1;for(i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D;}
+for(i=255;i<512;i++)EXP[i]=EXP[i-255];function mul(a,b){return(a&&b)?EXP[LOG[a]+LOG[b]]:0;}
+var ec=ECCM[v],nb=BLKM[v];var div=new Array(ec);div[ec-1]=1;var root=1;for(i=0;i<ec;i++){for(j=0;j<ec;j++){div[j]=mul(div[j],root);if(j+1<ec)div[j]^=div[j+1];}
+root=mul(root,2);}
+function rem(data){var r=new Array(ec);for(var i=0;i<ec;i++)r[i]=0;for(var k=0;k<data.length;k++){var f=data[k]^r.shift();r.push(0);for(var q=0;q<ec;q++)r[q]^=mul(div[q],f);}
+return r;}
+var total=Math.floor(rawMods(v)/8),shortLen=Math.floor(total/nb),numLong=total%nb,shortData=shortLen-ec;var blocks=[],k=0;for(i=0;i<nb;i++){var dl=shortData+(i>=nb-numLong?1:0);blocks.push(cw.slice(k,k+dl));k+=dl;}
+var eccs=blocks.map(rem);var final=[];for(i=0;i<=shortData;i++)for(b=0;b<nb;b++)if(i<blocks[b].length)final.push(blocks[b][i]);for(i=0;i<ec;i++)for(b=0;b<nb;b++)final.push(eccs[b][i]);var n=17+4*v,M=[],F=[];for(var y=0;y<n;y++){M.push(new Array(n).fill(0));F.push(new Array(n).fill(0));}
+function setF(x,y,dark){if(x<0||y<0||x>=n||y>=n)return;M[y][x]=dark?1:0;F[y][x]=1;}
+for(i=0;i<n;i++){setF(6,i,i%2===0);setF(i,6,i%2===0);}
+function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy));setF(cx+dx,cy+dy,d!==2&&d!==4);}}
+finder(3,3);finder(n-4,3);finder(3,n-4);if(v>1){var na=Math.floor(v/7)+2,step=Math.floor((v*4+na*2+1)/(na*2-2))*2;var apos=[6],pos=n-7;for(i=0;i<na-1;i++){apos.splice(1,0,pos);pos-=step;}
+for(i=0;i<na;i++)for(j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(var dy2=-2;dy2<=2;dy2++)for(var dx2=-2;dx2<=2;dx2++)
+setF(apos[i]+dx2,apos[j]+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!==1);}}
+if(v>=7){var vr=v;for(i=0;i<12;i++)vr=(vr<<1)^((vr>>11)*0x1F25);var vbits=(v<<12)|vr;for(i=0;i<18;i++){var bit=(vbits>>i)&1,a=n-11+i%3,bb=Math.floor(i/3);setF(a,bb,bit);setF(bb,a,bit);}}
+function fmtVal(mask){var d=mask,r=d;for(var i=0;i<10;i++)r=(r<<1)^((r>>9)*0x537);return((d<<10)|r)^0x5412;}
+function writeFmt(G,fb){function gb(i){return(fb>>i)&1;}
+var i;for(i=0;i<6;i++)G[i][8]=gb(i);G[7][8]=gb(6);G[8][8]=gb(7);G[8][7]=gb(8);for(i=9;i<15;i++)G[8][14-i]=gb(i);for(i=0;i<8;i++)G[8][n-1-i]=gb(i);for(i=8;i<15;i++)G[n-15+i][8]=gb(i);G[n-8][8]=1;}
+for(i=0;i<6;i++)setF(8,i,0);setF(8,7,0);setF(8,8,0);setF(7,8,0);for(i=9;i<15;i++)setF(14-i,8,0);for(i=0;i<8;i++)setF(n-1-i,8,0);for(i=8;i<15;i++)setF(8,n-15+i,0);setF(8,n-8,1);var di=0,right=n-1;while(right>=1){if(right===6)right=5;for(var vert=0;vert<n;vert++){for(j=0;j<2;j++){var xx=right-j,upward=((right+1)&2)===0,yy=upward?n-1-vert:vert;if(!F[yy][xx]&&di<final.length*8){M[yy][xx]=(final[di>>3]>>(7-(di&7)))&1;di++;}}}
+right-=2;}
+function maskAt(m,x,y){switch(m){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return(x*y)%2+(x*y)%3===0;case 6:return((x*y)%2+(x*y)%3)%2===0;default:return(((x+y)%2)+(x*y)%3)%2===0;}}
+var P1=[1,0,1,1,1,0,1,0,0,0,0],P2=[0,0,0,0,1,0,1,1,1,0,1];function match(arr,idx,pat){for(var q=0;q<11;q++)if(arr[idx+q]!==pat[q])return false;return true;}
+function penalty(G){var p=0,i,j,run,c,col=[];for(i=0;i<n;i++){run=1;for(j=1;j<n;j++){if(G[i][j]===G[i][j-1]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}
+for(j=0;j<=n-11;j++)if(match(G[i],j,P1)||match(G[i],j,P2))p+=40;run=1;col=[];for(j=0;j<n;j++)col.push(G[j][i]);for(j=1;j<n;j++){if(col[j]===col[j-1]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}
+for(j=0;j<=n-11;j++)if(match(col,j,P1)||match(col,j,P2))p+=40;}
+for(i=0;i<n-1;i++)for(j=0;j<n-1;j++){c=G[i][j];if(c===G[i][j+1]&&c===G[i+1][j]&&c===G[i+1][j+1])p+=3;}
+var dark=0;for(i=0;i<n;i++)for(j=0;j<n;j++)dark+=G[i][j];p+=Math.floor(Math.abs(dark*100/(n*n)-50)/5)*10;return p;}
+var best=null,bestP=1e9,m,y2,x2;for(m=0;m<8;m++){var G=[];for(y2=0;y2<n;y2++)G.push(M[y2].slice());for(y2=0;y2<n;y2++)for(x2=0;x2<n;x2++)if(!F[y2][x2]&&maskAt(m,x2,y2))G[y2][x2]^=1;writeFmt(G,fmtVal(m));var pn=penalty(G);if(pn<bestP){bestP=pn;best=G;}}
+return{n:n,m:best,ver:v};}
+(function(){var cv=$("qrCv");if(!cv||!cv.getContext)return;var ctx=cv.getContext("2d"),W=cv.width,H=cv.height;var FF="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif";function font(s,w){ctx.font=w+" "+s+"px "+FF;}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+var lastText="";function draw(){var shop=v("qrShop")||"우리 가게",url=v("qrUrl"),msg=v("qrMsg")||"고객 만족도 조사 — 소중한 의견을 들려주세요";var payload=url||(shop+" "+msg);var q=null,txt=payload;while(txt.length&&!q){q=lvQR(txt);if(!q)txt=txt.slice(0,Math.max(1,Math.floor(txt.length*0.9)));}
+lastText=q?txt:"";var info=$("qrInfo");if(info)info.textContent=q?("QR에 담기는 내용: "+txt+" · 버전 "+q.ver+" · 오프라인 생성"):"내용이 너무 길어 QR을 만들 수 없어요. 주소나 문구를 줄여 주세요.";ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,W,H);ctx.fillStyle="#1E3A8A";rr(0,0,W,238,0);ctx.fill();ctx.fillStyle="#F97316";ctx.fillRect(0,238,W,12);ctx.textAlign="center";ctx.textBaseline="alphabetic";font(56,900);ctx.fillStyle="#FFFFFF";ctx.fillText("고객 만족도 조사",W/2,108,780);font(38,800);ctx.fillStyle="#DBEAFE";ctx.fillText(shop,W/2,178,760);if(!q){font(36,800);ctx.fillStyle="#1E3A8A";ctx.fillText("QR을 만들 수 없어요",W/2,600);ctx.textAlign="left";return;}
+var box=620,mod=Math.floor(box/(q.n+8)),px=mod*(q.n+8);var ox=Math.round((W-px)/2),oy=330;ctx.fillStyle="#FFFFFF";ctx.strokeStyle="#E2E8F0";ctx.lineWidth=4;rr(ox-18,oy-18,px+36,px+36,28);ctx.fill();ctx.stroke();ctx.fillStyle="#0F172A";var off=Math.round((px-mod*q.n)/2);for(var y=0;y<q.n;y++)for(var x=0;x<q.n;x++)if(q.m[y][x])ctx.fillRect(ox+off+x*mod,oy+off+y*mod,mod,mod);ctx.textAlign="center";ctx.textBaseline="alphabetic";font(40,900);ctx.fillStyle="#1E3A8A";ctx.fillText("📷 카메라로 스캔해 주세요",W/2,oy+px+96,800);font(31,700);ctx.fillStyle="#475569";var cap=url||msg;var one=cap.length>30?cap.slice(0,29)+"…":cap;ctx.fillText(one,W/2,oy+px+154,800);font(26,700);ctx.fillStyle="#94A3B8";ctx.fillText("소중한 의견을 들려주시면 매장 운영에 큰 도움이 됩니다",W/2,1146,820);ctx.textAlign="left";}
+function bind(el){if(el)el.addEventListener("input",draw);}
+bind($("qrShop"));bind($("qrUrl"));bind($("qrMsg"));$("qrSave").addEventListener("click",function(){draw();dlCanvas(cv,"고객만족도조사_QR_"+(v("qrShop")||"가게").replace(/\s+/g,"")+".png");toast("📱 QR 이미지(PNG)를 저장했어요!");});draw();})();(function(){var kpi=$("mcKpi");if(!kpi)return;var KINDS=[{k:"고기",n:"🥩 삼겹살·고기",picks:[["소주",["참이슬","처음처럼","진로","한라산"]],["맥주",["테라","카스","하이트","켈리"]],["위스키",["글렌로티스","글렌피딕","제임슨"]]]},{k:"회",n:"🐟 회·해산물",picks:[["사케",["준마이","긴조","혼죠조"]],["소주",["참이슬","처음처럼","진로"]],["전통주 한국술",["청주","약주","문배"]]]},{k:"양꼬치",n:"🍢 양꼬치·튀김",picks:[["맥주",["하얼빈","타이거","테라","카스"]],["중국술 고량주",["연태","북경","홍성"]],["소주",["참이슬","처음처럼","진로"]]]},{k:"치킨",n:"🍗 치킨",picks:[["맥주",["테라","카스","하이트","켈리"]],["탄산주 하이볼",["톡소다","부라더","하이볼"]],["소주",["참이슬","처음처럼","진로"]]]},{k:"한식",n:"🍲 한식·탕",picks:[["전통주 한국술",["막걸리","청주","약주","문경"]],["소주",["참이슬","처음처럼","진로"]],["맥주",["테라","카스","하이트"]]]},{k:"안주없음",n:"🍸 안주 없음",picks:[["탄산주 하이볼",["톡소다","부라더","하이볼"]],["와인",["스파클링","모스카토","프로세코"]],["맥주",["기네스","호가든","코로나"]]]}];var DATA=window.LINEUP_DATA||{cats:[],total:0},ALL=[];(DATA.cats||[]).forEach(function(c){(c.items||[]).forEach(function(it){ALL.push({cat:c.name,icon:c.icon,it:it});});});var kindIdx=0,selIdx=-1,selList=[];function pick(catName,kws){var cat=null,i;for(i=0;i<DATA.cats.length;i++)if(DATA.cats[i].name===catName)cat=DATA.cats[i];if(!cat)return null;for(var k=0;k<kws.length;k++)for(i=0;i<cat.items.length;i++)if(String(cat.items[i].n).indexOf(kws[k])>=0)return{cat:cat.name,icon:cat.icon,it:cat.items[i]};return{cat:cat.name,icon:cat.icon,it:cat.items[0]};}
+function calc(){var name=v("mcName")||"대표 메뉴",cost=Math.max(0,num("mcCost")),pack=Math.max(0,num("mcPack")),rate=Math.max(1,Math.min(90,num("mcRate")||30)),price=Math.max(0,num("mcPrice"));var cogs=cost+pack;var sug=cogs>0?Math.ceil(cogs/(rate/100)/100)*100:0;var useP=price>0?price:sug;var rateShow=useP>0?(cogs/useP*100):0;var margin=useP>0?useP-cogs:0;kpi.innerHTML='<div class="lv-kpi-t"><span>1개당 원가</span><b>'+(cogs>0?fmt(cogs)+"원":"-")+'</b><small>식재료 '+fmt(cost)+' + 부자재 '+fmt(pack)+'</small></div>'+'<div class="lv-kpi-t lv-kpi-main"><span>권장 판매가</span><b>'+(sug>0?fmt(sug)+"원":"-")+'</b><small>목표 원가율 '+rate+'% 기준</small></div>'+'<div class="lv-kpi-t"><span>1개당 마진</span><b>'+(useP>0?fmt(margin)+"원":"-")+'</b><small>'+(price>0?"현재 판매가 "+fmt(price)+"원 기준":"권장 판매가 기준")+'</small></div>'+'<div class="lv-kpi-t"><span>'+(price>0?"실제 원가율":"권장가 원가율")+'</span><b>'+(useP>0?rateShow.toFixed(1)+"%":"-")+'</b><small>'+(cogs>0?(rateShow<=rate+2?"✅ 목표 원가율에 맞아요":"⚠ 목표 "+rate+"%보다 높아요"):"식재료비를 입력해 주세요")+'</small></div>';return{cogs:cogs,sug:sug,rate:rate,name:name};}
+function fillSelect(filter){var sel=$("mcSel"),q=(filter||"").toLowerCase(),html="",cnt=0,i,j,cat,grp;selList=[];for(i=0;i<DATA.cats.length;i++){cat=DATA.cats[i];grp="";for(j=0;j<cat.items.length;j++){var it=cat.items[j],hay=(cat.name+" "+it.n+" "+(it.s||"")).toLowerCase();if(q&&hay.indexOf(q)<0)continue;grp+='<option value="'+selList.length+'">'+esc(it.n)+(it.v?" · "+esc(it.v):"")+(it.a?" ("+esc(it.a)+"도)":"")+'</option>';selList.push({cat:cat.name,icon:cat.icon,it:it});cnt++;}
+if(grp)html+='<optgroup label="'+esc(cat.icon+" "+cat.name)+'">'+grp+'</optgroup>';}
+sel.innerHTML=html||'<option value="">검색 결과 없음</option>';$("mcCnt").textContent=cnt+" / "+ALL.length+"품목";if(cnt){sel.value="0";selIdx=0;}else selIdx=-1;paintSet();}
+function paintRec(){var kd=KINDS[kindIdx],html="",i;for(i=0;i<kd.picks.length;i++){var pk=pick(kd.picks[i][0],kd.picks[i][1]);if(!pk)continue;html+='<button type="button" class="lv-rec" data-rec="'+esc(pk.cat+"|"+pk.it.n)+'"><span class="lv-rec-cat">'+esc(pk.icon+" "+pk.cat)+'</span><b>'+esc(pk.it.n)+'</b><small>'+esc(pk.it.v||"")+(pk.it.a?" · "+esc(pk.it.a)+"도":"")+' · 탭해서 세트에 넣기</small></button>';}
+$("mcRec").innerHTML=html;var rb=$("mcRec").querySelectorAll("[data-rec]");for(i=0;i<rb.length;i++)(function(b){b.addEventListener("click",function(){var key=b.getAttribute("data-rec"),name=key.split("|")[1],q=$("mcSearch");q.value=name;fillSelect(name);});})(rb[i]);}
+function paintSet(){var c=calc(),liq=selIdx>=0&&selList[selIdx]?selList[selIdx]:null;var kd=KINDS[kindIdx],shop=v("mcShop")||"우리 가게";var menuName=v("mcName")||kd.k.replace("없음","")||"대표 메뉴";var liqCost=Math.max(0,num("mcLiqCost")),setPrice=Math.max(0,num("mcSetPrice"));var setCost=c.cogs+liqCost;var rec=(setCost>0&&c.rate>0)?Math.ceil(setCost/(c.rate/100)/100)*100:0;var price=setPrice>0?setPrice:rec;var margin=price>0?price-setCost:0;var rateShow=price>0?setCost/price*100:0;var ln=liq?liq.it.n:"주류를 골라 주세요";var liqMeta=liq?(liq.icon+" "+liq.cat+" · "+(liq.it.v||"")+(liq.it.a?" · "+liq.it.a+"도":"")+" · 품목 "+liq.it.no+"번"):"위 추천 조합을 누르거나 검색해서 골라 보세요";var liqDesc=liq&&liq.it.d?liq.it.d:"";$("mcSetOut").innerHTML='<div class="lv-set-head"><span class="lv-set-kind">'+esc(kd.n)+'</span><b class="lv-set-name">'+esc(kd.n.replace(/^\S+\s/,""))+' + 「'+esc(ln)+'」 세트</b></div>'+'<ul class="lv-set-list">'+'<li><b>구성</b> '+esc(c.name)+' 1인분 + '+esc(ln)+(liq&&liq.it.v?" ("+esc(liq.it.v)+")":"")+' + 곁들임 1가지</li>'+'<li><b>주류</b> '+esc(liqMeta)+(liqDesc?'<br><span class="lv-set-desc">'+esc(liqDesc)+'</span>':"")+'</li>'+'<li><b>세트 원가</b> '+(setCost>0?fmt(setCost)+"원 (메뉴 "+fmt(c.cogs)+(liqCost>0?" + 주류 매입 "+fmt(liqCost):" · 주류 매입 원가 미입력")+")":"메뉴 원가를 먼저 입력해 주세요")+'</li>'+'<li><b>추천 판매가</b> '+(rec>0?fmt(rec)+"원":"-")+(setPrice>0?' · 입력한 세트가 '+fmt(setPrice)+"원":"")+'</li>'+'<li><b>추천 마진</b> '+(price>0?fmt(margin)+"원 ("+rateShow.toFixed(1)+"% 원가율)":"-")+(liqCost===0?'<br><span class="lv-set-desc">주류 매입 원가를 넣으면 마진이 더 정확해져요.</span>':"")+'</li>'+'</ul>'+'<div class="lv-pop"><span>POP 한 줄 문구</span><b>'+esc(menuName)+'엔 「'+esc(ln)+'」! — '+esc(shop)+'</b>'+'<small>'+(price>0?"오늘의 세트: "+esc(liq?kd.n.replace(/^\S+\s/,""):menuName)+" + "+esc(ln)+" → "+fmt(price)+"원":"세트 판매가를 입력하면 한 줄 문구에 가격이 들어가요")+'</small></div>';var pop=menuName+"엔 「"+ln+"」! — "+shop+(price>0?"\n오늘의 세트: "+kd.n.replace(/^\S+\s/,"")+" + "+ln+" → "+fmt(price)+"원":"");$("mcPopCopy").onclick=function(){copyText(pop,"📋 POP 한 줄 문구를 복사했어요!");};}
+var kb=$("mcKinds")?$("mcKinds").querySelectorAll("[data-kind]"):[];for(var i=0;i<kb.length;i++)(function(b){b.addEventListener("click",function(){kindIdx=parseInt(b.getAttribute("data-kind"),10)||0;for(var j=0;j<kb.length;j++){kb[j].classList.toggle("on",kb[j]===b);kb[j].setAttribute("aria-pressed",kb[j]===b?"true":"false");}
+paintRec();calc();paintSet();});})(kb[i]);var flds=["mcName","mcCost","mcPack","mcRate","mcPrice","mcShop","mcSetPrice","mcLiqCost"];for(i=0;i<flds.length;i++)if($(flds[i]))$(flds[i]).addEventListener("input",function(){calc();paintSet();});var st=null;$("mcSearch").addEventListener("input",function(){if(st)clearTimeout(st);st=setTimeout(function(){fillSelect(v("mcSearch"));},180);});$("mcSel").addEventListener("change",function(){selIdx=parseInt($("mcSel").value,10);if(isNaN(selIdx))selIdx=-1;paintSet();});fillSelect("");paintRec();calc();paintSet();})();(function(){var btn=$("truckPosterBtn"),img=btn?btn.querySelector("img"):null;if(!btn||!img)return;var fb=$("truckFb"),badge=btn.querySelector(".db-truck-badge");var ACCOUNT="경남은행 671-35-0000770 (예금주 동림주류)";var busy=false,inApp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|DaumApps|Line\//i.test(navigator.userAgent||"");function showFb(msg){if(fb)fb.hidden=false;if(badge)badge.textContent="📌 길게 눌러 저장";toast(msg||"📌 이미지를 길게 눌러 '이미지 저장'을 눌러 주세요!");}
+function extOf(u){var m=/\.(jpe?g|png|webp)(?:[?#]|$)/i.exec(u||"");return m?"."+m[1].toLowerCase():".jpg";}
+function save(){if(busy)return;if(inApp){showFb("📌 이 앱에서는 이미지를 길게 눌러 저장하거나, 아래 '계좌번호 복사'를 눌러 주세요!");return;}
+busy=true;var src=img.currentSrc||img.src,name="동림주류_계좌안내"+extOf(src);function finish(blob){busy=false;if(!blob){showFb();return;}
+try{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){try{a.remove();URL.revokeObjectURL(u);}catch(e){}},1500);toast("📥 동림주류 계좌 포스터를 저장했어요!");}catch(e){showFb();}}
+try{if(/^data:/i.test(src)){var p=src.split(","),bin=atob(p[1]),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);finish(new Blob([u8],{type:p[0].slice(5).split(";")[0]||"image/jpeg"}));}else if(window.fetch){fetch(src,{mode:"cors"}).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(finish,function(){finish(null);});}else finish(null);}catch(e2){finish(null);}}
+btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListener("click",function(e){e.stopPropagation();copyText(ACCOUNT,"📋 계좌번호를 복사했어요! "+ACCOUNT);});})();})();
+  </script>
+  <script>
   /* 📢 공지사항 전용 창(v=104) — 홈 #noticeBoardSlot의 공지 카드를 그대로 복제해 세로 목록으로 보여준다.
      공지는 홈 #noticeBoardSlot 한 곳에만 추가하면 이 창에도 똑같이 자동 반영된다(날짜 배지 없음 — v=110 날짜 삭제). */
   (function () {
@@ -10744,7 +11115,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 113; /* (v=113) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 114; /* (v=114) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
@@ -10872,7 +11243,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         closeDrawer();
       });
 
-      /* 3탭 전환 (동림주류 / 매출 성장 가이드 / 전용 혜택몰) — v=107 · v=109 탭2 문구 교체 */
+      /* 3탭 전환 (동림주류 / 매출 성장 가이드 / 서비스 및 지출 절감) — v=107 · v=109 탭2 문구 교체 · v=114 탭3 이름 교체 */
       var tabBtns = drawer.querySelectorAll("[data-dbtab]");
       var panels = drawer.querySelectorAll("[data-dbpanel]");
       function selectTab(k) {
