@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=106" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=107" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=106" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=107" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -657,7 +657,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    /* 2026-12-22: '만화로 보는 1분 최신 장사 뉴스' — 좁은 화면에서 잘리지 않게 두 줄 허용 */
+    /* 2026-12-22: (v=107 문구 교체) 만화로 보는 업계 뉴스 트렌드 — 좁은 화면에서 잘리지 않게 두 줄 허용 */
     #view-archive .view-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; word-break: keep-all; }
     .view-body { max-width: 960px; margin: 0 auto; padding: 18px 16px 70px; }
     .view-wrap { padding-top: 16px; }
@@ -2170,8 +2170,8 @@
     .db-dw-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; display: block; }
     .db-dw-name { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 900; letter-spacing: -0.035em; color: #111827; }
     .db-dw-name svg { width: 20px; height: 20px; color: #6B7280; display: block; }
-    .db-dw-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 0 8px; border-bottom: 1px solid #E5E7EB; }
-    .db-dw-tab { position: relative; min-height: 50px; padding: 0 4px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: #9CA3AF; cursor: pointer; }
+    .db-dw-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 8px; border-bottom: 1px solid #E5E7EB; } /* v=107: 3탭(동림주류·사장님 플랫폼·전용 혜택몰) */
+    .db-dw-tab { position: relative; min-width: 0; min-height: 50px; padding: 0 2px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.035em; color: #9CA3AF; white-space: nowrap; cursor: pointer; }
     .db-dw-tab.on { color: #111827; font-weight: 900; }
     .db-dw-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: #111827; }
     .db-dw-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 16px 8px 12px; } /* v=104: 퀵 아이콘 4개(공지사항 삭제) */
@@ -2218,6 +2218,8 @@
 
     /* 좁은 화면(360px대)에서도 제목·이름이 잘리지 않게 */
     @media (max-width: 380px) {
+      .db-dw-tabs { padding: 0 4px; } /* v=107: 360px에서도 3탭 한 줄 */
+      .db-dw-tab { font-size: 15.5px; letter-spacing: -0.045em; }
       .db-top { padding-left: 10px; padding-right: 8px; }
       .db-brand { gap: 8px; }
       .db-brand-ava { width: 36px; height: 36px; border-radius: 11px; }
@@ -2278,7 +2280,7 @@
     /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=99 — 메인 중복 정리 · ≡ '전체 보기' 라벨
        · 홈에서 ≡ 전체 메뉴와 겹치는 📍 지역 새 소식 타일·5번째 배너·소개 이벤트 배너 제거
-       · 🎁 거래처 전용 혜택몰 → 와이드 1열 카드
+       · 🎁 매출·지출 건강검진 → 와이드 1열 카드
        · 헤더 ≡ 버튼: 아이콘 + '전체 보기' 굵은 라벨 (알약형 미니 버튼)
        ═══════════════════════════════════════════════════════════════ */
     .db-top-acts { gap: 2px; }
@@ -2288,7 +2290,7 @@
     .db-burger-ic svg { display: block; width: 23px; height: 23px; }
     .db-burger-tx { display: block; font-size: 11px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.15; color: var(--dz-blue); white-space: nowrap; }
 
-    /* 🎁 거래처 전용 혜택몰 — 와이드 1열 카드 */
+    /* 🎁 매출·지출 건강검진 — 와이드 1열 카드 */
     .db-bento-one { grid-template-columns: minmax(0, 1fr); }
     .db-tile-wide { flex-direction: row; align-items: center; gap: 12px; min-height: 88px; padding: 13px 14px; }
     .db-tile-wide-fig { flex: none; display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 17px; background: linear-gradient(145deg, #FFF7ED 0%, #FFE6C7 100%); font-size: 30px; line-height: 1; }
@@ -2501,7 +2503,7 @@
           </button>
           <button type="button" class="db-slide db-sl4" data-open="benefit-mall">
             <span class="db-slide-k">거래처 사장님께 드리는</span>
-            <span class="db-slide-t"><em>거래처 전용 혜택몰</em><br />AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</span>
+            <span class="db-slide-t"><em>매출·지출 건강검진</em><br />AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</span>
             <span class="db-slide-cta">혜택몰 바로가기 →</span>
             <span class="db-slide-art" aria-hidden="true">🎁</span>
           </button>
@@ -2597,6 +2599,7 @@
       <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
         <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
         <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">사장님 플랫폼</button>
+        <button type="button" class="db-dw-tab" role="tab" id="dbTabBenefit" aria-selected="false" aria-controls="dbPanelBenefit" data-dbtab="benefit">전용 혜택몰</button>
       </div>
 
       <div class="db-dw-body">
@@ -2649,20 +2652,12 @@
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매출 업그레이드 노트</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="sales-upgrade"><span class="db-acc-t">📈 매출 업그레이드 노트 전체<small>가게 매출 올리는 비법 7가지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 1분 최신 장사 뉴스<small>실전 가이드</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 업계 뉴스 트렌드<small>실전 가이드</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="growth-mind"><span class="db-acc-t">🚀 잘 되는 가게들의 비법<small>성장 인사이트</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="mz-strategy"><span class="db-acc-t">🎯 요즘 젊은 손님 잡는 법<small>MZ 영업 전략</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="commercial-area"><span class="db-acc-t">📍 우리 동네 상권 분석</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="local-news"><span class="db-acc-t">📍 경남·부산 지역 새 소식</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <a class="db-acc-item" href="#franchise"><span class="db-acc-t">🏪 검증된 프랜차이즈 업종 변경</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
-            </div>
-          </section>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>AI 홍보물 제작소</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">① 홍보 자가진단<small>무료 홍보 점수 · 부족한 점 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="reply"><span class="db-acc-t">② 리뷰 답글<small>손님 리뷰에 바로 붙여넣는 답글</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="placephoto"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
           <section class="db-acc open" id="dbAccTools">
@@ -2671,13 +2666,26 @@
               <button type="button" class="db-acc-item" data-open="place-rank"><span class="db-acc-t">🔍 내 매장 순위 확인<small>실시간 · 네이버 모바일 순위</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
+          <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
+        </div>
+
+        <!-- 탭 3: 전용 혜택몰 (v=107) — 탭 이름은 '전용 혜택몰', 아코디언 제목은 '매출·지출 건강검진' -->
+        <div class="db-dw-panel" id="dbPanelBenefit" role="tabpanel" aria-labelledby="dbTabBenefit" data-dbpanel="benefit" hidden>
           <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>거래처 전용 혜택몰</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>매출·지출 건강검진</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 매출·지출 건강검진 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <a class="db-acc-item db-acc-ext" href="https://www.loneat.kr/free-trial?src=expo2611"><span class="db-acc-t">🤖 AI에 물으면 우리 가게도 나올까요?<small>AI 검색 노출 점검 · 무료 진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
               <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>AI 홍보물 제작소</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">① 홍보 자가진단<small>무료 홍보 점수 · 부족한 점 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="reply"><span class="db-acc-t">② 리뷰 답글<small>손님 리뷰에 바로 붙여넣는 답글</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="placephoto"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
           <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
@@ -2720,11 +2728,11 @@
   <section class="view-window" id="view-archive" data-view="archive" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">📖 만화로 보는 <span style="white-space:nowrap;">1분 최신 장사 뉴스</span></span>
+      <span class="view-title">📖 만화로 보는 업계 뉴스 트렌드</span>
     </div>
     <main class="wrap view-wrap" id="archive">
       <div class="view-head">
-        <h2>📖 만화로 보는 1분 최신 장사 뉴스</h2>
+        <h2>📖 만화로 보는 업계 뉴스 트렌드</h2>
         <p>기사 핵심만 2장 만화로 가볍게 넘겨보는 현장 소식. 매장의 주류 소비를 늘리는 검증된 국내 기사·데이터를 모았습니다.</p>
       </div>
       <section class="controls">
@@ -4267,11 +4275,11 @@
   <section class="view-window" id="view-benefit-mall" data-view="benefit-mall" hidden aria-hidden="true">
     <div class="view-bar">
       <button type="button" class="view-back" data-home>← 홈으로</button>
-      <span class="view-title">🎁 거래처 무료 혜택 · 지원받기</span>
+      <span class="view-title">🩺 매출·지출 건강검진</span>
     </div>
     <div class="view-body tool-body">
       <div class="tool-head">
-        <h2>🎁 거래처 무료 혜택 · 지원받기</h2>
+        <h2>🩺 매출·지출 건강검진</h2>
         <p>동림주류 거래처 사장님께 드리는 핵심 혜택을 한곳에 모았습니다. 받고 싶은 혜택을 눌러 고르고 문자로 신청해 주세요.</p>
       </div>
 
@@ -4384,7 +4392,7 @@
         <p>매출을 올리는 7가지 메뉴를 한곳에 모았습니다. 보고 싶은 항목을 눌러 바로 확인해 보세요.</p>
       </div>
       <div class="hero-tiles upg-tiles" role="navigation" aria-label="가게 매출 올리는 비법 메뉴">
-        <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 1분 최신 장사 뉴스">📖 만화로 보는 1분 최신 장사 뉴스</button>
+        <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 업계 뉴스 트렌드">📖 만화로 보는 업계 뉴스 트렌드</button>
         <button type="button" class="home-tile tile-local" data-open="local-news" aria-label="📍 경남·부산 지역 새 소식"><span class="tile-line">📍 경남 · 부산</span><span class="tile-line">지역 새 소식</span></button>
         <button type="button" class="home-tile tile-growth" data-open="growth-mind" aria-label="🚀 잘 되는 가게들의 비법"><span class="tile-line">🚀 잘 되는</span><span class="tile-line">가게들의 비법</span></button>
         <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 요즘 젊은 손님 잡는 법"><span class="tile-line">🎯 요즘 젊은</span><span class="tile-line">손님 잡는 법</span></button>
@@ -4657,7 +4665,7 @@
         <li><button type="button" class="db-sheet-item" data-open="liquor-lineup"><span><b>📚 동림주류 주류 라인업</b><small>15개 주종 · 562품목 사진으로 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="sales-upgrade"><span><b>📈 매출 업그레이드 노트</b><small>만화 가이드 · 성장 인사이트 · 상권 · 지역 소식</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="ai-promo"><span><b>📢 AI 홍보물 제작소</b><small>① 홍보 자가진단 ② 리뷰 답글 ③ 플레이스 사진 디자인</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
-        <li><button type="button" class="db-sheet-item" data-open="benefit-mall"><span><b>🎁 거래처 전용 혜택몰</b><small>AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-open="benefit-mall"><span><b>🎁 매출·지출 건강검진</b><small>AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-db-drawer="#dbAccTools"><span><b>🛠️ 매장 운영 실전 도구함</b><small>내 매장 순위 확인</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="namecard-share"><span><b>🤝 주변 사장님 소개 이벤트</b><small>감사 주류 선물 · 「장사는 설계다」 도서 추첨</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
       </ul>
@@ -8058,7 +8066,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           /* (v=102) 전체 보기(또는 다른 창)에서 들어왔으면 '← 뒤로 가기' — 한 단계 뒤로 */
           var fromDrawer = !!(st && st.view === key && st.dw);
           var fromView = !!(st && st.view === key && st.from);
-          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : ((fromDrawer || fromView) ? "← 뒤로 가기" : "← 홈으로")));
+          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 매출·지출 건강검진으로" : ((fromDrawer || fromView) ? "← 뒤로 가기" : "← 홈으로")));
+          /* (v=107) 기록이 지워져 돌아온 경우: 전체 보기에서 연 창이면 세션 표로 확인해 '← 뒤로 가기'를 유지 */
+          if (!(st && st.view === key) && back.textContent === "← 홈으로" && typeof window.__loungeViewFromDrawer === "function" && window.__loungeViewFromDrawer(key)) back.textContent = "← 뒤로 가기";
         }
         /* (v=104) CO2 영상 창은 열 때 임베드를 붙여 불러온다 — 첫 화면 로딩을 무겁게 하지 않게 */
         if (key === "co2-video") {
@@ -8087,6 +8097,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (location.hash && hs && hs.view) {
         try { history.back(); return; } catch (e) {}
       }
+      /* (v=107) 기록이 지워졌지만 전체 보기에서 연 창이면 한 단계 뒤로 — #drawer= 해시가 전체 보기를 되살린다 */
+      if (location.hash && typeof window.__loungeViewFromDrawer === "function" && window.__loungeViewFromDrawer(current)) { try { history.back(); return; } catch (e4) {} }
       if (location.hash) {
         try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {}
       }
@@ -8100,7 +8112,12 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       try { st = history.state; } catch (e) {}
       /* (v=106) 외부 링크에서 돌아온 전체 보기 해시(#drawer=탭&sy=스크롤)는 드로어 스크립트가 복원한다 */
       if (/^#drawer=/.test(location.hash || "")) {
-        if (typeof window.__loungeRestoreExtBack === "function") window.__loungeRestoreExtBack();
+        var hRestored = (typeof window.__loungeRestoreExtBack === "function") ? window.__loungeRestoreExtBack() : false;
+        /* (v=107) 창이 열린 채 뒤로 와서 전체 보기 해시로 복원된 경우 창을 닫는다 */
+        if (hRestored) {
+          if (window.__dbCloseSheetSilently) window.__dbCloseSheetSilently();
+          show(null);
+        }
         return;
       }
       if (location.hash === "#franchise") {
@@ -8143,6 +8160,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         show(null);
         if (window.__dbCloseDrawerSilently) window.__dbCloseDrawerSilently();
         if (window.__dbCloseSheetSilently) window.__dbCloseSheetSilently();
+        /* (v=107) 기록이 모두 지워진 휴대폰 뒤로 가기: 전체 보기에서 연 창이었다면 홈 대신 그 전체 보기 탭·스크롤로 되돌린다 */
+        if (popNav) {
+          if (typeof window.__loungeBackToDrawer === "function" && window.__loungeBackToDrawer()) return;
+          if (typeof window.__loungeClearStack === "function") window.__loungeClearStack();
+        }
       }
       if (!v && !(st && (st.layer === "drawer" || st.layer === "sheet")) && pendingHomeJump) {
         var jump = pendingHomeJump; pendingHomeJump = null;
@@ -8206,7 +8228,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             }
           }
           var openKey = btn.getAttribute("data-open");
+          /* (v=107) 전체 보기에서 연 창: 돌아올 전체 보기 탭·스크롤을 지금 기록의 URL 해시(#drawer=탭&sy=스크롤)에 새긴다 */
+          if (ctxIn && ctxIn.tab && typeof window.__loungeStampDrawerEntry === "function") { try { window.__loungeStampDrawerEntry(ctxIn.tab, ctxIn.scroll); } catch (e9) {} }
           openView(openKey, ctxIn);
+          if (ctxIn && ctxIn.tab && typeof window.__loungeRememberView === "function") { try { window.__loungeRememberView(openKey, ctxIn); } catch (e8) {} }
           /* (v=104) 공지사항 전용 창을 열면 읽음 처리 — 종의 오렌지 점이 사라진다 */
           if (openKey === "notices" && typeof window.__loungeMarkNoticeRead === "function") window.__loungeMarkNoticeRead();
           var sub = btn.getAttribute("data-ai-tab");
@@ -8239,8 +8264,9 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     window.__loungeSync = sync;
     window.__loungeSetHomeJump = function (j) { pendingHomeJump = j; };
     window.__loungeSetDrawerScroll = function (sel) { pendingDrawerScroll = sel; };
-    window.addEventListener("hashchange", sync);
-    window.addEventListener("popstate", sync);
+    var popNav = false; /* (v=107) popstate(뒤로 가기)로 sync가 불리는 중인지 */
+    window.addEventListener("hashchange", function () { sync(); });
+    window.addEventListener("popstate", function () { popNav = true; try { sync(); } finally { popNav = false; } });
     sync();
   })();
   </script>
@@ -9206,13 +9232,13 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     updatePromoScore();
 
     /* ══════════════════════════════════════════════════════════
-       ⑦ 🎁 거래처 전용 혜택몰
+       ⑦ 🎁 매출·지출 건강검진
        ══════════════════════════════════════════════════════════ */
     var bnChips = document.querySelectorAll("#bnChips .bn-item");
     var bnFields = ["bnShop", "bnArea", "bnPhone", "bnMemo"];
     function bnBody() {
       var items = selectedReqs(bnChips);
-      var lines = ["[동림주류 거래처 전용 혜택몰 신청]"];
+      var lines = ["[동림주류 매출·지출 건강검진 신청]"];
       if (items.length) lines.push("• 신청 혜택 : " + items.join(", "));
       lines.push("• 가게 상호 : " + val("bnShop"));
       lines.push("• 지역 : " + val("bnArea"));
@@ -10440,6 +10466,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
       closeDrawerSilently();
       closeSheetSilently();
+      clearDwStack(); /* v=107 */
       doJumpScroll(sel, flash);
     }
 
@@ -10467,6 +10494,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     function openDrawer(scrollSel, fromHistory) {
       if (!drawer) return;
       showDrawer();
+      if (!fromHistory) saveDwStack({ ts: Date.now(), layer: "drawer", tab: extTabKey(dwCtx.tab), scroll: 0 }); /* v=107 */
       if (!fromHistory) {
         drawer.scrollTop = 0;
         if (!isDrawerState()) {
@@ -10504,6 +10532,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (!drawer || drawer.hidden) return;
       /* (v=103) 전체 보기 기록이 있으면 한 단계 뒤로(popstate가 닫는다). 우리가 쌓지 않은 기록이면 조용히 닫는다 */
       if (isDrawerState()) {
+        clearDwStack(); /* v=107: 사용자가 전체 보기를 닫았다(창을 열며 닫히는 경우는 제외) */
         if (dwPushed) { try { history.back(); return; } catch (e) {} }
         try { history.replaceState(null, "", location.href); } catch (e2) {}
       }
@@ -10563,7 +10592,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         if (t.tagName === "A" && /^https?:/i.test(t.getAttribute("href") || "")) {
           syncDrawerState();
           /* (v=106) URL 해시에 지금 탭·스크롤을 남긴다 — 실기 휴대폰에서 history.state·저장소가 비워져도 해시로 복원 */
-          var xTab = dwCtx.tab === "platform" ? "platform" : "liquor";
+          var xTab = extTabKey(dwCtx.tab);
           var xScroll = drawer ? Math.round(drawer.scrollTop) : 0;
           var xRec = JSON.stringify({ ts: Date.now(), kind: "drawer", tab: xTab, scroll: xScroll });
           try { window.localStorage.setItem(EXT_BACK_LS_KEY, xRec); } catch (e1) {}
@@ -10574,7 +10603,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         closeDrawer();
       });
 
-      /* 2탭 전환 (동림주류 / 사장님 플랫폼) */
+      /* 3탭 전환 (동림주류 / 사장님 플랫폼 / 전용 혜택몰) — v=107 */
       var tabBtns = drawer.querySelectorAll("[data-dbtab]");
       var panels = drawer.querySelectorAll("[data-dbpanel]");
       function selectTab(k) {
@@ -10586,6 +10615,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
         for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-dbpanel") !== k;
         dwCtx.tab = k;
         syncDrawerState();
+        saveDwStack({ ts: Date.now(), layer: "drawer", tab: k, scroll: drawer ? Math.round(drawer.scrollTop) : 0 }); /* v=107 */
       }
       /* (v=102) 창 전환 스크립트와 이어 주는 창구 — 뷰를 열 때의 탭·스크롤을 기억/복원한다 */
       window.__dbGetDrawerCtx = function () { return { tab: dwCtx.tab, scroll: drawer ? Math.round(drawer.scrollTop) : 0 }; };
@@ -10618,7 +10648,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       var dwScrollT = null;
       drawer.addEventListener("scroll", function () {
         if (dwScrollT) return;
-        dwScrollT = setTimeout(function () { dwScrollT = null; syncDrawerState(); }, 120);
+        dwScrollT = setTimeout(function () { dwScrollT = null; syncDrawerState(); saveDwStack({ ts: Date.now(), layer: "drawer", tab: extTabKey(dwCtx.tab), scroll: drawer ? Math.round(drawer.scrollTop) : 0 }); }, 120); /* v=107 */
       }, { passive: true });
       for (var tb = 0; tb < tabBtns.length; tb++) {
         (function (b) {
@@ -10701,6 +10731,41 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var EXT_BACK_LS_KEY = "dl_lounge_back_v2";
     var EXT_BACK_TTL = 5 * 60 * 1000;
     var extRestoring = false;
+    /* (v=107) 지금 화면(전체 보기 탭·스크롤 / 전체 보기에서 연 창)의 세션 표 — 휴대폰에서 기록이 지워져도 돌아갈 곳 */
+    var DW_STACK_KEY = "dl_lounge_stack_v1";
+    function saveDwStack(o) { try { window.sessionStorage.setItem(DW_STACK_KEY, JSON.stringify(o)); } catch (e1) {} }
+    function readDwStack() {
+      try {
+        var raw = window.sessionStorage.getItem(DW_STACK_KEY);
+        if (!raw) return null;
+        var o = JSON.parse(raw);
+        if (!o || (o.ts && Date.now() - o.ts > EXT_BACK_TTL)) return null;
+        return o;
+      } catch (e2) { return null; }
+    }
+    function clearDwStack() { try { window.sessionStorage.removeItem(DW_STACK_KEY); } catch (e3) {} }
+    window.__loungeClearStack = clearDwStack;
+    window.__loungeStampDrawerEntry = function (tab, scroll) {
+      var t = extTabKey(tab);
+      var y = Math.round(scroll) || 0;
+      try { history.replaceState({ layer: "drawer", dbTab: t, dbScroll: y }, "", location.pathname + location.search + extBackHash(t, y)); } catch (e4) {}
+    };
+    window.__loungeRememberView = function (viewKey, ctx) {
+      var rec = { ts: Date.now(), layer: "view", view: viewKey, tab: extTabKey(ctx.tab), scroll: Math.round(ctx.scroll) || 0 };
+      saveDwStack(rec);
+      var stv = { layer: "view", view: viewKey, from: null, dw: { tab: rec.tab, scroll: rec.scroll } };
+      var payload = JSON.stringify({ ts: Date.now(), kind: "view", view: viewKey, hash: "#" + viewKey, state: stv });
+      try { window.localStorage.setItem(EXT_BACK_LS_KEY, payload); } catch (e5) {}
+      try { window.sessionStorage.setItem(EXT_BACK_KEY, payload); } catch (e6) {}
+    };
+    window.__loungeViewFromDrawer = function (viewKey) { var o = readDwStack(); return !!(o && o.layer === "view" && o.view === viewKey); };
+    window.__loungeBackToDrawer = function () {
+      var o = readDwStack();
+      if (!o || o.layer !== "view") return false;
+      saveDwStack({ ts: Date.now(), layer: "drawer", tab: o.tab, scroll: o.scroll });
+      openDrawerFromExt(o.tab, o.scroll);
+      return true;
+    };
     function clearExtBack() {
       try { window.localStorage.removeItem(EXT_BACK_LS_KEY); } catch (e1) {}
       try { window.sessionStorage.removeItem(EXT_BACK_KEY); } catch (e2) {}
@@ -10717,12 +10782,13 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
       return null;
     }
+    function extTabKey(t) { return (t === "platform" || t === "benefit") ? t : "liquor"; } /* v=107: 3탭 키 */
     function extBackHash(tab, scroll) {
-      return "#drawer=" + (tab === "platform" ? "platform" : "liquor") + "&sy=" + (Math.round(scroll) || 0);
+      return "#drawer=" + extTabKey(tab) + "&sy=" + (Math.round(scroll) || 0);
     }
     function openDrawerFromExt(tab, scroll) {
       if (!drawer) return;
-      var t = tab === "platform" ? "platform" : "liquor";
+      var t = extTabKey(tab);
       var y = (typeof scroll === "number" && scroll > 0) ? Math.round(scroll) : 0;
       if (typeof window.__dbOpenDrawer === "function") window.__dbOpenDrawer({ tab: t, scroll: y });
       /* 해시는 복원 직후 지워 평소 주소로 되돌린다(기록은 전체 보기 상태로 유지) */
@@ -10732,7 +10798,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (extRestoring) return false;
       extRestoring = true;
       try {
-        var m = /^#drawer=(liquor|platform)&sy=(\d+)$/.exec(location.hash || "");
+        var m = /^#drawer=(liquor|platform|benefit)&sy=(\d+)$/.exec(location.hash || "");
         if (m) {
           clearExtBack();
           openDrawerFromExt(m[1], parseInt(m[2], 10) || 0);
@@ -10773,10 +10839,12 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     /* (v=103) 새로고침으로 돌아왔을 때 기록에 남은 전체 보기·시트를 다시 연다 */
     if (typeof window.__loungeSync === "function") window.__loungeSync();
     restoreExtBack();
+    /* (v=107) 기록 없이 돌아온 창의 '← 뒤로 가기' 글자를 세션 표로 다시 맞춘다 */
+    (function () { var w = document.querySelector(".view-window.open"); if (!w) return; var k = w.getAttribute("data-view"); var b = w.querySelector(".view-back"); if (k && b && b.textContent.trim() === "← 홈으로" && window.__loungeViewFromDrawer(k)) b.textContent = "← 뒤로 가기"; })();
     window.addEventListener("pageshow", function (e) {
       if (e.persisted) {
         /* bfcache로 되살아나면 화면은 그대로이므로 해시·표시만 정리한다 */
-        var m = /^#drawer=(liquor|platform)&sy=(\d+)$/.exec(location.hash || "");
+        var m = /^#drawer=(liquor|platform|benefit)&sy=(\d+)$/.exec(location.hash || "");
         if (m && drawer && !drawer.hidden) {
           try { history.replaceState({ layer: "drawer", dbTab: dwCtx.tab, dbScroll: Math.round(drawer.scrollTop) }, "", location.pathname + location.search); } catch (x1) {}
         }
