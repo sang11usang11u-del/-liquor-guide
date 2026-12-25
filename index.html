@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=105" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=106" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=105" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=106" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2052,7 +2052,7 @@
     .db-stick-ev { margin: 7px 0 0; font-size: 17px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.35; color: var(--dz-ink); word-break: keep-all; }
     .db-stick-ev b { color: var(--dz-blue); }
     .db-stick-sub { margin: 3px 0 0; font-size: 13px; font-weight: 700; color: var(--dz-sub); line-height: 1.4; word-break: keep-all; }
-    .db-stick-acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 10px; }
+    .db-stick-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; } /* v=106: 버튼 2개(소개 혜택 삭제) */
     .db-stick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; border-radius: 13px; border: 1.5px solid #CBD5E1; background: #fff; color: var(--dz-blue); font-family: inherit; font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; cursor: pointer; white-space: nowrap; }
     .db-stick-btn:active { transform: translateY(1px); }
     .db-stick-btn-main { border-color: var(--dz-blue); background: var(--dz-blue); color: #fff; }
@@ -2395,6 +2395,36 @@
     .co2-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
     .co2-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: 2px solid #1E3A8A; color: #1E3A8A; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; box-sizing: border-box; }
     .co2-open:active { transform: translateY(1px); }
+    /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=106 — ≡ 전체 보기 반짝 테두리(로열 블루·오렌지/골드 shimmer + glow pulse)
+       ═══════════════════════════════════════════════════════════════ */
+    .db-burger { isolation: isolate; animation: dbBurgerGlow 2.6s ease-in-out infinite; }
+    .db-burger::before {
+      content: ""; position: absolute; inset: -2.5px; z-index: -1; border-radius: 17.5px; padding: 2.5px;
+      background: linear-gradient(115deg, #1D4ED8 0%, #60A5FA 16%, #FFD166 33%, #FF7A00 48%, #FFB02E 62%, #60A5FA 80%, #1D4ED8 100%);
+      background-size: 300% 300%;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: dbBurgerRing 2.4s linear infinite;
+      pointer-events: none;
+    }
+    .db-burger::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 15px;
+      background: linear-gradient(112deg, rgba(255,255,255,0) 34%, rgba(255,255,255,.88) 48%, rgba(255,214,102,.55) 54%, rgba(255,255,255,0) 68%);
+      background-size: 280% 100%;
+      animation: dbBurgerShine 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes dbBurgerRing { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    @keyframes dbBurgerShine { 0% { background-position: 140% 0; } 55%, 100% { background-position: -140% 0; } }
+    @keyframes dbBurgerGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,122,0,0), 0 2px 8px rgba(30,58,138,.14); }
+      50% { box-shadow: 0 0 12px 2px rgba(255,122,0,.55), 0 0 22px 5px rgba(37,99,235,.32), 0 2px 8px rgba(30,58,138,.14); }
+    }
+    @media (prefers-reduced-motion: reduce) { .db-burger, .db-burger::before, .db-burger::after { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .db-burger::before { background-position: 40% 50%; } }
   </style>
 </head>
 <body>
@@ -2442,7 +2472,6 @@
           <div class="db-stick-acts">
             <button type="button" class="db-stick-btn db-stick-btn-main" data-open="namecard-share">명함 보기</button>
             <a class="db-stick-btn" href="tel:01045544145">📞 전화하기</a>
-            <button type="button" class="db-stick-btn" data-open="namecard-share">소개 혜택</button>
           </div>
         </div>
       </section>
@@ -2633,7 +2662,7 @@
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">① 홍보 자가진단<small>무료 홍보 점수 · 부족한 점 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="reply"><span class="db-acc-t">② 리뷰 답글<small>손님 리뷰에 바로 붙여넣는 답글</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="photo"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="placephoto"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
           <section class="db-acc open" id="dbAccTools">
@@ -7213,6 +7242,7 @@ window.GUIDE_DATA = {
     var tabPanels = view.querySelectorAll(".view-body > .tool-panel");
     function selectTab(key) {
       if (key === "copy" || key === "text") key = "check"; // v=71~72 이전 통합·문구비서 탭 키 호환
+      if (key === "photo" || key === "place") key = "placephoto"; /* v=106: 플레이스 사진 탭 키 별칭 */
       var exists = false;
       for (var t = 0; t < tabs.length; t++) {
         if (tabs[t].getAttribute("data-tab") === key) exists = true;
@@ -8068,6 +8098,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     function sync() {
       var st = null;
       try { st = history.state; } catch (e) {}
+      /* (v=106) 외부 링크에서 돌아온 전체 보기 해시(#drawer=탭&sy=스크롤)는 드로어 스크립트가 복원한다 */
+      if (/^#drawer=/.test(location.hash || "")) {
+        if (typeof window.__loungeRestoreExtBack === "function") window.__loungeRestoreExtBack();
+        return;
+      }
       if (location.hash === "#franchise") {
         show(null);
         if (window.__dbCloseDrawerSilently) window.__dbCloseDrawerSilently();
@@ -8079,6 +8114,19 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (window.__dbCloseModalSilently) window.__dbCloseModalSilently();
       var v = viewFromHash();
       if (v) {
+        /* (v=106) 외부 링크에서 돌아와 history.state가 비었으면 localStorage에 남긴 창 기록으로 상태를 보탠다 */
+        if (!(st && st.view === v)) {
+          try {
+            var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
+            if (extRaw) {
+              var extO = JSON.parse(extRaw);
+              if (extO && extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
+                try { history.replaceState(extO.state, "", location.href); st = extO.state; } catch (e0) {}
+                try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (e1) {}
+              }
+            }
+          } catch (e2) {}
+        }
         if (window.__dbCloseDrawerSilently) window.__dbCloseDrawerSilently();
         if (window.__dbCloseSheetSilently) window.__dbCloseSheetSilently();
         show(v);
@@ -8162,7 +8210,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           /* (v=104) 공지사항 전용 창을 열면 읽음 처리 — 종의 오렌지 점이 사라진다 */
           if (openKey === "notices" && typeof window.__loungeMarkNoticeRead === "function") window.__loungeMarkNoticeRead();
           var sub = btn.getAttribute("data-ai-tab");
-          if (sub && typeof window.aiPromoTab === "function") window.aiPromoTab(sub);
+          if (typeof window.aiPromoTab === "function" && (sub || openKey === "ai-promo")) window.aiPromoTab(sub || "check");
         });
       })(openers[i]);
     }
@@ -10514,7 +10562,13 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
            휴대폰 뒤로 가기로 돌아왔을 때 그 자리(전체 보기 · 탭 · 스크롤)가 그대로 복원된다. */
         if (t.tagName === "A" && /^https?:/i.test(t.getAttribute("href") || "")) {
           syncDrawerState();
-          try { window.sessionStorage.setItem(EXT_BACK_KEY, JSON.stringify({ tab: dwCtx.tab, scroll: drawer ? Math.round(drawer.scrollTop) : 0 })); } catch (e0) {}
+          /* (v=106) URL 해시에 지금 탭·스크롤을 남긴다 — 실기 휴대폰에서 history.state·저장소가 비워져도 해시로 복원 */
+          var xTab = dwCtx.tab === "platform" ? "platform" : "liquor";
+          var xScroll = drawer ? Math.round(drawer.scrollTop) : 0;
+          var xRec = JSON.stringify({ ts: Date.now(), kind: "drawer", tab: xTab, scroll: xScroll });
+          try { window.localStorage.setItem(EXT_BACK_LS_KEY, xRec); } catch (e1) {}
+          try { window.sessionStorage.setItem(EXT_BACK_KEY, xRec); } catch (e2) {}
+          try { history.replaceState({ layer: "drawer", dbTab: xTab, dbScroll: xScroll }, "", location.pathname + location.search + extBackHash(xTab, xScroll)); } catch (e3) {}
           return;
         }
         closeDrawer();
@@ -10641,26 +10695,95 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (drawer && !drawer.hidden) closeDrawer();
     });
 
+    /* ══════════ (v=106) 외부 링크에서 다시 돌아올 때 복원 ══════════
+       1순위: URL 해시 #drawer=<탭>&sy=<스크롤>  2순위: localStorage(5분 TTL)  3순위: sessionStorage
+       복귀 즉시 남긴 표시는 지우고, 해시는 평소 주소로 되돌린다. */
+    var EXT_BACK_LS_KEY = "dl_lounge_back_v2";
+    var EXT_BACK_TTL = 5 * 60 * 1000;
+    var extRestoring = false;
+    function clearExtBack() {
+      try { window.localStorage.removeItem(EXT_BACK_LS_KEY); } catch (e1) {}
+      try { window.sessionStorage.removeItem(EXT_BACK_KEY); } catch (e2) {}
+    }
+    function readExtBack() {
+      var raws = [];
+      try { var a1 = window.localStorage.getItem(EXT_BACK_LS_KEY); if (a1) raws.push(a1); } catch (e1) {}
+      try { var a2 = window.sessionStorage.getItem(EXT_BACK_KEY); if (a2) raws.push(a2); } catch (e2) {}
+      for (var i = 0; i < raws.length; i++) {
+        try {
+          var o = JSON.parse(raws[i]);
+          if (o && (!o.ts || Date.now() - o.ts <= EXT_BACK_TTL)) return o;
+        } catch (e3) {}
+      }
+      return null;
+    }
+    function extBackHash(tab, scroll) {
+      return "#drawer=" + (tab === "platform" ? "platform" : "liquor") + "&sy=" + (Math.round(scroll) || 0);
+    }
+    function openDrawerFromExt(tab, scroll) {
+      if (!drawer) return;
+      var t = tab === "platform" ? "platform" : "liquor";
+      var y = (typeof scroll === "number" && scroll > 0) ? Math.round(scroll) : 0;
+      if (typeof window.__dbOpenDrawer === "function") window.__dbOpenDrawer({ tab: t, scroll: y });
+      /* 해시는 복원 직후 지워 평소 주소로 되돌린다(기록은 전체 보기 상태로 유지) */
+      try { history.replaceState({ layer: "drawer", dbTab: t, dbScroll: y }, "", location.pathname + location.search); } catch (e) {}
+    }
+    function restoreExtBack() {
+      if (extRestoring) return false;
+      extRestoring = true;
+      try {
+        var m = /^#drawer=(liquor|platform)&sy=(\d+)$/.exec(location.hash || "");
+        if (m) {
+          clearExtBack();
+          openDrawerFromExt(m[1], parseInt(m[2], 10) || 0);
+          return true;
+        }
+        var saved = readExtBack();
+        if (!saved) { clearExtBack(); return false; }
+        var openW = document.querySelector(".view-window.open");
+        if (saved.kind === "view") { clearExtBack(); return false; }
+        if (drawer && drawer.hidden && !openW) {
+          clearExtBack();
+          openDrawerFromExt(saved.tab, saved.scroll);
+          return true;
+        }
+        clearExtBack();
+        return false;
+      } catch (e4) {
+        clearExtBack();
+        return false;
+      } finally {
+        extRestoring = false;
+      }
+    }
+    window.__loungeRestoreExtBack = restoreExtBack;
+    /* 창(혜택몰 등) 안의 외부 링크: 창 해시는 URL에 그대로 남고, 보조로 지금 창 기록을 저장해 둔다 */
+    document.addEventListener("click", function (e) {
+      var a2 = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a2) return;
+      if (!/^https?:/i.test(a2.getAttribute("href") || "")) return;
+      if (a2.closest("#dbDrawer")) return; /* 드로어 외부 링크는 드로어 핸들러가 저장 */
+      var wOpen = a2.closest(".view-window.open");
+      if (!wOpen) return;
+      var payload = JSON.stringify({ ts: Date.now(), kind: "view", view: wOpen.getAttribute("data-view") || "", hash: location.hash || "", state: histState() });
+      try { window.localStorage.setItem(EXT_BACK_LS_KEY, payload); } catch (e1) {}
+      try { window.sessionStorage.setItem(EXT_BACK_KEY, payload); } catch (e2) {}
+    }, true);
+
     /* (v=103) 새로고침으로 돌아왔을 때 기록에 남은 전체 보기·시트를 다시 연다 */
     if (typeof window.__loungeSync === "function") window.__loungeSync();
-
-    /* (v=104) 외부 링크에 다녀와서 history.state가 비어 있으면 sessionStorage에 남긴 위치로 복원한다 */
-    (function () {
-      var saved = null;
-      try { saved = window.sessionStorage.getItem(EXT_BACK_KEY); } catch (e) {}
-      if (!saved) return;
-      try { window.sessionStorage.removeItem(EXT_BACK_KEY); } catch (e1) {}
-      var hs = histState();
-      if (!hs && drawer && drawer.hidden) {
-        try {
-          var o = JSON.parse(saved);
-          if (o && typeof o.tab === "string") window.__dbOpenDrawer({ tab: o.tab, scroll: typeof o.scroll === "number" ? o.scroll : 0 });
-        } catch (e2) {}
-      }
-    })();
-    /* bfcache로 되살아난 경우에는 드로어가 열린 그대로 돌아오므로 남긴 표시만 지운다 */
+    restoreExtBack();
     window.addEventListener("pageshow", function (e) {
-      if (e.persisted) { try { window.sessionStorage.removeItem(EXT_BACK_KEY); } catch (x) {} }
+      if (e.persisted) {
+        /* bfcache로 되살아나면 화면은 그대로이므로 해시·표시만 정리한다 */
+        var m = /^#drawer=(liquor|platform)&sy=(\d+)$/.exec(location.hash || "");
+        if (m && drawer && !drawer.hidden) {
+          try { history.replaceState({ layer: "drawer", dbTab: dwCtx.tab, dbScroll: Math.round(drawer.scrollTop) }, "", location.pathname + location.search); } catch (x1) {}
+        }
+        clearExtBack();
+      } else {
+        restoreExtBack();
+      }
     });
   })();
   </script>
