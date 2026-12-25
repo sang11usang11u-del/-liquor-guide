@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 110;</script>
+  <script>window.__LOUNGE_VER__ = 111;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 110;
+    var VER = window.__LOUNGE_VER__ || 111;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=110" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=111" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=110" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=111" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2174,7 +2174,7 @@
     @media (min-width: 760px) { .db-slbtn-prev { left: 18px; } .db-slbtn-next { right: 18px; } .db-slide { padding-left: 68px; padding-right: 100px; } }
     .db-dots { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 20px; margin-top: 2px; }
     .db-dot { position: relative; width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: #CBD5E1; cursor: pointer; transition: width 0.2s ease, background 0.2s ease; }
-    .db-dot::after { content: ""; position: absolute; inset: -10px; }
+    .db-dot::after { content: ""; position: absolute; inset: -10px -2px; } /* v=111: 좌우 -2px — 이웃 점과 탭 영역이 겹치지 않게 */
     .db-dot.on { width: 18px; background: var(--dz-blue); }
 
     /* ── 본문 공통 ─────────────────────────────────────────────── */
@@ -2427,7 +2427,7 @@
     /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=103 — 홈 배너 · 주요 전달 사항 좌우 슬라이드 · 🔔 알림 점 읽음 · 탭 정리
        · 주요 전달 사항: 좌우 스와이프 슬라이드(.nb-carousel) — 2장 이상이면 다음 장이 살짝 보이고 ‹ › · 1 / N · 점 표시
-       · 내 매장 순위 확인 배너(.rank-banner) — 📢 주요 전달 사항 바로 위
+       · 내 매장 순위 확인 배너(.rank-banner) — (v=111) 와이드 슬라이드 배너 바로 위 (헤더 바로 아래)
        · 🔔 알림 점(.db-ico-dot)은 localStorage 읽음 기록과 연동 — 새 공지가 올라오면 표시, 눌러 보면 사라짐
        ═══════════════════════════════════════════════════════════════ */
     .db-ico-dot[hidden] { display: none !important; }
@@ -2493,11 +2493,18 @@
        · ≡ 전체 보기 → 동림주류 탭 맨 아래 중복 아코디언(주변 사장님 소개 이벤트) 삭제 (상단 #dbStick·퀵 아이콘은 유지)
        ═══════════════════════════════════════════════════════════════ */
     /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=111 — 홈 배너 위아래 교체: 헤더 → 🔍 내 매장 순위 확인(#rankBanner) → 와이드 슬라이드 배너 → 📢 주요 전달 사항
+       · .db-rank : .db-wrap 밖으로 나온 순위 배너 컨테이너 (좌우 12px = .db-wrap·.db-slides 와 동일, 위 10px)
+       · .db-rank .rank-banner : 아래 10px 여백 제거(순위 배너 → 슬라이드 간격은 .db-hero padding-top 이 담당)
+       ═══════════════════════════════════════════════════════════════ */
+    .db-rank { max-width: 960px; margin: 0 auto; padding: 10px 12px 0; }
+    .db-rank .rank-banner { margin-bottom: 0; }
+    /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=108 — 명함·소개 이벤트 카드(#dbStick) ≡ 전체 보기 상단으로 이동
        ═══════════════════════════════════════════════════════════════ */
     .db-dw-stick { padding: 4px 12px 8px; }
     .db-dw-stick .db-stick { max-width: none; margin: 0; border: 1.5px solid #E3E9F3; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05); }
-    .db-home .db-hero { padding-top: 6px; } /* v=108: 스티키 카드가 빠진 홈 상단 여백 */
+    .db-home .db-hero { padding-top: 10px; } /* v=111: 순위 배너 아래 와이드 슬라이드 간격 (헤더 바로 아래 6px 여백은 .db-rank padding-top) */
     /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=106 — ≡ 전체 보기 반짝 테두리(로열 블루·오렌지/골드 shimmer + glow pulse)
        ═══════════════════════════════════════════════════════════════ */
@@ -2554,7 +2561,20 @@
     </header>
 
 
-    <!-- (v=108) 스티키 명함·소개 이벤트 카드(#dbStick)는 ≡ 전체 보기 상단으로 이동 — 홈은 헤더 바로 아래 와이드 슬라이드 배너부터 -->
+    <!-- (v=111) 홈 배너 위아래 교체 — 헤더 → 🔍 내 매장 순위 확인 → 와이드 슬라이드 배너(4장 ‹ › · 점) → 📢 주요 전달 사항 -->
+    <div class="db-rank">
+      <!-- 🔍 내 매장 순위 확인 배너 (v=111 · 와이드 슬라이드 배너 위로 이동) -->
+      <button type="button" class="rank-banner" id="rankBanner" data-open="place-rank" aria-label="🔍 내 매장 순위 확인 — 우리 가게는 지역에서 몇 위일까요? 30초 무료 확인">
+        <span class="rank-banner-ic" aria-hidden="true">🔍</span>
+        <span class="rank-banner-tx">
+          <span class="rank-banner-k">네이버 지도 실시간 순위</span>
+          <span class="rank-banner-t">내 매장 순위 확인</span>
+          <span class="rank-banner-s">우리 가게는 지역에서 몇 위일까요? 30초 무료 확인</span>
+        </span>
+        <span class="rank-banner-go" aria-hidden="true">확인 →</span>
+      </button>
+    </div>
+
     <!-- 중앙 와이드 슬라이드 배너 (‹ › · 점) -->
     <section class="db-hero" id="top" aria-label="라운지 바로가기 배너">
       <div class="db-slider">
@@ -2592,16 +2612,6 @@
     </section>
 
     <div class="db-wrap">
-      <!-- 🔍 내 매장 순위 확인 배너 (v=103 · 📢 주요 전달 사항 바로 위) -->
-      <button type="button" class="rank-banner" id="rankBanner" data-open="place-rank" aria-label="🔍 내 매장 순위 확인 — 우리 가게는 지역에서 몇 위일까요? 30초 무료 확인">
-        <span class="rank-banner-ic" aria-hidden="true">🔍</span>
-        <span class="rank-banner-tx">
-          <span class="rank-banner-k">네이버 지도 실시간 순위</span>
-          <span class="rank-banner-t">내 매장 순위 확인</span>
-          <span class="rank-banner-s">우리 가게는 지역에서 몇 위일까요? 30초 무료 확인</span>
-        </span>
-        <span class="rank-banner-go" aria-hidden="true">확인 →</span>
-      </button>
 
       <!-- 📢 주요 전달 사항 (v=103 · 좌우 슬라이드 · v=110 날짜 배지 삭제)
            새 전달 사항은 #noticeBoardSlot 안 맨 위에 <article class="nb-slot nb-text nb-card" data-notice-id="…">…</article> 을 이어서 넣습니다.
@@ -8255,7 +8265,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 110;
+              var extVer = window.__LOUNGE_VER__ || 111;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -10602,7 +10612,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 110; /* (v=110) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 111; /* (v=111) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
