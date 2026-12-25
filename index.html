@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 109;</script>
+  <script>window.__LOUNGE_VER__ = 110;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 109;
+    var VER = window.__LOUNGE_VER__ || 110;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=109" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=110" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=109" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=110" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2489,6 +2489,10 @@
        2026-12-25 v=109 — ≡ 전체 보기 2번째 탭 '사장님 플랫폼' → '매출 성장 가이드' · 구버전(캐시·bfcache) 뒤로 가기 차단
        ═══════════════════════════════════════════════════════════════ */
     /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=110 — 📢 동림주류 주요 전달 사항 왼쪽 상단 날짜 배지 삭제 (홈 #noticeBoardSlot · #view-notices)
+       · ≡ 전체 보기 → 동림주류 탭 맨 아래 중복 "소개 · 혜택" 아코디언(주변 사장님 소개 이벤트) 삭제 (상단 #dbStick·퀵 아이콘은 유지)
+       ═══════════════════════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=108 — 명함·소개 이벤트 카드(#dbStick) ≡ 전체 보기 상단으로 이동
        ═══════════════════════════════════════════════════════════════ */
     .db-dw-stick { padding: 4px 12px 8px; }
@@ -2599,14 +2603,15 @@
         <span class="rank-banner-go" aria-hidden="true">확인 →</span>
       </button>
 
-      <!-- 📢 주요 전달 사항 (v=103 · 좌우 슬라이드 · 날짜 배지 자동)
-           새 전달 사항은 #noticeBoardSlot 안 맨 위에 <article class="nb-slot nb-text nb-card" data-notice-id="…">…</article> 을 이어서 넣습니다. -->
+      <!-- 📢 주요 전달 사항 (v=103 · 좌우 슬라이드 · v=110 날짜 배지 삭제)
+           새 전달 사항은 #noticeBoardSlot 안 맨 위에 <article class="nb-slot nb-text nb-card" data-notice-id="…">…</article> 을 이어서 넣습니다.
+           왼쪽 상단 배지(.nb-badge)에는 날짜(12.25·2026.12.25·2026-12-25)를 쓰지 않습니다. 예: <span class="nb-badge">안내 · 연말연시 필독</span> -->
       <section class="notice-board db-notice" id="dbNotice" aria-label="📢 동림주류 주요 전달 사항">
       <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
       <div class="nb-carousel" id="noticeCarousel">
       <div class="nb-track" id="noticeBoardSlot" aria-label="주요 전달 사항 — 좌우로 넘겨 보세요">
         <article class="nb-slot nb-text nb-card" data-notice-id="2008-born-2027">
-        <span class="nb-badge">12.23 안내 · 연말연시 필독</span>
+        <span class="nb-badge">안내 · 연말연시 필독</span>
         <p class="nb-headline">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</p>
         <ol class="nb-points">
           <li class="nb-point">
@@ -2730,12 +2735,6 @@
                             <button type="button" class="db-acc-item" data-open="beer-manager"><span class="db-acc-t">🍺 생맥주 맛 차별화하기<small>비어매니저 생맥주 관 청소</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
                             <button type="button" class="db-acc-item" data-open="calc"><span class="db-acc-t">🧮 주류 수익 계산기<small>술 팔면 얼마 남을까?</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
                             <button type="button" class="db-acc-item" data-open="co2-video"><span class="db-acc-t">🍺 생맥주 CO2 압력 조절 영상<small>영상 보기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-            </div>
-          </section>
-          <section class="db-acc open">
-            <button type="button" class="db-acc-head" aria-expanded="true"><span>소개 · 혜택</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
-            <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🤝 주변 사장님 소개 이벤트<small>감사 주류 선물 증정</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
         </div>
@@ -8256,7 +8255,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 109;
+              var extVer = window.__LOUNGE_VER__ || 110;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -10329,7 +10328,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   </script>
   <script>
   /* 📢 공지사항 전용 창(v=104) — 홈 #noticeBoardSlot의 공지 카드를 그대로 복제해 세로 목록으로 보여준다.
-     공지는 홈 #noticeBoardSlot 한 곳에만 추가하면 이 창에도 똑같이 자동 반영된다(날짜 배지·자동 갱신 포함). */
+     공지는 홈 #noticeBoardSlot 한 곳에만 추가하면 이 창에도 똑같이 자동 반영된다(날짜 배지 없음 — v=110 날짜 삭제). */
   (function () {
     var src = document.getElementById("noticeBoardSlot");
     var dst = document.getElementById("noticesList");
@@ -10356,24 +10355,29 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
   })();
   </script>
   <script>
-  /* 📅 주요 전달 사항 날짜 배지 — 한국 시간(Asia/Seoul) 오늘 날짜로 자동 갱신 */
+  /* 🚫 주요 전달 사항 날짜 배지 삭제 (v=110 · 2026-12-25) —
+     왼쪽 상단 배지(.nb-badge)에 날짜(MM.DD · YYYY.MM.DD · YYYY-MM-DD)를 표시하지 않는다.
+     예전 '오늘 날짜(Asia/Seoul)로 자동 갱신' 스크립트는 삭제했다 — 앞으로 새 공지를 추가할 때도 배지에 날짜를 쓰지 않는다.
+     혹시 날짜가 들어와도 여기서 지우고, #view-notices 복제본에도 날짜가 남지 않는다.
+     읽음 판정(dl_lounge_notice_seen_v1 · data-notice-id)과는 무관하다. */
   (function () {
-    var badges = document.querySelectorAll("#noticeBoardSlot .nb-badge");
-    if (!badges.length) return;
-    var mm = "", dd = "";
-    try {
-      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
-      for (var i = 0; i < parts.length; i++) {
-        if (parts[i].type === "month") mm = parts[i].value;
-        if (parts[i].type === "day") dd = parts[i].value;
+    var track = document.getElementById("noticeBoardSlot");
+    if (!track) return;
+    var DATE_LEAD = /^\s*(?:\d{4}[.\-]\d{1,2}[.\-]\d{1,2}|\d{1,2}\.\d{1,2})\s*[-–—·|]?\s*/;
+    function stripDates() {
+      var badges = track.querySelectorAll(".nb-badge");
+      for (var i = 0; i < badges.length; i++) {
+        var el = badges[i];
+        var t = el.textContent || "";
+        var nt = t.replace(DATE_LEAD, "");
+        if (nt !== t) el.textContent = nt;
       }
-    } catch (e) {}
-    if (!mm || !dd) {
-      var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
-      mm = ("0" + (kst.getUTCMonth() + 1)).slice(-2);
-      dd = ("0" + kst.getUTCDate()).slice(-2);
     }
-    for (var b = 0; b < badges.length; b++) badges[b].textContent = mm + "." + dd + " 안내 · 연말연시 필독";
+    stripDates();
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(stripDates);
+      mo.observe(track, { childList: true, subtree: true, characterData: true });
+    }
   })();
   </script>
   <script>
@@ -10598,7 +10602,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 109; /* (v=109) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 110; /* (v=110) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
