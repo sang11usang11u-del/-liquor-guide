@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=101" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=102" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=101" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=102" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2328,19 +2328,11 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════
-       2026-12-25 v=101 — 홈 정리 · ≡ 전체 보기로 이동
-       · 상단 헤더 명함 아이콘 삭제 (스티키 명함·소개 이벤트 카드와 명함 창은 유지)
-       · 홈의 2단 벤토(주류 라인업·매출 업그레이드 노트·AI 홍보물 제작소) ·
-         거래처 전용 혜택몰 · 매장 운영 실전 도구함을 ≡ 전체 보기 상단 '📌 바로가기'로 이동
+       2026-12-25 v=102 — ≡ 전체 보기 상단 '📌 바로가기' 블록 삭제
+       · 드로어: 툴바 → 주상돈 상무님 → 동림주류 | 사장님 플랫폼 2탭 → 빠른 메뉴·공지·아코디언
+       · v=101에서 중복으로 뺀 아코디언 항목(전체 주류 라인업·혜택몰·노트 전체·도구함 4항목·혜택몰 전체) 복원
+       · 전체 보기에서 연 창의 왼쪽 위 버튼은 '← 뒤로 가기' — 누르면 직전 탭·스크롤의 전체 보기로 복귀
        ═══════════════════════════════════════════════════════════════ */
-    .db-dw-home { margin: 2px 10px 10px; padding: 12px 10px 12px; border-radius: 22px; background: var(--dz-bg); }
-    .db-dw-home-label { margin: 0 4px; font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; color: var(--dz-sub); }
-    .db-dw-home .db-bento { margin-top: 8px; }
-    .db-dw-home .db-tools { margin-top: 10px; }
-    @media (max-width: 380px) {
-      .db-dw-home { margin-left: 8px; margin-right: 8px; padding: 10px 8px; }
-      .db-dw-home-label { font-size: 12.5px; }
-    }
   </style>
 </head>
 <body>
@@ -4397,68 +4389,6 @@
         <span class="db-dw-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="44" height="44" decoding="async" /></span>
         <span class="db-dw-name">주상돈 상무님 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span>
       </button>
-      <!-- (v=101) 홈에서 옮겨온 바로가기 — 홈에 있던 카드·문구 그대로 -->
-      <div class="db-dw-home" id="dbDwHomeMenu" aria-label="바로가기">
-        <div class="db-dw-home-label">📌 바로가기</div>
-
-        <div class="db-bento">
-          <button type="button" class="db-tile db-tile-big" data-open="liquor-lineup" aria-label="📚 동림주류 주류 라인업 — 15개 주종 562개 상품 사진으로 바로 찾기">
-            <span class="db-tile-t">📚 주류<br />라인업</span>
-            <span class="db-tile-s">15개 주종 · 562개 상품<br />사진으로 바로 찾기</span>
-            <span class="db-tile-go">바로 보기 →</span>
-            <span class="db-tile-fig" aria-hidden="true">🍶</span>
-          </button>
-          <button type="button" class="db-tile db-tile-sm" data-open="sales-upgrade" aria-label="📈 매장 매출 업그레이드 노트">
-            <span class="db-tile-t">📈 매출 업그레이드 노트</span>
-            <span class="db-tile-s">만화 가이드 · 성장 인사이트 · 동네 상권</span>
-          </button>
-          <button type="button" class="db-tile db-tile-sm" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — 홍보 자가진단 · 리뷰 답글 · 플레이스 사진 디자인">
-            <span class="db-tile-t">📢 AI 홍보물 제작소</span>
-            <span class="db-tile-s">홍보 자가진단 · 리뷰 답글 · 사진 디자인</span>
-          </button>
-        </div>
-
-          <!-- 🎁 거래처 전용 혜택몰 (와이드 1열 카드) -->
-        <div class="db-bento db-bento-one">
-          <button type="button" class="db-tile db-tile-wide" data-open="benefit-mall" aria-label="🎁 거래처 전용 혜택몰 — AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어">
-            <span class="db-tile-wide-fig" aria-hidden="true">🎁</span>
-            <span class="db-tile-wide-tx">
-              <span class="db-tile-t">거래처 전용 혜택몰</span>
-              <span class="db-tile-s">AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</span>
-            </span>
-            <span class="db-tile-wide-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></span>
-          </button>
-        </div>
-
-          <!-- 🛠️ 매장 운영 실전 도구함 2×2 -->
-        <section class="db-tools" id="dbDwTools" aria-label="🛠️ 매장 운영 실전 도구함">
-          <h2 class="db-tools-t">🛠️ 매장 운영 실전 도구함</h2>
-          <div class="db-tools-grid">
-            <button type="button" class="db-tool db-tool-hot" data-open="calc" aria-label="술 팔면 얼마 남을까? 주류 수익 계산기">
-              <span class="db-tool-ic" aria-hidden="true">🧮</span>
-              <span class="db-tool-b">주류 수익 계산기</span>
-              <span class="db-tool-s">술 팔면 얼마 남을까?</span>
-            </button>
-            <button type="button" class="db-tool" data-open="place-rank" aria-label="내 가게 네이버 순위 보기">
-              <span class="db-tool-ic" aria-hidden="true">🔍</span>
-              <span class="db-tool-b">내 매장 순위 확인</span>
-              <span class="db-tool-s"><span class="db-live">실시간</span> 네이버 순위</span>
-            </button>
-            <button type="button" class="db-tool" data-open="ai-promo" data-ai-tab="check" aria-label="무료 매장 홍보 자가진단">
-              <span class="db-tool-ic" aria-hidden="true">📣</span>
-              <span class="db-tool-b">홍보 자가진단</span>
-              <span class="db-tool-s">홍보 점수 · 문구 만들기</span>
-            </button>
-            <a class="db-tool" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM" aria-label="생맥주 CO2 압력 조절 영상 — 유튜브 바로 보기">
-              <span class="db-tool-ic" aria-hidden="true">🍺</span>
-              <span class="db-tool-b">생맥주 CO2 압력</span>
-              <span class="db-tool-s">조절 영상 보기 ▶</span>
-            </a>
-          </div>
-        </section>
-        </div>
-
-
       <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
         <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
         <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">사장님 플랫폼</button>
@@ -4482,6 +4412,7 @@
           <section class="db-acc open">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>주류 라인업</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="liquor-lineup"><span class="db-acc-t">📚 전체 주류 라인업<small>15개 주종 · 562개 품목</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="new-liquors"><span class="db-acc-t">🆕 새로 나온 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="recommended-liquors"><span class="db-acc-t">⭐ 사장님 추천 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
@@ -4499,6 +4430,7 @@
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🤝 주변 사장님 소개 이벤트<small>감사 주류 선물 증정</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">📚 「장사는 설계다」 도서 추첨</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
           <section class="db-acc open">
@@ -4515,6 +4447,7 @@
           <section class="db-acc open">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매출 업그레이드 노트</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="sales-upgrade"><span class="db-acc-t">📈 매출 업그레이드 노트 전체<small>가게 매출 올리는 비법 7가지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 1분 최신 장사 뉴스<small>실전 가이드</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="growth-mind"><span class="db-acc-t">🚀 잘 되는 가게들의 비법<small>성장 인사이트</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="mz-strategy"><span class="db-acc-t">🎯 요즘 젊은 손님 잡는 법<small>MZ 영업 전략</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
@@ -4532,14 +4465,24 @@
               <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="photo"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
+          <section class="db-acc open" id="dbAccTools">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>매장 운영 실전 도구함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="calc"><span class="db-acc-t">🧮 주류 수익 계산기<small>술 팔면 얼마 남을까?</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="place-rank"><span class="db-acc-t">🔍 내 매장 순위 확인<small>실시간 · 네이버 모바일 순위</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">📣 홍보 자가진단 · 문구 생성<small>홍보 점수 · 문구 만들기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <a class="db-acc-item" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM"><span class="db-acc-t">🍺 생맥주 CO2 압력 조절 영상<small>유튜브 바로 보기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
+            </div>
+          </section>
           <section class="db-acc open">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>거래처 전용 혜택몰</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
-          <p class="db-dw-hint">※ 다른 창을 열었다가 닫으면 이 메뉴 화면이 아니라 홈으로 돌아옵니다.</p>
+          <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
         </div>
       </div>
     </div>
@@ -4560,7 +4503,7 @@
         <li><button type="button" class="db-sheet-item" data-open="sales-upgrade"><span><b>📈 매출 업그레이드 노트</b><small>만화 가이드 · 성장 인사이트 · 상권 · 지역 소식</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="ai-promo"><span><b>📢 AI 홍보물 제작소</b><small>① 홍보 자가진단 ② 리뷰 답글 ③ 플레이스 사진 디자인</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="benefit-mall"><span><b>🎁 거래처 전용 혜택몰</b><small>AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
-        <li><button type="button" class="db-sheet-item" data-db-drawer="#dbDwTools"><span><b>🛠️ 매장 운영 실전 도구함</b><small>수익 계산기 · 내 매장 순위 · 홍보 자가진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-db-drawer="#dbAccTools"><span><b>🛠️ 매장 운영 실전 도구함</b><small>수익 계산기 · 내 매장 순위 · 홍보 자가진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
         <li><button type="button" class="db-sheet-item" data-open="namecard-share"><span><b>🤝 주변 사장님 소개 이벤트</b><small>감사 주류 선물 · 「장사는 설계다」 도서 추첨</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
       </ul>
       <a class="db-sheet-call" href="tel:01045544145">📞 주상돈 상무 전화상담 010-4554-4145</a>
@@ -7828,6 +7771,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1, "local-news": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
+    var pendingDrawerReturn = null; /* (v=102) '← 뒤로 가기'로 돌아갈 때 다시 열 전체 보기 문맥 */
 
     function viewFromHash() {
       var h = location.hash || "";
@@ -7862,7 +7806,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           var fromLineup = cameFrom === "liquor-lineup" && (key === "new-liquors" || key === "recommended-liquors");
           var fromUpgrade = cameFrom === "sales-upgrade" && !!UPGRADE_CATS[key];
           var fromBenefit = cameFrom === "benefit-mall" && !!BENEFIT_CATS[key];
-          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : "← 홈으로"));
+          /* (v=102) 전체 보기(또는 다른 창)에서 들어왔으면 '← 뒤로 가기' — 한 단계 뒤로 */
+          var fromDrawer = !!(st && st.view === key && st.dw);
+          var fromView = !!(st && st.view === key && st.from);
+          back.textContent = fromLineup ? "← 주류 라인업으로" : (fromUpgrade ? "← 업그레이드 노트로" : (fromBenefit ? "← 거래처 전용 혜택몰로" : ((fromDrawer || fromView) ? "← 뒤로 가기" : "← 홈으로")));
         }
         // 창이 화면에 붙은 뒤 캐러셀 위치·카운터를 다시 계산하게 한다.
         try { window.dispatchEvent(new Event("resize")); } catch (e) {}
@@ -7871,27 +7818,42 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       }
     }
 
-    function openView(key) {
+    function openView(key, dwCtxIn) {
       if (location.hash !== HASHES[key]) {
-        try { history.pushState({ view: key, from: current }, "", HASHES[key]); } catch (e) { location.hash = HASHES[key]; }
+        var nextState = { view: key, from: current };
+        if (dwCtxIn) nextState.dw = dwCtxIn; /* (v=102) 전체 보기에서 들어온 창 — 뒤로 가기 시 드로어 복귀 */
+        try { history.pushState(nextState, "", HASHES[key]); } catch (e) { location.hash = HASHES[key]; }
       }
       show(key);
     }
 
     function goHome() {
       if (location.hash === "#franchise") return; // 프랜차이즈 창은 자체 뒤로가기 처리
-      if (location.hash && history.state && history.state.view) {
+      var hs = null;
+      try { hs = history.state; } catch (e) {}
+      if (location.hash && hs && hs.view) {
+        /* (v=102) 전체 보기에서 연 창이면 한 단계 뒤로 간 뒤 전체 보기를 다시 연다 */
+        if (hs.dw && typeof window.__dbOpenDrawer === "function") pendingDrawerReturn = hs.dw;
         try { history.back(); return; } catch (e) {}
       }
       if (location.hash) {
         try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {}
       }
       show(null);
+      if (pendingDrawerReturn) {
+        var dw = pendingDrawerReturn; pendingDrawerReturn = null;
+        if (typeof window.__dbOpenDrawer === "function") window.__dbOpenDrawer(dw);
+      }
     }
 
     function sync() {
       if (location.hash === "#franchise") { show(null); return; }
-      show(viewFromHash());
+      var v = viewFromHash();
+      show(v);
+      if (!v && pendingDrawerReturn) {
+        var dw = pendingDrawerReturn; pendingDrawerReturn = null;
+        if (typeof window.__dbOpenDrawer === "function") window.__dbOpenDrawer(dw);
+      }
       if (location.hash === "#promo-tool" && typeof window.aiPromoTab === "function") window.aiPromoTab("check");
     }
 
@@ -7900,7 +7862,11 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       (function (btn) {
         btn.addEventListener("click", function (e) {
           e.preventDefault();
-          openView(btn.getAttribute("data-open"));
+          var dwIn = null;
+          if (btn.closest && btn.closest("#dbDrawer") && typeof window.__dbGetDrawerCtx === "function") {
+            try { dwIn = window.__dbGetDrawerCtx(); } catch (e1) {}
+          }
+          openView(btn.getAttribute("data-open"), dwIn);
           var sub = btn.getAttribute("data-ai-tab");
           if (sub && typeof window.aiPromoTab === "function") window.aiPromoTab(sub);
         });
@@ -9992,6 +9958,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
 
     /* ── 4) ≡ 전체 메뉴 (전체 화면) ───────────────────────── */
     var drawer = $("dbDrawer"), burger = $("dbBurger");
+    /* (v=102) 뷰의 "← 뒤로 가기"로 돌아올 때 복원할 직전 탭·스크롤 */
+    var dwCtx = { tab: "liquor", scroll: 0 };
     function openDrawer(scrollSel) {
       if (!drawer) return;
       drawer.hidden = false;
@@ -10006,6 +9974,13 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       if (typeof scrollSel === "string") {
         var target = drawer.querySelector(scrollSel);
         if (target) {
+          /* (v=102) 숨은 탭 안의 항목이면 먼저 그 탭으로 전환한 뒤 위치를 잡는다 */
+          var tPanel = target.closest ? target.closest("[data-dbpanel]") : null;
+          if (tPanel && tPanel.hidden) {
+            var tKey = tPanel.getAttribute("data-dbpanel");
+            var tBtn = drawer.querySelector('[data-dbtab="' + tKey + '"]');
+            if (tBtn) tBtn.click();
+          }
           var top = target.getBoundingClientRect().top - drawer.getBoundingClientRect().top + drawer.scrollTop - 10;
           drawer.scrollTop = Math.max(0, top);
         }
@@ -10062,7 +10037,18 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
           tabBtns[i].setAttribute("aria-selected", on ? "true" : "false");
         }
         for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-dbpanel") !== k;
+        dwCtx.tab = k;
       }
+      /* (v=102) 창 전환 스크립트와 이어 주는 창구 — 뷰를 열 때의 탭·스크롤을 기억/복원한다 */
+      window.__dbGetDrawerCtx = function () { return { tab: dwCtx.tab, scroll: drawer ? drawer.scrollTop : 0 }; };
+      window.__dbOpenDrawer = function (ctx) {
+        if (!drawer) return;
+        if (ctx && ctx.tab) selectTab(ctx.tab);
+        openDrawer();
+        var y = ctx && typeof ctx.scroll === "number" ? ctx.scroll : 0;
+        drawer.scrollTop = y;
+        try { window.requestAnimationFrame(function () { drawer.scrollTop = y; }); } catch (e) {}
+      };
       for (var tb = 0; tb < tabBtns.length; tb++) {
         (function (b) {
           b.addEventListener("click", function () { selectTab(b.getAttribute("data-dbtab")); });
