@@ -9,12 +9,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=107" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=108" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=107" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=108" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2398,6 +2398,12 @@
     .co2-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: 2px solid #1E3A8A; color: #1E3A8A; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; box-sizing: border-box; }
     .co2-open:active { transform: translateY(1px); }
     /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=108 — 명함·소개 이벤트 카드(#dbStick) ≡ 전체 보기 상단으로 이동
+       ═══════════════════════════════════════════════════════════════ */
+    .db-dw-stick { padding: 4px 12px 8px; }
+    .db-dw-stick .db-stick { max-width: none; margin: 0; border: 1.5px solid #E3E9F3; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05); }
+    .db-home .db-hero { padding-top: 6px; } /* v=108: 스티키 카드가 빠진 홈 상단 여백 */
+    /* ═══════════════════════════════════════════════════════════════
        2026-12-25 v=106 — ≡ 전체 보기 반짝 테두리(로열 블루·오렌지/골드 shimmer + glow pulse)
        ═══════════════════════════════════════════════════════════════ */
     .db-burger { isolation: isolate; animation: dbBurgerGlow 2.6s ease-in-out infinite; }
@@ -2452,33 +2458,8 @@
       </div>
     </header>
 
-    <!-- 스크롤 따라 내려오는 스티키 카드: 주상돈 상무 명함 · 소개 이벤트 -->
-    <div class="db-sticky">
-      <section class="db-stick" id="dbStick" aria-label="주상돈 상무 명함 · 소개 이벤트">
-        <div class="db-stick-main">
-          <button type="button" class="db-stick-id" data-open="namecard-share" aria-label="주상돈 상무 명함 보기">
-            <span class="db-stick-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="42" height="42" decoding="async" /></span>
-            <span class="db-stick-who">
-              <span class="db-stick-name"><span class="db-sn-open">동림주류 <b>주상돈 상무</b></span><span class="db-sn-close"><b>주상돈 상무</b> 명함 · 소개 이벤트</span></span>
-              <span class="db-stick-phone">010-4554-4145</span>
-            </span>
-          </button>
-          <span class="db-stick-badge">소개 이벤트</span>
-          <button type="button" class="db-stick-toggle" id="dbStickToggle" aria-expanded="true" aria-controls="dbStickBody" aria-label="명함 · 소개 이벤트 카드 접기" title="접기 · 펼치기">
-            <span class="db-stick-tx-close">펼치기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m5 9 7 7 7-7"/></svg>
-          </button>
-        </div>
-        <div class="db-stick-body" id="dbStickBody">
-          <p class="db-stick-ev">주변 사장님 소개하고 <b>🍾 감사 주류 선물</b> 받기</p>
-          <p class="db-stick-sub">📚 매달 베스트셀러 「장사는 설계다」 도서 추첨</p>
-          <div class="db-stick-acts">
-            <button type="button" class="db-stick-btn db-stick-btn-main" data-open="namecard-share">명함 보기</button>
-            <a class="db-stick-btn" href="tel:01045544145">📞 전화하기</a>
-          </div>
-        </div>
-      </section>
-    </div>
 
+    <!-- (v=108) 스티키 명함·소개 이벤트 카드(#dbStick)는 ≡ 전체 보기 상단으로 이동 — 홈은 헤더 바로 아래 와이드 슬라이드 배너부터 -->
     <!-- 중앙 와이드 슬라이드 배너 (‹ › · 점) -->
     <section class="db-hero" id="top" aria-label="라운지 바로가기 배너">
       <div class="db-slider">
@@ -2592,10 +2573,32 @@
         </div>
       </div>
 
-      <button type="button" class="db-dw-profile" data-open="namecard-share" aria-label="주상돈 상무님 명함 · 연락처 보기">
-        <span class="db-dw-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="44" height="44" decoding="async" /></span>
-        <span class="db-dw-name">주상돈 상무님 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span>
-      </button>
+      <!-- (v=108) 명함·소개 이벤트 카드(#dbStick) — 홈에서 ≡ 전체 보기 상단으로 이동(기존 '주상돈 상무님 >' 한 줄 헤더 교체) -->
+      <div class="db-dw-stick">
+        <section class="db-stick" id="dbStick" aria-label="주상돈 상무 명함 · 소개 이벤트">
+          <div class="db-stick-main">
+            <button type="button" class="db-stick-id" data-open="namecard-share" aria-label="주상돈 상무 명함 보기">
+              <span class="db-stick-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="42" height="42" decoding="async" /></span>
+              <span class="db-stick-who">
+                <span class="db-stick-name"><span class="db-sn-open">동림주류 <b>주상돈 상무</b></span><span class="db-sn-close"><b>주상돈 상무</b> 명함 · 소개 이벤트</span></span>
+                <span class="db-stick-phone">010-4554-4145</span>
+              </span>
+            </button>
+            <span class="db-stick-badge">소개 이벤트</span>
+            <button type="button" class="db-stick-toggle" id="dbStickToggle" aria-expanded="true" aria-controls="dbStickBody" aria-label="명함 · 소개 이벤트 카드 접기" title="접기 · 펼치기">
+              <span class="db-stick-tx-close">펼치기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m5 9 7 7 7-7"/></svg>
+            </button>
+          </div>
+          <div class="db-stick-body" id="dbStickBody">
+            <p class="db-stick-ev">주변 사장님 소개하고 <b>🍾 감사 주류 선물</b> 받기</p>
+            <p class="db-stick-sub">📚 매달 베스트셀러 「장사는 설계다」 도서 추첨</p>
+            <div class="db-stick-acts">
+              <button type="button" class="db-stick-btn db-stick-btn-main" data-open="namecard-share">명함 보기</button>
+              <a class="db-stick-btn" href="tel:01045544145">📞 전화하기</a>
+            </div>
+          </div>
+        </section>
+      </div>
       <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
         <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
         <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">사장님 플랫폼</button>
@@ -2676,7 +2679,6 @@
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 매출·지출 건강검진 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <a class="db-acc-item db-acc-ext" href="https://www.loneat.kr/free-trial?src=expo2611"><span class="db-acc-t">🤖 AI에 물으면 우리 가게도 나올까요?<small>AI 검색 노출 점검 · 무료 진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
               <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
@@ -3971,7 +3973,7 @@
       <div class="guide-nav catalog-nav" id="gmNav">
         <div class="guide-nav-label">
           🚀 <span>성장 사례</span>
-          <span class="guide-counter" id="gmCounter">1 / 22</span>
+          <span class="guide-counter" id="gmCounter">1 / 24</span>
           <span class="guide-hint">좌우로 넘겨 보세요</span>
         </div>
         <div class="nav-btns">
@@ -3980,6 +3982,32 @@
         </div>
       </div>
       <div class="mz-list" id="gmList">
+
+<article class="card mz-card gm-card" id="gm-25" data-page="gm-25" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">
+  <div class="card-top"><div class="badges"><span class="num">성장 #25</span><span class="cat">매장 운영·예약 관리</span></div><span class="date-tag">2026-12-25</span></div>
+  <h2>예약 장부에 월 60시간을 쓰던 가게 — 자동 회신과 확인 전화의 선</h2>
+  <div class="card-visual-box" id="vis-gm-25-1"><img src="gm_25_1.webp" alt="예약 장부에 월 60시간을 쓰던 가게 — 자동 회신과 확인 전화의 선" /></div>
+  <div class="card-visual-box" id="vis-gm-25-2"><img src="gm_25_2.webp" alt="예약 장부에 월 60시간을 쓰던 가게 — 자동 회신과 확인 전화의 선" /></div>
+  <p class="summary">센다이역 근처 100석 로바타 이자카야 '교지로'는 종이 예약 장부에 적고 시간표에 옮겨 적고 연회 지시표를 쓰고 전날 확인 전화를 돌리는 일에 개점 전 시간을 썼습니다. <span class="pt">개점 전 3시간, 한 달이면 60시간이 넘고</span> 인건비로 환산하면 <span class="pt">월 84만 원(10만 엔) 이상</span>이 손님을 만나기도 전에 사라졌습니다. 2026년 1월 예약·고객 관리 시스템 '토레타 예약대장'을 들인 뒤 전화와 온라인 예약을 한 대장에 모으고, <span class="pt">온라인 예약은 자동 회신</span>, <span class="pt">전화·단체 예약은 사람이 직접 확인 전화</span>를 거는 선을 그었습니다. 큰 연회는 3일 전·전날·당일 최소 두세 번 연락해 <span class="pt">노쇼율 0.0%</span>를 유지했습니다.</p>
+  <div class="box"><div class="box-title">💡 현장 배경</div>개점 전 점장이 거의 혼자 종이 예약 장부에 적고, 시간표에 옮겨 적고, 연회 지시표를 또 쓰고, 전날 확인 전화를 한 건씩 돌렸습니다. 예약·고객 관리 시스템은 예약 버튼보다 '대장'에 가깝습니다. 전화와 온라인 예약을 한 대장에 모으고, 좌석 배치와 시간표를 조정하고, <span class="pt">전화번호만 넣으면 지난 방문 기록이 뜹니다</span>. 단골의 지난 방문을 <span class="pt">사장님 기억력이 아니라 기록이 받쳐 주는 구조</span>입니다. 다만 시스템이 한 일은 옮겨 적기와 정리를 덜어 준 것이고, <span class="pt">노쇼를 막은 건 사람이 계속 건 전화 쪽</span>에 가깝습니다. QR 주문까지 바꾸지는 않고 <span class="pt">손님 눈을 보고 물을 내는 일은 아날로그로 남겼습니다</span>.</div>
+  <div class="box"><div class="box-title">✅ 실전 적용 4단계</div><ol class="steps"><li>예약 업무를 <span class="pt">'자동 회신할 것'과 '사람이 직접 받을 것'으로 나눠 적는다</span> — 온라인 예약은 자동 회신으로 돌리고, 전화 예약과 단체 예약은 사람이 전날 확인 전화를 건다.</li><li>큰 연회는 <span class="pt">3일 전·전날·당일 최소 두세 번 연락한다</span> — 자동 회신으로 끝나는 온라인 예약 기록과 사람이 확인 전화를 거는 단체 예약 기록을 나눠서 본다.</li><li><span class="pt">무너지는 예약 대장부터 고친다</span> — 예약이 늘수록 대장이 무너지면 입구를 넓힐수록 사고도 늘어난다. 도입 전에는 예약 건수에서 몇 시간이 줄고 옵션까지 합친 총액이 얼마인지 묻는다.</li><li><span class="pt">아낀 시간을 직원 교육과 접객에 쓴다</span> — 교지로는 <span class="pt">점장이 혼자 맡던 일을 직원에게 가르칠 시간이 늘었다</span>. 예약 건수가 적어 종이 장부로 충분하거나 월 비용이 먼저 무거워질 수 있으면 도입을 서두르지 않는다.</li></ol></div>
+  <div class="effect"><b>기대 효과:</b> 월 60시간이면 <span class="pt">하루 2시간씩, 한 달 내내 점장 한 사람이 개점 전을 예약 장부에 쓰는 셈</span>입니다. 그 시간에 직원 교육을 하거나 단골 취향을 정리하거나 메뉴를 다듬을 수 있었다면 <span class="pt">기회비용은 인건비 환산액보다 큽니다</span>. 자동 회신으로 충분한 예약과 사람이 목소리를 들어야 하는 예약을 나누면, <span class="pt">노쇼율 0.0%는 지키면서 개점 전 시간을 되찾습니다</span>.</div>
+  <div class="targets"><span class="target-tag">#예약관리</span><span class="target-tag">#노쇼방지</span><span class="target-tag">#업무효율</span><span class="target-tag">#직원교육</span><span class="target-tag">#외식업</span></div>
+  <div class="source-row"><b>출처:</b> <a href="https://brunch.co.kr/@acgroup/105">브런치 · 양도영 (2026-12-17)</a></div>
+</article>
+
+<article class="card mz-card gm-card" id="gm-26" data-page="gm-26" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">
+  <div class="card-top"><div class="badges"><span class="num">성장 #26</span><span class="cat">오픈 이벤트·재방문</span></div><span class="date-tag">2026-12-25</span></div>
+  <h2>오픈 이벤트 손님이 다시 오지 않는 이유 — 기념 한정과 계산대 쿠폰</h2>
+  <div class="card-visual-box" id="vis-gm-26-1"><img src="gm_26_1.webp" alt="오픈 이벤트 손님이 다시 오지 않는 이유 — 기념 한정과 계산대 쿠폰" /></div>
+  <div class="card-visual-box" id="vis-gm-26-2"><img src="gm_26_2.webp" alt="오픈 이벤트 손님이 다시 오지 않는 이유 — 기념 한정과 계산대 쿠폰" /></div>
+  <p class="summary">이벤트를 보고 찾아온 첫 손님은 가게 이름도 음식 맛도 모르는 <span class="pt">뜨내기일 확률이 높습니다</span>. 문 안으로 들인 것은 가게가 아니라 이벤트이기 때문입니다. 해법은 두 가지입니다. ① <span class="pt">끝나는 날을 명시한 '오픈 기념 한정 판매'</span>로 명분을 붙이고(이후 대표 생일·결혼기념일·1주년 등 달력의 기념일 활용) ② <span class="pt">계산대에서 영수증 대신</span> <span class="pt">'다음 달 재방문 쿠폰'</span>과 '1주년 한정 판매를 꼭 알려 드리겠다'는 <span class="pt">명함을 건넵니다</span>.</p>
+  <div class="box"><div class="box-title">💡 현장 배경</div>개업 날 계산대 앞에 줄이 섰어도 그 풍경이 한 달 뒤에도 이어질지는 <span class="pt">손님이 가게를 나갈 때 무엇을 손에 쥐었는지에 달려 있습니다</span>. 개업 이벤트에 적지 않은 돈을 썼는데 한 달 만에 효과가 끝났다면, 같은 개업 이벤트를 또 여는 대신 <span class="pt">아직 쓰지 않은 기념을 꺼내는 편이 낫습니다</span>. 기념할 날은 해마다 돌아오니 이벤트 명분이 바닥날 걱정은 없습니다. 계산을 마치고 값을 치르는 그때가 <span class="pt">손님과 가게가 마지막으로 얼굴을 마주하는 순간</span>입니다. 그 순간 아무것도 건네지 않으면 <span class="pt">손님 손에는 영수증 한 장만 남습니다</span>.</div>
+  <div class="box"><div class="box-title">✅ 실전 적용 4단계</div><ol class="steps"><li>오픈 이벤트에 '오픈 기념 한정 판매'라는 이름을 붙이고 <span class="pt">끝나는 날을 함께 정한다</span> — 마지막 날이 없으면 기념 한정이 아니라 <span class="pt">언제 끝날지 모르는 할인이 된다</span>. 기간에는 할인이나 특별 세트를 준비한다.</li><li>계산대에서 영수증 대신 <span class="pt">'다음 달 재방문 쿠폰'과 명함을 건넨다</span> — <span class="pt">쿠폰은 다음 달에 올 이유, 명함은 다음 기념일에 올 이유</span>가 된다. 명함에는 '1주년 기념 한정 판매가 열리면 꼭 알려 드리겠습니다' 한 줄이면 충분하다.</li><li>다음 기념을 달력에서 찾는다 — <span class="pt">대표 생일·결혼기념일·1주년처럼 날짜가 정해진 기념으로 한정 판매를 연다</span>. 이벤트를 열 때마다 새 아이디어를 짜내지 않아도 된다.</li><li>오늘 <span class="pt">'오늘 혜택'과 '다음 방문 혜택' 두 줄을 적어 본다</span> — 오늘은 <span class="pt">오픈 기념 한정 판매의 마지막 날과 계산대에서 건넬 재방문 쿠폰 한 장만 정한다</span>. 둘째 줄이 비어 있으면 계산대에서 건넬 말부터 정한다.</li></ol></div>
+  <div class="effect"><b>기대 효과:</b> 개업 날 손님이 받은 혜택과 다음에 쓸 혜택을 <span class="pt">두 줄로 함께 설계하면</span>, 이벤트로 온 뜨내기 손님이 다음 달 재방문과 다음 기념일 방문으로 이어집니다. <span class="pt">오픈 이벤트는 그 브랜드가 여는 첫 번째 기념 한정입니다</span>.</div>
+  <div class="targets"><span class="target-tag">#오픈이벤트</span><span class="target-tag">#기념한정</span><span class="target-tag">#재방문</span><span class="target-tag">#쿠폰</span><span class="target-tag">#외식업</span></div>
+  <div class="source-row"><b>출처:</b> <a href="https://brunch.co.kr/@kyjacademy/106">브런치 · 김유진아카데미 (2026-12-16)</a></div>
+</article>
 
 <article class="card mz-card gm-card" id="gm-24" data-page="gm-24" style="--pc:#EF4444;--pc-soft:rgba(239, 68, 68, 0.24);">
   <div class="card-top"><div class="badges"><span class="num">성장 #24</span><span class="cat">매장 운영·매출 점검</span></div><span class="date-tag">2026-12-25</span></div>
@@ -6993,7 +7021,7 @@ window.GUIDE_DATA = {
     );
   }
 
-  // --- 🚀 사장님 성장 인사이트 좌우 슬라이드(정적 카드 22장) ---
+  // --- 🚀 사장님 성장 인사이트 좌우 슬라이드(정적 카드 24장) ---
   var gmTrack = document.getElementById("gmList");
   if (gmTrack) {
     setupCatalogCarousel(
