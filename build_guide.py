@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build static <a href> cards into work/alcohol-sales-guide/index.html and work/gh_pages_deploy/index.html."""
 import base64
+import datetime
 import html
 import json
 import pathlib
@@ -168,6 +169,13 @@ def main():
             flags=re.S,
         )
 
+    # (v=109) 버전 고정 — index.html의 window.__LOUNGE_VER__ 를 읽어 og/twitter 버전과 배포 version.json을 맞춘다.
+    # 버전을 올릴 때는 index.html의 window.__LOUNGE_VER__ = NNN 만 바꾸고 빌드하면 된다.
+    ver_m = re.search(r"window\.__LOUNGE_VER__\s*=\s*(\d+)", new_index)
+    assert ver_m, "window.__LOUNGE_VER__ not found in index.html"
+    lounge_ver = int(ver_m.group(1))
+    new_index = re.sub(r"(og_lounge_v6\.jpg\?v=)\d+", lambda m: m.group(1) + str(lounge_ver), new_index)
+
     (ROOT / "index.html").write_text(new_index, encoding="utf-8")
 
     # Build standalone deploy HTML (uses raw GitHub URLs, no base64 bloat)
@@ -229,7 +237,16 @@ def main():
     if deploy_area:
         deploy_html = deploy_html.replace('<script src="area.js"></script>', f"<script>\n{deploy_area}\n</script>")
     (DEPLOY / "index.html").write_text(deploy_html, encoding="utf-8")
-    print(f"Built static index.html ({len(new_index)} bytes) and deploy index.html ({len(deploy_html)} bytes)")
+    # (v=109) version.json — 페이지 가드가 no-store로 읽어 최신 버전(v)이면 location.replace로 갱신한다.
+    # 배포 폴더(GitHub Pages)에만 둔다. 미니앱(오프라인)은 fetch 실패 시 조용히 무시한다.
+    kst = datetime.timezone(datetime.timedelta(hours=9))
+    built = datetime.datetime.now(kst).replace(microsecond=0).isoformat()
+    (DEPLOY / "version.json").write_text(
+        json.dumps({"v": lounge_ver, "built": built}, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(
+        f"Built static index.html ({len(new_index)} bytes) and deploy index.html ({len(deploy_html)} bytes) · v={lounge_ver} · {built}"
+    )
 
 
 if __name__ == "__main__":
