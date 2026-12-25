@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 112;</script>
+  <script>window.__LOUNGE_VER__ = 113;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 112;
+    var VER = window.__LOUNGE_VER__ || 113;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=112" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=113" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=112" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=113" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2507,6 +2507,10 @@
        · .db-slides touch-action: pan-y — 가로 끌기만 JS가 받고 세로 페이지 스크롤은 그대로
        · prefers-reduced-motion: reduce → 즉시 이동
        ═══════════════════════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=113 — ≡ 전체 보기 → 전용 혜택몰 → 매출·지출 건강검진 → 📱 개인 프로필 · 콜백 서비스
+       · 부제 'AI 30일 무료 체험' → '모바일명함 온밸' (홈 슬라이드 배너 4번·하단 시트의 같은 문구는 그대로)
+       ═══════════════════════════════════════════════════════════════ */
     .db-rank { max-width: 960px; margin: 0 auto; padding: 10px 12px 0; }
     .db-rank .rank-banner { margin-bottom: 0; }
     /* ═══════════════════════════════════════════════════════════════
@@ -2782,13 +2786,13 @@
           <p class="db-dw-hint">※ 창을 열었다가 왼쪽 위 ← 뒤로 가기나 휴대폰 뒤로 가기를 누르면 이 메뉴 화면으로 돌아옵니다.</p>
         </div>
 
-        <!-- 탭 3: 전용 혜택몰 (v=107) — 탭 이름은 '전용 혜택몰', 아코디언 제목은 '매출·지출 건강검진' -->
+        <!-- 탭 3: 전용 혜택몰 (v=107 · v=113 개인 프로필 · 콜백 서비스 부제 '모바일명함 온밸') — 탭 이름은 '전용 혜택몰', 아코디언 제목은 '매출·지출 건강검진' -->
         <div class="db-dw-panel" id="dbPanelBenefit" role="tabpanel" aria-labelledby="dbTabBenefit" data-dbpanel="benefit" hidden>
           <section class="db-acc open">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매출·지출 건강검진</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
               <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 매출·지출 건강검진 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
-              <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>모바일명함 온밸</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
             </div>
           </section>
@@ -8275,7 +8279,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 112;
+              var extVer = window.__LOUNGE_VER__ || 113;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -10740,7 +10744,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 112; /* (v=112) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 113; /* (v=113) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
