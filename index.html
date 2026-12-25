@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#F2F4F8" />
   <title>동림주류 사장님 라운지 · 주류해결사</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=97" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=98" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=97" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=98" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -1992,117 +1992,489 @@
     .ln-v .pt { border-bottom-width: 2px; }
     @media (min-width: 760px) { .upg-tiles .home-tile.tile-local { font-size: 18.5px; } .local-chip { font-size: 17px; } .local-chips { flex-wrap: wrap; overflow-x: visible; } .local-scroll-hint { display: none; } .ln-row { grid-template-columns: 88px 1fr; } .ln-v { font-size: 16px; } }
 
+
+    /* ═══════════════════════════════════════════════════════════════
+       2026-12-25 v=98 — 「동림주류 사장님 라운지」 동백전 스타일 리디자인
+       · 라이트 그레이 블루 배경(#F2F4F8) + 화이트 라운드 카드(22px) + 은은한 그림자
+       · 상단 헤더(로고·알림·명함·≡) + 스크롤 따라 내려오는 스티키 명함·소개 이벤트 카드
+       · 중앙 와이드 슬라이드 배너(‹ ›) + 2단 비대칭 벤토 카드 그리드
+       · ≡ 전체 메뉴(전체 화면): 프로필 · 2탭 · 컬러 퀵 아이콘 5 · 공지 바 · 아코디언
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --dz-bg: #F2F4F8;
+      --dz-card: #FFFFFF;
+      --dz-ink: #111827;
+      --dz-sub: #64748B;
+      --dz-line: #E5E7EB;
+      --dz-blue: #00439A;
+      --dz-orange: #F97316;
+      --dz-shadow: 0 6px 18px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --dz-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    body { background: var(--dz-bg); }
+    .home-view { background: var(--dz-bg); padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+    .db-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .db-home *, .db-drawer *, .db-sheet * { -webkit-tap-highlight-color: transparent; }
+
+    /* ── 상단 헤더 ─────────────────────────────────────────────── */
+    .db-top { position: relative; z-index: 20; padding: calc(10px + env(safe-area-inset-top)) 12px 6px; }
+    .db-top-in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .db-brand { display: flex; align-items: center; gap: 9px; min-height: 48px; min-width: 0; padding: 2px 4px 2px 0; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; }
+    .db-brand-ava { flex: none; width: 40px; height: 40px; border-radius: 13px; background: #fff; box-shadow: var(--dz-shadow); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .db-brand-ava img { width: 100%; height: 100%; object-fit: contain; padding: 2px; display: block; }
+    .db-brand-tx { min-width: 0; display: flex; flex-direction: column; }
+    .db-brand-t { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.2; color: var(--dz-ink); white-space: nowrap; }
+    .db-brand-s { margin-top: 2px; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--dz-sub); white-space: nowrap; }
+    .db-top-acts { flex: none; display: flex; align-items: center; gap: 0; }
+    .db-ico { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--dz-ink); cursor: pointer; }
+    .db-ico:active { background: rgba(15, 23, 42, 0.07); }
+    .db-ico svg { display: block; width: 24px; height: 24px; }
+    .db-ico-dot { position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--dz-orange); box-shadow: 0 0 0 2px var(--dz-bg); }
+    .db-burger { color: var(--dz-ink); }
+
+    /* ── 스크롤 따라 내려오는 스티키 카드: 주상돈 상무 명함 · 소개 이벤트 ── */
+    .db-sticky { position: sticky; top: 8px; z-index: 45; max-width: 984px; margin: 0 auto; padding: 4px 12px 0; pointer-events: none; }
+    .db-stick { pointer-events: auto; max-width: 960px; margin: 0 auto; padding: 12px 13px 6px; border-radius: 22px; background: #FFFFFF; box-shadow: var(--dz-shadow-lg); }
+    .db-stick-main { display: flex; align-items: center; gap: 6px; }
+    .db-stick-id { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; }
+    .db-stick-ava { flex: none; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: #EEF4FF; border: 2px solid #DBEAFE; display: flex; align-items: center; justify-content: center; }
+    .db-stick-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; display: block; }
+    .db-stick-who { min-width: 0; display: flex; flex-direction: column; }
+    .db-stick-name { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; color: var(--dz-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .db-stick-name b { font-weight: 900; color: var(--dz-blue); }
+    .db-sn-close { display: none; }
+    .db-stick-phone { margin-top: 1px; font-size: 13px; font-weight: 700; letter-spacing: 0.01em; color: var(--dz-sub); }
+    .db-stick-badge { flex: none; padding: 4px 9px; border-radius: 999px; background: #FFF1E6; border: 1px solid #FDBA74; color: #C2410C; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+    .db-stick-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 44px; min-height: 44px; padding: 0 2px; border: 0; border-radius: 12px; background: transparent; color: var(--dz-sub); font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; }
+    .db-stick-toggle svg { width: 20px; height: 20px; display: block; transition: transform 0.2s ease; }
+    .db-stick-tx-close { display: none; }
+    .db-stick-body { padding: 2px 2px 4px; }
+    .db-stick-ev { margin: 7px 0 0; font-size: 17px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.35; color: var(--dz-ink); word-break: keep-all; }
+    .db-stick-ev b { color: var(--dz-blue); }
+    .db-stick-sub { margin: 3px 0 0; font-size: 13px; font-weight: 700; color: var(--dz-sub); line-height: 1.4; word-break: keep-all; }
+    .db-stick-acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 10px; }
+    .db-stick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; border-radius: 13px; border: 1.5px solid #CBD5E1; background: #fff; color: var(--dz-blue); font-family: inherit; font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .db-stick-btn:active { transform: translateY(1px); }
+    .db-stick-btn-main { border-color: var(--dz-blue); background: var(--dz-blue); color: #fff; }
+    .db-stick.is-collapsed { padding: 7px 8px 7px 12px; }
+    .db-stick.is-collapsed .db-stick-body { display: none; }
+    .db-stick.is-collapsed .db-stick-ava { width: 30px; height: 30px; border-width: 1.5px; }
+    .db-stick.is-collapsed .db-stick-phone, .db-stick.is-collapsed .db-stick-badge { display: none; }
+    .db-stick.is-collapsed .db-sn-open { display: none; }
+    .db-stick.is-collapsed .db-sn-close { display: inline; }
+    .db-stick.is-collapsed .db-stick-tx-close { display: inline; }
+    .db-stick.is-collapsed .db-stick-toggle svg { transform: rotate(180deg); }
+
+    /* ── 중앙 와이드 슬라이드 배너 ──────────────────────────────── */
+    .db-hero { padding: 12px 0 2px; }
+    .db-slider { position: relative; max-width: 960px; margin: 0 auto; }
+    .db-slides { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 12px 4px; }
+    .db-slides::-webkit-scrollbar { display: none; }
+    .db-slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 162px; padding: 20px 86px 20px 54px; border: 0; border-radius: 26px; font-family: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+    .db-slide:active { transform: translateY(1px); }
+    .db-slide-k { display: block; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; color: #374151; word-break: keep-all; }
+    .db-slide-t { display: block; margin-top: 2px; font-size: 21.5px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.32; color: #1F2937; word-break: keep-all; }
+    .db-slide-t em { font-style: normal; font-weight: 900; color: #111827; }
+    .db-slide-cta { display: block; margin-top: 9px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--sl-accent, #BE185D); word-break: keep-all; }
+    .db-slide-art { position: absolute; right: 6px; bottom: 2px; font-size: 72px; line-height: 1; opacity: 0.95; pointer-events: none; }
+    .db-sl1 { background: linear-gradient(150deg, #FFF5F6 0%, #FFE0E4 100%); --sl-accent: #BE185D; }
+    .db-sl2 { background: linear-gradient(150deg, #EFF6FF 0%, #D8E6FF 100%); --sl-accent: #1D4ED8; }
+    .db-sl3 { background: linear-gradient(150deg, #F5F3FF 0%, #E7E1FF 100%); --sl-accent: #6D28D9; }
+    .db-sl4 { background: linear-gradient(150deg, #FFF7ED 0%, #FFE6C7 100%); --sl-accent: #C2410C; }
+    .db-sl5 { background: linear-gradient(150deg, #ECFDF5 0%, #CDF5E1 100%); --sl-accent: #047857; }
+    .db-slbtn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.94); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16); color: #111827; cursor: pointer; }
+    .db-slbtn svg { width: 20px; height: 20px; display: block; }
+    .db-slbtn[disabled] { opacity: 0.28; }
+    .db-slbtn-prev { left: 6px; }
+    .db-slbtn-next { right: 6px; }
+    @media (min-width: 760px) { .db-slbtn-prev { left: 18px; } .db-slbtn-next { right: 18px; } .db-slide { padding-left: 68px; padding-right: 100px; } }
+    .db-dots { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 20px; margin-top: 2px; }
+    .db-dot { position: relative; width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: #CBD5E1; cursor: pointer; transition: width 0.2s ease, background 0.2s ease; }
+    .db-dot::after { content: ""; position: absolute; inset: -10px; }
+    .db-dot.on { width: 18px; background: var(--dz-blue); }
+
+    /* ── 본문 공통 ─────────────────────────────────────────────── */
+    .db-wrap { max-width: 960px; margin: 0 auto; padding: 8px 12px 8px; }
+
+    /* 📢 주요 전달 사항 — 화이트 라운드 카드 */
+    .db-notice.notice-board { width: 100%; margin: 2px 0 0; padding: 15px 13px 13px; border: 0; border-radius: 22px; background: var(--dz-card); box-shadow: var(--dz-shadow); }
+    .db-notice.notice-board::before { display: none; }
+    .db-notice .nb-title { margin: 0 2px 10px; padding: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; color: var(--dz-ink); }
+    .db-notice .nb-slot.nb-text { padding: 13px 12px 13px; border: 1.5px solid #E2E8F0; border-radius: 16px; background: #F8FAFF; box-shadow: none; }
+    .db-notice .nb-slot .nb-badge { padding: 4px 11px; border: 0; border-radius: 999px; background: var(--dz-blue); color: #FFFFFF; font-size: 12.5px; }
+    .db-notice .nb-slot .nb-headline { margin: 10px 2px 12px; padding: 0; font-size: 20px; font-weight: 900; line-height: 1.38; letter-spacing: -0.035em; color: var(--dz-ink); }
+    .db-notice .nb-slot .nb-points { gap: 8px; }
+    .db-notice .nb-slot .nb-point { padding: 11px 12px; border: 1.5px solid #E2E8F0; border-radius: 14px; background: #FFFFFF; box-shadow: none; }
+    .db-notice .nb-slot .nb-num { background: var(--dz-blue); }
+    .db-notice .nb-slot .nb-label { font-size: 15px; color: var(--dz-blue); }
+    .db-notice .nb-slot .nb-desc { font-size: 15px; color: #1F2937; }
+    .db-notice .nb-slot .nb-navy { color: var(--dz-blue); }
+    .db-notice .nb-slot .nb-orange { color: #C2410C; }
+    .db-notice .nb-slot .nb-warn { margin-top: 6px; border: 1.5px solid #FDBA74; background: #FFF7ED; color: #C2410C; font-size: 14.5px; }
+
+    /* 2단 비대칭 벤토 그리드 */
+    .db-bento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+    .db-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 112px; padding: 15px 14px 13px; border: 0; border-radius: 22px; background: var(--dz-card); box-shadow: var(--dz-shadow); font-family: inherit; text-align: left; color: var(--dz-ink); cursor: pointer; overflow: hidden; }
+    .db-tile:active { transform: translateY(1px); }
+    .db-tile-t { display: block; font-size: 17.5px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.28; color: var(--dz-ink); word-break: keep-all; }
+    .db-tile-s { display: block; margin-top: 5px; font-size: 13px; font-weight: 700; line-height: 1.42; color: var(--dz-sub); word-break: keep-all; }
+    .db-tile-go { display: inline-flex; align-items: center; margin-top: auto; padding-top: 12px; font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em; color: var(--dz-blue); }
+    .db-tile-sm { padding-bottom: 11px; }
+    .db-tile-big { grid-row: span 2; min-height: 234px; padding: 18px 16px 16px; }
+    .db-tile-big .db-tile-t { font-size: 23px; letter-spacing: -0.045em; line-height: 1.22; }
+    .db-tile-big .db-tile-s { margin-top: 7px; font-size: 13.5px; }
+    .db-tile-big .db-tile-go { padding-top: 14px; font-size: 14.5px; }
+    .db-tile-fig { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; width: 66px; height: 66px; border-radius: 20px; background: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%); font-size: 36px; line-height: 1; pointer-events: none; }
+
+    /* 🤝 소개 이벤트 배너 (기존 하단 배너 유지) */
+    .db-event { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 100%; margin-top: 10px; padding: 19px 15px 16px; border: 0; border-radius: 22px; background: linear-gradient(155deg, #FFF7ED 0%, #FFE7CB 100%); box-shadow: var(--dz-shadow); font-family: inherit; text-align: center; color: var(--dz-ink); cursor: pointer; overflow: hidden; }
+    .db-event:active { transform: translateY(1px); }
+    .db-event-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 12.5px; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; }
+    .db-event-t { display: block; margin-top: 3px; font-size: 21px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.3; color: var(--dz-ink); word-break: keep-all; }
+    .db-event-s { display: block; font-size: 14px; font-weight: 700; line-height: 1.45; color: #475569; word-break: keep-all; }
+    .db-event-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 430px; min-height: 52px; margin-top: 7px; padding: 10px 14px; border-radius: 15px; background: linear-gradient(135deg, #EA580C, #C2410C); color: #FFFFFF; font-size: 17.5px; font-weight: 900; letter-spacing: -0.02em; box-shadow: 0 6px 14px rgba(194, 65, 12, 0.26); }
+
+    /* 🛠️ 매장 운영 실전 도구함 2×2 */
+    .db-tools { margin-top: 10px; padding: 15px 12px 12px; border-radius: 22px; background: var(--dz-card); box-shadow: var(--dz-shadow); }
+    .db-tools-t { margin: 2px 4px 11px; font-size: 20px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.3; color: var(--dz-ink); }
+    .db-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .db-tool { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; min-height: 106px; padding: 12px 12px 11px; border: 1.5px solid #E8EDF5; border-radius: 16px; background: #F8FAFC; font-family: inherit; text-align: left; text-decoration: none; color: var(--dz-ink); cursor: pointer; }
+    .db-tool:active { transform: translateY(1px); }
+    .db-tool-ic { font-size: 24px; line-height: 1; }
+    .db-tool-b { display: block; margin-top: 5px; font-size: 15.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; color: var(--dz-ink); }
+    .db-tool-s { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--dz-sub); }
+    .db-tool-hot { border-color: #BFDBFE; background: #EFF6FF; }
+    .db-live { display: inline-block; margin-right: 3px; padding: 0 6px 1px; border-radius: 999px; background: #FFF1E6; border: 1px solid #FDBA74; color: #C2410C; font-size: 11.5px; font-weight: 900; line-height: 1.5; }
+
+    /* 🚚 기존 트럭 카드 · 푸터 */
+    .db-truck { margin-top: 10px; padding: 10px; border-radius: 22px; background: var(--dz-card); box-shadow: var(--dz-shadow); }
+    .db-truck img { display: block; width: 100%; height: auto; border-radius: 16px; }
+    .db-foot { margin: 16px 4px 0; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--dz-sub); line-height: 1.7; }
+    .db-foot a { color: var(--dz-blue); font-weight: 900; text-decoration: none; }
+    .db-flash { animation: dbFlash 1.4s ease; }
+    @keyframes dbFlash { 0% { box-shadow: 0 0 0 0 rgba(0, 67, 154, 0.45), var(--dz-shadow); } 35% { box-shadow: 0 0 0 7px rgba(0, 67, 154, 0.16), var(--dz-shadow); } 100% { box-shadow: var(--dz-shadow); } }
+
+    /* ── ≡ 전체 메뉴 (전체 화면 · 동백전 햄버거 메뉴 스타일) ────── */
+    html.db-drawer-open { overflow: hidden; }
+    .db-drawer { position: fixed; inset: 0; z-index: 300; display: none; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: #FFFFFF; color: var(--dz-ink); padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+    .db-drawer.open { display: block; }
+    .db-drawer[hidden], .db-sheet[hidden] { display: none !important; }
+    .db-dw-in { max-width: 960px; margin: 0 auto; }
+    .db-dw-top { display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 8px 2px 12px; }
+    .db-dw-topright { display: flex; align-items: center; gap: 0; }
+    .db-dw-ico { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; color: #111827; cursor: pointer; }
+    .db-dw-ico:active { background: rgba(15, 23, 42, 0.06); }
+    .db-dw-ico svg { display: block; width: 26px; height: 26px; }
+    .db-dw-profile { display: flex; align-items: center; gap: 11px; width: 100%; padding: 6px 16px 12px; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; }
+    .db-dw-ava { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #EEF4FF; border: 2px solid #DBEAFE; display: flex; align-items: center; justify-content: center; }
+    .db-dw-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; display: block; }
+    .db-dw-name { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 900; letter-spacing: -0.035em; color: #111827; }
+    .db-dw-name svg { width: 20px; height: 20px; color: #6B7280; display: block; }
+    .db-dw-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 0 8px; border-bottom: 1px solid #E5E7EB; }
+    .db-dw-tab { position: relative; min-height: 50px; padding: 0 4px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: #9CA3AF; cursor: pointer; }
+    .db-dw-tab.on { color: #111827; font-weight: 900; }
+    .db-dw-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: #111827; }
+    .db-dw-quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 16px 8px 12px; }
+    .db-dw-q { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 2px 0; border: 0; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.04em; color: #1F2937; text-decoration: none; cursor: pointer; }
+    .db-dw-q-ic { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; color: #FFFFFF; box-shadow: 0 5px 12px rgba(15, 23, 42, 0.14); }
+    .db-dw-q-ic svg { display: block; width: 24px; height: 24px; }
+    .db-q-blue { background: linear-gradient(145deg, #60A5FA, #2563EB); }
+    .db-q-green { background: linear-gradient(145deg, #34D399, #059669); }
+    .db-q-pink { background: linear-gradient(145deg, #F472B6, #DB2777); }
+    .db-q-orange { background: linear-gradient(145deg, #FB923C, #EA580C); }
+    .db-q-violet { background: linear-gradient(145deg, #A78BFA, #6D28D9); }
+    .db-dw-notice { display: flex; align-items: center; gap: 10px; width: calc(100% - 32px); margin: 0 16px 4px; padding: 12px 12px 12px 14px; border: 0; border-radius: 14px; background: #475569; color: #FFFFFF; font-family: inherit; text-align: left; cursor: pointer; }
+    .db-dw-notice b { flex: none; padding-right: 10px; border-right: 1px solid rgba(255, 255, 255, 0.4); font-size: 14px; font-weight: 900; line-height: 1.2; }
+    .db-dw-notice-tx { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.96); }
+    .db-dw-notice svg { flex: none; width: 18px; height: 18px; opacity: 0.9; display: block; }
+    .db-dw-body { padding: 12px 0 0; }
+    .db-acc { padding: 2px 0 4px; }
+    .db-acc-head { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; padding: 4px 18px 4px 20px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 900; letter-spacing: -0.035em; color: #111827; text-align: left; cursor: pointer; }
+    .db-acc-sign { font-size: 25px; font-weight: 400; line-height: 1; color: #374151; }
+    .db-acc-body { padding: 0 0 6px; }
+    .db-acc:not(.open) .db-acc-body { display: none; }
+    .db-acc-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 54px; padding: 8px 18px 8px 32px; border: 0; background: transparent; font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: #1F2937; text-align: left; text-decoration: none; cursor: pointer; }
+    .db-acc-item:active { background: #F8FAFC; }
+    .db-acc-t { display: block; min-width: 0; }
+    .db-acc-t small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--dz-sub); }
+    .db-acc-go { flex: none; width: 20px; height: 20px; color: #9CA3AF; }
+    .db-acc-go svg { display: block; width: 20px; height: 20px; }
+    .db-dw-hint { margin: 5px 22px 0; font-size: 12.5px; font-weight: 700; color: #94A3B8; line-height: 1.55; }
+
+    /* ── 라운지 이용안내 시트 ───────────────────────────────────── */
+    .db-sheet { position: fixed; inset: 0; z-index: 320; display: flex; align-items: flex-end; justify-content: center; }
+    .db-sheet-back { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); }
+    .db-sheet-card { position: relative; width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto; padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2); }
+    .db-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .db-sheet-top h2 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.035em; color: var(--dz-ink); }
+    .db-sheet-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F1F5F9; color: #111827; cursor: pointer; }
+    .db-sheet-close svg { display: block; width: 22px; height: 22px; }
+    .db-sheet-lead { margin: 4px 2px 12px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--dz-sub); word-break: keep-all; }
+    .db-sheet-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .db-sheet-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 54px; padding: 9px 12px; border: 1.5px solid #E8EDF5; border-radius: 14px; background: #F8FAFC; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.35; color: #1F2937; text-align: left; cursor: pointer; }
+    .db-sheet-item b { display: block; font-weight: 900; color: var(--dz-ink); }
+    .db-sheet-item small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 700; color: var(--dz-sub); }
+    .db-sheet-call { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 10px; border-radius: 15px; background: var(--dz-blue); color: #FFFFFF; font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; }
+
+    /* 좁은 화면(360px대)에서도 제목·이름이 잘리지 않게 */
+    @media (max-width: 380px) {
+      .db-top { padding-left: 10px; padding-right: 8px; }
+      .db-brand { gap: 8px; }
+      .db-brand-ava { width: 36px; height: 36px; border-radius: 11px; }
+      .db-brand-t { font-size: 16px; }
+      .db-brand-s { font-size: 11px; }
+      .db-ico { width: 38px; height: 38px; }
+      .db-ico svg { width: 22px; height: 22px; }
+      .db-stick-main { gap: 4px; }
+      .db-stick-id { gap: 8px; }
+      .db-stick-ava { width: 36px; height: 36px; }
+      .db-stick-name { font-size: 15.5px; }
+      .db-stick-phone { font-size: 12px; }
+      .db-stick-badge { padding: 3px 7px; font-size: 11px; }
+      .db-stick-toggle { min-width: 38px; }
+      .db-stick-ev { font-size: 16px; }
+      .db-stick-sub { font-size: 12.5px; }
+      .db-stick-btn { font-size: 13.5px; padding: 0 4px; }
+      .db-slide { padding: 18px 72px 18px 46px; min-height: 156px; }
+      .db-slide-t { font-size: 20px; }
+      .db-slide-k { font-size: 13.5px; }
+      .db-slide-cta { font-size: 14px; }
+      .db-slide-art { font-size: 60px; right: 2px; }
+      .db-bento { gap: 8px; }
+      .db-tile { padding: 13px 12px 12px; }
+      .db-tile-t { font-size: 16px; }
+      .db-tile-s { font-size: 12px; }
+      .db-tile-big { padding: 15px 13px 13px; }
+      .db-tile-big .db-tile-t { font-size: 20px; }
+      .db-tile-big .db-tile-s { font-size: 12.5px; }
+      .db-tile-big .db-tile-go { font-size: 13.5px; padding-top: 10px; }
+      .db-tile-fig { width: 54px; height: 54px; border-radius: 16px; font-size: 30px; right: 10px; bottom: 10px; }
+      .db-event-t { font-size: 19px; }
+      .db-event-btn { font-size: 16px; }
+      .db-tools-t { font-size: 18.5px; }
+      .db-tool-b { font-size: 14.5px; }
+      .db-tool-s { font-size: 12px; }
+    }
+
+    @media (min-width: 760px) {
+      .db-brand-t { font-size: 21px; }
+      .db-stick-name { font-size: 19px; }
+      .db-stick-ev { font-size: 19px; }
+      .db-slide { min-height: 188px; }
+      .db-slide-t { font-size: 26px; }
+      .db-slide-k { font-size: 17px; }
+      .db-slide-cta { font-size: 17px; }
+      .db-slide-art { font-size: 90px; right: 16px; }
+      .db-tile-sm { min-height: 128px; }
+      .db-tile-big { min-height: 266px; }
+      .db-tile-t { font-size: 19.5px; }
+      .db-tile-big .db-tile-t { font-size: 27px; }
+      .db-tile-s { font-size: 14.5px; }
+      .db-tool { min-height: 118px; }
+      .db-tool-b { font-size: 17.5px; }
+      .db-tool-s { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
   <div class="prog"><i id="progBar"></i></div>
 
-  <div class="home-view" id="homeView">
-    <section class="hero" id="top">
-      <div class="hero-in">
-        <header class="lounge-head">
-          <div class="lounge-copy">
-            <h1 class="lounge-title">동림주류 사장님 라운지</h1>
-            <p class="lounge-role">바쁜 사장님을 위한 한눈에 보는 매장 지원</p>
-          </div>
-          <img class="lounge-logo" src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="동림주류 로고" width="620" height="517" decoding="async">
-        </header>
-        <section class="notice-board" aria-label="📢 동림주류 주요 전달 사항">
-          <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
-          <!-- [공지 문구·이미지 슬롯] 전달 사항 문구·포스터는 이 박스 안에 넣습니다 (예: <p>…</p> 또는 <img src="notice_01.jpg" alt="공지 포스터" />) -->
-          <div class="nb-slot nb-text" id="noticeBoardSlot">
-            <span class="nb-badge">12.23 안내 · 연말연시 필독</span>
-            <p class="nb-headline">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</p>
-            <ol class="nb-points">
-              <li class="nb-point">
-                <span class="nb-num" aria-hidden="true">1</span>
-                <div class="nb-body">
-                  <p class="nb-label">출생연도 기준</p>
-                  <p class="nb-desc">12월 31일 24시까지 <b class="nb-navy">2007년생</b><br>· 1월 1일 0시부터 <b class="nb-orange">2008년생</b></p>
-                  <p class="nb-warn">⚠ 자정 전 판매 주의!</p>
-                </div>
-              </li>
-              <li class="nb-point">
-                <span class="nb-num" aria-hidden="true">2</span>
-                <div class="nb-body">
-                  <p class="nb-label">영업정지 기준</p>
-                  <p class="nb-desc">적발 시(음식점·주점)<br><b class="nb-orange">1차 7일 · 2차 1개월 · 3차 2개월</b></p>
-                </div>
-              </li>
-              <li class="nb-point">
-                <span class="nb-num" aria-hidden="true">3</span>
-                <div class="nb-body">
-                  <p class="nb-label">피해 예방 체크</p>
-                  <p class="nb-desc">위조·타인 신분증 확인 <b class="nb-navy">CCTV 영상 확보</b><br>· 알바생 <b class="nb-orange">사전 교육·서명·안내문 기록</b></p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </section>
-        <button type="button" class="lineup-banner" data-open="liquor-lineup" aria-label="🍺 취급 주류 한눈에 보기 — 15가지 주종 562개 상품 사진으로 바로 찾기">
-          <span class="lb-ic" aria-hidden="true">🍺</span>
-          <span class="lb-tx">
-            <span class="lb-title">취급 주류 한눈에 보기</span>
-            <span class="lb-sub">15가지 주종 · 562개 상품 사진으로 바로 찾기</span>
+  <div class="home-view db-home" id="homeView">
+    <h1 class="db-sr">동림주류 사장님 라운지</h1>
+
+    <!-- 상단 헤더: 로고·라운지 이름 / 알림 · 명함 · ≡ 전체 메뉴 -->
+    <header class="db-top">
+      <div class="db-top-in">
+        <button type="button" class="db-brand" id="dbBrand" aria-label="동림주류 사장님 라운지 — 맨 위로">
+          <span class="db-brand-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="40" height="40" decoding="async" /></span>
+          <span class="db-brand-tx">
+            <span class="db-brand-t">동림주류 사장님 라운지</span>
+            <span class="db-brand-s">주류해결사 주상돈 상무</span>
           </span>
-          <span class="lb-go" aria-hidden="true">바로 보기 →</span>
         </button>
-        <button type="button" class="lineup-banner upgrade-banner" data-open="sales-upgrade" aria-label="💰 가게 매출 올리는 비법 — 사장님 만화 · 경남·부산 소식 · MZ 공략 · 동네 상권 · 생맥주 팁">
-          <span class="lb-ic" aria-hidden="true">💰</span>
-          <span class="lb-tx">
-            <span class="lb-title">가게 매출 올리는 비법</span>
-            <span class="lb-sub">사장님 만화 · 경남·부산 소식 · MZ 공략 · 동네 상권 · 생맥주 팁</span>
-          </span>
-          <span class="lb-go" aria-hidden="true">바로 보기 →</span>
-        </button>
-        <button type="button" class="lineup-banner ai-promo-banner" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — AI가 서투른 사장님들을 대신해 홍보 자가진단·리뷰 답글·플레이스 사진 디자인을 지원해 드립니다">
-          <span class="lb-ic" aria-hidden="true">📢</span>
-          <span class="lb-tx">
-            <span class="lb-title">AI 홍보물 제작소</span>
-            <span class="lb-sub">AI가 서투른 사장님들을 대신해 홍보 자가진단·리뷰 답글·플레이스 사진 디자인을 지원해 드립니다</span>
-          </span>
-          <span class="lb-go" aria-hidden="true">제작소 열기 →</span>
-        </button>
-        <button type="button" class="lineup-banner mall-banner" data-open="benefit-mall" aria-label="🎁 거래처 무료 혜택 · 지원받기 — 포스기 무료 · 샘플 신청 · 렌탈 · 콜백 서비스">
-          <span class="lb-ic" aria-hidden="true">🎁</span>
-          <span class="lb-tx">
-            <span class="lb-title">거래처 무료 혜택 · 지원받기</span>
-            <span class="lb-sub">포스기 무료 · 샘플 신청 · 렌탈 · 콜백 서비스</span>
-          </span>
-          <span class="lb-go" aria-hidden="true">바로 보기 →</span>
-        </button>
-        <section class="hero-tools" aria-label="바로 쓰는 매장 계산기 · 도구">
-          <div class="hero-tools-title">🛠️ 바로 쓰는 매장 계산기 · 도구</div>
-          <div class="tool-tiles">
-            <button type="button" class="tool-tile tool-tile-hot" data-open="calc" aria-label="술 팔면 얼마 남을까? 주류 수익 계산기">
-              <span class="tt-ic" aria-hidden="true">🧮</span>
-              <span class="tt-tx"><span class="tt-l1">술 팔면 얼마 남을까?</span><span class="tt-l2">주류 수익 · 하이볼 원가 계산</span></span>
-              <span class="tt-go" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="tool-tile" data-open="place-rank" aria-label="내 가게 네이버 순위 보기">
-              <span class="tt-ic" aria-hidden="true">🔍</span>
-              <span class="tt-tx"><span class="tt-l1">내 가게 네이버 순위 보기</span><span class="tt-l2"><span class="tt-live">실시간</span> 순위 확인</span></span>
-              <span class="tt-go" aria-hidden="true">→</span>
-            </button>
-            <a class="tool-tile" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM" aria-label="생맥주 CO2 압력 조절 영상 — 유튜브 바로 보기">
-              <span class="tt-ic" aria-hidden="true">🍺</span>
-              <span class="tt-tx"><span class="tt-l1">생맥주 CO2 압력 조절 영상</span><span class="tt-l2">유튜브 바로 보기</span></span>
-              <span class="tt-go" aria-hidden="true">▶</span>
-            </a>
-          </div>
-        </section>
-        <div class="hero-art">
-          <img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무" />
+        <div class="db-top-acts">
+          <button type="button" class="db-ico" id="dbTopBell" aria-label="주요 전달 사항 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.6 8.5-2.6 8.5h17.2S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></svg><span class="db-ico-dot" aria-hidden="true"></span></button>
+          <button type="button" class="db-ico" data-open="namecard-share" aria-label="주상돈 상무 명함 · 소개 이벤트 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.4" cy="10.6" r="1.9"/><path d="M12.8 9.6h5.2M12.8 13.4h5.2M5.7 16c.7-1.6 1.6-2.4 2.7-2.4s2 .8 2.7 2.4"/></svg></button>
+          <button type="button" class="db-ico db-burger" id="dbBurger" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
-        <button type="button" class="event-card" data-open="namecard-share" aria-label="🤝 주변 사장님 소개하고 주류 선물 받기 — 이벤트 참여·명함 공유하기">
-          <span class="event-card-badge">소개 이벤트</span>
-          <span class="event-card-title">🤝 주변 사장님 소개하고 주류 선물 받기</span>
-          <span class="event-card-sub">📚 매달 베스트셀러 「장사는 설계다」 도서 추첨</span>
-          <span class="event-card-btn">👉 이벤트 참여 · 명함 공유하기 →</span>
-        </button>
       </div>
+    </header>
+
+    <!-- 스크롤 따라 내려오는 스티키 카드: 주상돈 상무 명함 · 소개 이벤트 -->
+    <div class="db-sticky">
+      <section class="db-stick" id="dbStick" aria-label="주상돈 상무 명함 · 소개 이벤트">
+        <div class="db-stick-main">
+          <button type="button" class="db-stick-id" data-open="namecard-share" aria-label="주상돈 상무 명함 보기">
+            <span class="db-stick-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="42" height="42" decoding="async" /></span>
+            <span class="db-stick-who">
+              <span class="db-stick-name"><span class="db-sn-open">동림주류 <b>주상돈 상무</b></span><span class="db-sn-close"><b>주상돈 상무</b> 명함 · 소개 이벤트</span></span>
+              <span class="db-stick-phone">010-4554-4145</span>
+            </span>
+          </button>
+          <span class="db-stick-badge">소개 이벤트</span>
+          <button type="button" class="db-stick-toggle" id="dbStickToggle" aria-expanded="true" aria-controls="dbStickBody" aria-label="명함 · 소개 이벤트 카드 접기" title="접기 · 펼치기">
+            <span class="db-stick-tx-close">펼치기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m5 9 7 7 7-7"/></svg>
+          </button>
+        </div>
+        <div class="db-stick-body" id="dbStickBody">
+          <p class="db-stick-ev">주변 사장님 소개하고 <b>🍾 감사 주류 선물</b> 받기</p>
+          <p class="db-stick-sub">📚 매달 베스트셀러 「장사는 설계다」 도서 추첨</p>
+          <div class="db-stick-acts">
+            <button type="button" class="db-stick-btn db-stick-btn-main" data-open="namecard-share">명함 보기</button>
+            <a class="db-stick-btn" href="tel:01045544145">📞 전화하기</a>
+            <button type="button" class="db-stick-btn" data-open="namecard-share">소개 혜택</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 중앙 와이드 슬라이드 배너 (‹ › · 점) -->
+    <section class="db-hero" id="top" aria-label="라운지 바로가기 배너">
+      <div class="db-slider">
+        <div class="db-slides" id="dbSlides">
+          <button type="button" class="db-slide db-sl1" data-open="liquor-lineup">
+            <span class="db-slide-k">동림주류 사장님 라운지에서</span>
+            <span class="db-slide-t"><em>취급 주류 562품목</em><br />사진으로 바로 찾아요</span>
+            <span class="db-slide-cta">주류 라인업 바로가기 →</span>
+            <span class="db-slide-art" aria-hidden="true">🍶</span>
+          </button>
+          <button type="button" class="db-slide db-sl2" data-open="sales-upgrade">
+            <span class="db-slide-k">사장님 매출을 위해</span>
+            <span class="db-slide-t"><em>매출 업그레이드 노트</em><br />만화 가이드부터 성장 인사이트까지</span>
+            <span class="db-slide-cta">업그레이드 노트 보기 →</span>
+            <span class="db-slide-art" aria-hidden="true">📈</span>
+          </button>
+          <button type="button" class="db-slide db-sl3" data-open="ai-promo">
+            <span class="db-slide-k">AI가 서투른 사장님 대신</span>
+            <span class="db-slide-t"><em>AI 홍보물 제작소</em><br />자가진단 · 리뷰 답글 · 플레이스 사진</span>
+            <span class="db-slide-cta">제작소 열기 →</span>
+            <span class="db-slide-art" aria-hidden="true">📢</span>
+          </button>
+          <button type="button" class="db-slide db-sl4" data-open="benefit-mall">
+            <span class="db-slide-k">거래처 사장님께 드리는</span>
+            <span class="db-slide-t"><em>거래처 전용 혜택몰</em><br />AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</span>
+            <span class="db-slide-cta">혜택몰 바로가기 →</span>
+            <span class="db-slide-art" aria-hidden="true">🎁</span>
+          </button>
+          <button type="button" class="db-slide db-sl5" data-open="local-news">
+            <span class="db-slide-k">우리 동네에서 받을 수 있는</span>
+            <span class="db-slide-t"><em>경남·부산 지역 새 소식</em><br />경남도청 · 시군별 지원사업 한눈에</span>
+            <span class="db-slide-cta">지역 새 소식 보기 →</span>
+            <span class="db-slide-art" aria-hidden="true">📍</span>
+          </button>
+        </div>
+        <button type="button" class="db-slbtn db-slbtn-prev" id="dbSlPrev" aria-label="이전 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m14.5 5-7 7 7 7"/></svg></button>
+        <button type="button" class="db-slbtn db-slbtn-next" id="dbSlNext" aria-label="다음 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="db-dots" id="dbDots" aria-label="배너 위치"></div>
     </section>
 
+    <div class="db-wrap">
+      <!-- 📢 주요 전달 사항 (기존 보드 그대로 · 날짜 배지 자동) -->
+      <section class="notice-board db-notice" id="dbNotice" aria-label="📢 동림주류 주요 전달 사항">
+      <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
+      <!-- [공지 문구·이미지 슬롯] 전달 사항 문구·포스터는 이 박스 안에 넣습니다 (예: <p>…</p> 또는 <img src="notice_01.jpg" alt="공지 포스터" />) -->
+      <div class="nb-slot nb-text" id="noticeBoardSlot">
+        <span class="nb-badge">12.23 안내 · 연말연시 필독</span>
+        <p class="nb-headline">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</p>
+        <ol class="nb-points">
+          <li class="nb-point">
+            <span class="nb-num" aria-hidden="true">1</span>
+            <div class="nb-body">
+              <p class="nb-label">출생연도 기준</p>
+              <p class="nb-desc">12월 31일 24시까지 <b class="nb-navy">2007년생</b><br>· 1월 1일 0시부터 <b class="nb-orange">2008년생</b></p>
+              <p class="nb-warn">⚠ 자정 전 판매 주의!</p>
+            </div>
+          </li>
+          <li class="nb-point">
+            <span class="nb-num" aria-hidden="true">2</span>
+            <div class="nb-body">
+              <p class="nb-label">영업정지 기준</p>
+              <p class="nb-desc">적발 시(음식점·주점)<br><b class="nb-orange">1차 7일 · 2차 1개월 · 3차 2개월</b></p>
+            </div>
+          </li>
+          <li class="nb-point">
+            <span class="nb-num" aria-hidden="true">3</span>
+            <div class="nb-body">
+              <p class="nb-label">피해 예방 체크</p>
+              <p class="nb-desc">위조·타인 신분증 확인 <b class="nb-navy">CCTV 영상 확보</b><br>· 알바생 <b class="nb-orange">사전 교육·서명·안내문 기록</b></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      </section>
+
+      <!-- 2단 비대칭 벤토 카드 그리드 -->
+      <div class="db-bento">
+        <button type="button" class="db-tile db-tile-big" data-open="liquor-lineup" aria-label="📚 동림주류 주류 라인업 — 15개 주종 562개 상품 사진으로 바로 찾기">
+          <span class="db-tile-t">📚 주류<br />라인업</span>
+          <span class="db-tile-s">15개 주종 · 562개 상품<br />사진으로 바로 찾기</span>
+          <span class="db-tile-go">바로 보기 →</span>
+          <span class="db-tile-fig" aria-hidden="true">🍶</span>
+        </button>
+        <button type="button" class="db-tile db-tile-sm" data-open="sales-upgrade" aria-label="📈 매장 매출 업그레이드 노트">
+          <span class="db-tile-t">📈 매출 업그레이드 노트</span>
+          <span class="db-tile-s">만화 가이드 · 성장 인사이트 · 동네 상권</span>
+        </button>
+        <button type="button" class="db-tile db-tile-sm" data-open="ai-promo" aria-label="📢 AI 홍보물 제작소 — 홍보 자가진단 · 리뷰 답글 · 플레이스 사진 디자인">
+          <span class="db-tile-t">📢 AI 홍보물 제작소</span>
+          <span class="db-tile-s">홍보 자가진단 · 리뷰 답글 · 사진 디자인</span>
+        </button>
+      </div>
+
+      <div class="db-bento">
+        <button type="button" class="db-tile db-tile-sm" data-open="local-news" aria-label="📍 경남·부산 지역 새 소식">
+          <span class="db-tile-t">📍 경남·부산 지역 새 소식</span>
+          <span class="db-tile-s">경남도청 · 시군별 지원사업</span>
+        </button>
+        <button type="button" class="db-tile db-tile-sm" data-open="benefit-mall" aria-label="🎁 거래처 전용 혜택몰">
+          <span class="db-tile-t">🎁 거래처 전용 혜택몰</span>
+          <span class="db-tile-s">AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</span>
+        </button>
+      </div>
+
+      <!-- 🤝 소개 이벤트 배너 (기존 하단 배너 유지) -->
+      <button type="button" class="db-event" data-open="namecard-share" aria-label="🤝 주변 사장님 소개하고 주류 선물 받기 — 이벤트 참여·명함 공유하기">
+        <span class="db-event-badge">소개 이벤트</span>
+        <span class="db-event-t">🤝 주변 사장님 소개하고 🍾 감사 주류 선물 받기</span>
+        <span class="db-event-s">📚 매달 베스트셀러 「장사는 설계다」 도서 추첨</span>
+        <span class="db-event-btn">👉 이벤트 참여 · 명함 공유하기 →</span>
+      </button>
+
+      <!-- 🛠️ 매장 운영 실전 도구함 2×2 -->
+      <section class="db-tools" id="dbTools" aria-label="🛠️ 매장 운영 실전 도구함">
+        <h2 class="db-tools-t">🛠️ 매장 운영 실전 도구함</h2>
+        <div class="db-tools-grid">
+          <button type="button" class="db-tool db-tool-hot" data-open="calc" aria-label="술 팔면 얼마 남을까? 주류 수익 계산기">
+            <span class="db-tool-ic" aria-hidden="true">🧮</span>
+            <span class="db-tool-b">주류 수익 계산기</span>
+            <span class="db-tool-s">술 팔면 얼마 남을까?</span>
+          </button>
+          <button type="button" class="db-tool" data-open="place-rank" aria-label="내 가게 네이버 순위 보기">
+            <span class="db-tool-ic" aria-hidden="true">🔍</span>
+            <span class="db-tool-b">내 매장 순위 확인</span>
+            <span class="db-tool-s"><span class="db-live">실시간</span> 네이버 순위</span>
+          </button>
+          <button type="button" class="db-tool" data-open="ai-promo" data-ai-tab="check" aria-label="무료 매장 홍보 자가진단">
+            <span class="db-tool-ic" aria-hidden="true">📣</span>
+            <span class="db-tool-b">홍보 자가진단</span>
+            <span class="db-tool-s">홍보 점수 · 문구 만들기</span>
+          </button>
+          <a class="db-tool" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM" aria-label="생맥주 CO2 압력 조절 영상 — 유튜브 바로 보기">
+            <span class="db-tool-ic" aria-hidden="true">🍺</span>
+            <span class="db-tool-b">생맥주 CO2 압력</span>
+            <span class="db-tool-s">조절 영상 보기 ▶</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 🚚 기존 트럭 카드 -->
+      <section class="db-truck" aria-label="동림주류 · 주류해결사 주상돈 상무">
+        <img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/hero_truck.jpg" alt="DONGLIM LIQUOR 주류해결사 주상돈 상무 010-4554-4145" decoding="async" />
+      </section>
+
+      <p class="db-foot">동림주류 사장님 라운지 · 주류해결사 주상돈 상무 <a href="tel:01045544145">010-4554-4145</a></p>
+    </div>
   </div>
 
   <section class="view-window" id="view-archive" data-view="archive" hidden aria-hidden="true">
@@ -3305,7 +3677,7 @@
           <button type="button" class="toggle-chip" data-req="업소용 정수기 렌탈" aria-pressed="false"><span aria-hidden="true">💧</span> 업소용 정수기 렌탈</button>
           <button type="button" class="toggle-chip" data-req="매장 화재보험" aria-pressed="false"><span aria-hidden="true">🛡️</span> 매장 화재보험</button>
           <button type="button" class="toggle-chip" data-req="튀김케어" aria-pressed="false"><span aria-hidden="true">🍟</span> 튀김케어 (기름 많이 쓰는 매장)</button>
-          <button type="button" class="toggle-chip" data-req="절세 컨설팅" aria-pressed="false"><span aria-hidden="true">🧾</span> 절세 컨설팅</button>
+          <button type="button" class="toggle-chip" data-req="운영비 절감 컨설팅" aria-pressed="false"><span aria-hidden="true">🧾</span> 운영비 절감 컨설팅</button>
         </div>
         <p class="cost-chip-note">※ 인터넷 결합 시 포스기 무상 지원 가능</p>
       </div>
@@ -3983,6 +4355,144 @@
 
     <div class="fr-callbar">
       <a class="fr-call" href="tel:01045544145">📞 주상돈 상무 상담 <b>010-4554-4145</b></a>
+    </div>
+  </div>
+
+  <!-- ═══ ≡ 전체 메뉴 (동백전 햄버거 메뉴 화면 스타일) ═══ -->
+  <div class="db-drawer" id="dbDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <div class="db-dw-in">
+      <div class="db-dw-top">
+        <button type="button" class="db-dw-ico" id="dbDwHome" aria-label="홈으로 (메뉴 닫기)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.6 9.4v11.2h12.8V9.4"/><path d="M9.8 20.6v-5.2h4.4v5.2"/></svg></button>
+        <div class="db-dw-topright">
+          <button type="button" class="db-dw-ico" id="dbDwBell" aria-label="주요 전달 사항 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.6 8.5-2.6 8.5h17.2S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></svg></button>
+          <button type="button" class="db-dw-ico" data-open="namecard-share" aria-label="명함 · 소개 이벤트 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.4" cy="10.6" r="1.9"/><path d="M12.8 9.6h5.2M12.8 13.4h5.2M5.7 16c.7-1.6 1.6-2.4 2.7-2.4s2 .8 2.7 2.4"/></svg></button>
+          <button type="button" class="db-dw-ico" id="dbDwClose" aria-label="전체 메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+
+      <button type="button" class="db-dw-profile" data-open="namecard-share" aria-label="주상돈 상무님 명함 · 연락처 보기">
+        <span class="db-dw-ava" aria-hidden="true"><img src="https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/donglim_logo.png" alt="" width="44" height="44" decoding="async" /></span>
+        <span class="db-dw-name">주상돈 상무님 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span>
+      </button>
+
+      <div class="db-dw-tabs" role="tablist" aria-label="메뉴 구분">
+        <button type="button" class="db-dw-tab on" role="tab" id="dbTabLiquor" aria-selected="true" aria-controls="dbPanelLiquor" data-dbtab="liquor">동림주류</button>
+        <button type="button" class="db-dw-tab" role="tab" id="dbTabPlatform" aria-selected="false" aria-controls="dbPanelPlatform" data-dbtab="platform">사장님 플랫폼</button>
+      </div>
+
+      <div class="db-dw-body">
+        <div class="db-dw-quick" aria-label="빠른 메뉴">
+          <button type="button" class="db-dw-q" data-db-notice><span class="db-dw-q-ic db-q-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><path d="M3.8 9.9v4.2h3l6.6 3.7V6.2L6.8 9.9h-3z"/><path d="M16.8 9.2a4.2 4.2 0 0 1 0 5.6"/></svg></span><span>공지사항</span></button>
+          <a class="db-dw-q" href="tel:01045544145"><span class="db-dw-q-ic db-q-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><path d="M6.7 3.9 9 3.3l1.7 3.9-1.9 1.4a12.6 12.6 0 0 0 5.7 5.7l1.4-1.9 3.9 1.7-.6 2.3a1.9 1.9 0 0 1-2 1.4C10.6 17.2 6.8 13.4 5.2 5.8a1.9 1.9 0 0 1 1.5-1.9z"/></svg></span><span>전화상담</span></a>
+          <button type="button" class="db-dw-q" id="dbDwGuideBtn"><span class="db-dw-q-ic db-q-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><circle cx="12" cy="12" r="8.6"/><path d="M12 10.9v5.2"/><circle cx="12" cy="8" r="0.95" fill="currentColor" stroke="none"/></svg></span><span>이용안내</span></button>
+          <button type="button" class="db-dw-q" data-open="namecard-share"><span class="db-dw-q-ic db-q-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><rect x="3.6" y="8.6" width="16.8" height="3.8" rx="1.1"/><path d="M5.2 12.4v6.8h13.6v-6.8M12 8.6v10.6"/><path d="M12 8.5c-1.5-3.4-5-4.2-5.5-2.1-.5 1.8 3 2.1 5.5 2.1zm0 0c1.5-3.4 5-4.2 5.5-2.1.5 1.8-3 2.1-5.5 2.1z"/></svg></span><span>소개이벤트</span></button>
+          <button type="button" class="db-dw-q" data-open="local-news"><span class="db-dw-q-ic db-q-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.9"><path d="M12 21s6.6-5.8 6.6-11A6.6 6.6 0 0 0 5.4 10c0 5.2 6.6 11 6.6 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span>지역소식</span></button>
+        </div>
+
+        <button type="button" class="db-dw-notice" data-db-notice aria-label="공지 — 최신 주요 전달 사항 보기">
+          <b>공지</b><span class="db-dw-notice-tx" id="dbDwNoticeTx">2027년 1월 1일 0시부터 2008년생 주류 판매 가능!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg>
+        </button>
+
+        <!-- 탭 1: 동림주류 -->
+        <div class="db-dw-panel" id="dbPanelLiquor" role="tabpanel" aria-labelledby="dbTabLiquor" data-dbpanel="liquor">
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>주류 라인업</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="liquor-lineup"><span class="db-acc-t">📚 전체 주류 라인업<small>15개 주종 · 562개 품목</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="new-liquors"><span class="db-acc-t">🆕 새로 나온 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="recommended-liquors"><span class="db-acc-t">⭐ 사장님 추천 술</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>동림주류 소식</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-db-notice><span class="db-acc-t">📢 동림주류 주요 전달 사항</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="local-news"><span class="db-acc-t">📍 경남·부산 지역 새 소식</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 1분 최신 장사 뉴스</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>소개 · 혜택</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🤝 주변 사장님 소개 이벤트<small>감사 주류 선물 증정</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">📚 「장사는 설계다」 도서 추첨</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>내 명함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="namecard-share"><span class="db-acc-t">🪪 주상돈 상무 명함 보기<small>명함 공유 · 소개 성사 문자</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <a class="db-acc-item" href="tel:01045544145"><span class="db-acc-t">📞 010-4554-4145 전화하기</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
+            </div>
+          </section>
+        </div>
+
+        <!-- 탭 2: 사장님 플랫폼 -->
+        <div class="db-dw-panel" id="dbPanelPlatform" role="tabpanel" aria-labelledby="dbTabPlatform" data-dbpanel="platform" hidden>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>매출 업그레이드 노트</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="sales-upgrade"><span class="db-acc-t">📈 매출 업그레이드 노트 전체<small>가게 매출 올리는 비법 7가지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 1분 최신 장사 뉴스<small>실전 가이드</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="growth-mind"><span class="db-acc-t">🚀 잘 되는 가게들의 비법<small>성장 인사이트</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="mz-strategy"><span class="db-acc-t">🎯 요즘 젊은 손님 잡는 법<small>MZ 영업 전략</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="commercial-area"><span class="db-acc-t">📍 우리 동네 상권 분석</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="local-news"><span class="db-acc-t">📍 경남·부산 지역 새 소식</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="beer-manager"><span class="db-acc-t">🍺 생맥주 맛 차별화하기<small>비어매니저 생맥주 관 청소</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <a class="db-acc-item" href="#franchise"><span class="db-acc-t">🏪 검증된 프랜차이즈 업종 변경</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>AI 홍보물 제작소</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">① 홍보 자가진단<small>무료 홍보 점수 · 부족한 점 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="reply"><span class="db-acc-t">② 리뷰 답글<small>손님 리뷰에 바로 붙여넣는 답글</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="photo"><span class="db-acc-t">③ 플레이스 사진 디자인<small>네이버 플레이스 사진 신청</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>매장 운영 실전 도구함</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="calc"><span class="db-acc-t">🧮 주류 수익 계산기<small>술 팔면 얼마 남을까?</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="place-rank"><span class="db-acc-t">🔍 내 매장 순위 확인<small>실시간 · 네이버 모바일 순위</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="ai-promo" data-ai-tab="check"><span class="db-acc-t">📣 홍보 자가진단 · 문구 생성<small>홍보 점수 · 문구 만들기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <a class="db-acc-item" href="https://youtu.be/ZfQFdQt2xVg?si=JgpuyfLhVC0-VLAM"><span class="db-acc-t">🍺 생맥주 CO2 압력 조절 영상<small>유튜브 바로 보기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
+            </div>
+          </section>
+          <section class="db-acc open">
+            <button type="button" class="db-acc-head" aria-expanded="true"><span>거래처 전용 혜택몰</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
+            <div class="db-acc-body">
+              <button type="button" class="db-acc-item" data-open="benefit-mall"><span class="db-acc-t">🎁 거래처 전용 혜택몰 전체<small>무료 혜택 · 지원받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="callback-trial"><span class="db-acc-t">📱 개인 프로필 · 콜백 서비스<small>AI 30일 무료 체험</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="cost-consulting"><span class="db-acc-t">💼 매장 운영비 절감 컨설팅<small>무료 절감 진단 · 자료 받기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </section>
+          <p class="db-dw-hint">※ 다른 창을 열었다가 닫으면 이 메뉴 화면이 아니라 홈으로 돌아옵니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 📖 라운지 이용안내 시트 ═══ -->
+  <div class="db-sheet" id="dbGuide" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dbGuideT">
+    <div class="db-sheet-back" data-db-guide-close></div>
+    <div class="db-sheet-card">
+      <div class="db-sheet-top">
+        <h2 id="dbGuideT">📖 라운지 이용안내</h2>
+        <button type="button" class="db-sheet-close" data-db-guide-close aria-label="이용안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p class="db-sheet-lead">사장님이 자주 찾는 메뉴를 모았습니다. 눌러서 바로 이동해 보세요.</p>
+      <ul class="db-sheet-list">
+        <li><button type="button" class="db-sheet-item" data-db-notice><span><b>📢 동림주류 주요 전달 사항</b><small>오늘 꼭 챙겨야 할 공지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-open="liquor-lineup"><span><b>📚 동림주류 주류 라인업</b><small>15개 주종 · 562품목 사진으로 찾기</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-open="sales-upgrade"><span><b>📈 매출 업그레이드 노트</b><small>만화 가이드 · 성장 인사이트 · 상권 · 지역 소식</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-open="ai-promo"><span><b>📢 AI 홍보물 제작소</b><small>① 홍보 자가진단 ② 리뷰 답글 ③ 플레이스 사진 디자인</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-open="benefit-mall"><span><b>🎁 거래처 전용 혜택몰</b><small>AI 30일 무료 체험 · 부름 렌탈샵 · 튀김케어</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-db-scroll="#dbTools"><span><b>🛠️ 매장 운영 실전 도구함</b><small>수익 계산기 · 내 매장 순위 · 홍보 자가진단</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+        <li><button type="button" class="db-sheet-item" data-open="namecard-share"><span><b>🤝 주변 사장님 소개 이벤트</b><small>감사 주류 선물 · 「장사는 설계다」 도서 추첨</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button></li>
+      </ul>
+      <a class="db-sheet-call" href="tel:01045544145">📞 주상돈 상무 전화상담 010-4554-4145</a>
     </div>
   </div>
 
@@ -9306,6 +9816,229 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       dd = ("0" + kst.getUTCDate()).slice(-2);
     }
     badge.textContent = mm + "." + dd + " 안내 · 연말연시 필독";
+  })();
+  </script>
+  <script>
+  /* 🧭 2026-12-25 v=98 — 동백전 스타일 홈:
+     스티키 명함·소개 이벤트 카드 접기/펼치기 · 와이드 슬라이드 배너(‹ › · 점) ·
+     ≡ 전체 메뉴(2탭 · 아코디언 · 퀵 아이콘 · 공지 바) · 라운지 이용안내 시트 */
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    var docEl = document.documentElement;
+
+    /* ── 1) 스티키 카드 접기 / 펼치기 ─────────────────────── */
+    var stick = $("dbStick"), stickBtn = $("dbStickToggle");
+    if (stick && stickBtn) {
+      stickBtn.addEventListener("click", function () {
+        var col = stick.classList.toggle("is-collapsed");
+        stickBtn.setAttribute("aria-expanded", col ? "false" : "true");
+        stickBtn.setAttribute("aria-label", col ? "명함 · 소개 이벤트 카드 펼치기" : "명함 · 소개 이벤트 카드 접기");
+      });
+    }
+
+    /* ── 2) 중앙 와이드 슬라이드 배너 ─────────────────────── */
+    var slTrack = $("dbSlides"), slPrev = $("dbSlPrev"), slNext = $("dbSlNext"), slDots = $("dbDots");
+    if (slTrack) {
+      var slEls = Array.prototype.slice.call(slTrack.querySelectorAll(".db-slide"));
+      var dots = [];
+      function slStep() {
+        if (!slEls.length) return 0;
+        var cs = window.getComputedStyle(slTrack);
+        var g = parseFloat(cs.columnGap || cs.gap);
+        if (isNaN(g)) g = 0;
+        return slEls[0].getBoundingClientRect().width + g;
+      }
+      function slIndex() {
+        var stp = slStep();
+        if (!stp) return 0;
+        return Math.max(0, Math.min(slEls.length - 1, Math.round(slTrack.scrollLeft / stp)));
+      }
+      function slUpdate() {
+        var i = slIndex();
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].classList.toggle("on", d === i);
+          if (d === i) dots[d].setAttribute("aria-current", "true"); else dots[d].removeAttribute("aria-current");
+        }
+        var maxLeft = Math.max(0, slTrack.scrollWidth - slTrack.clientWidth);
+        if (slPrev) slPrev.disabled = slTrack.scrollLeft <= 1;
+        if (slNext) slNext.disabled = slTrack.scrollLeft >= maxLeft - 1;
+      }
+      function slGo(i) {
+        if (!slEls.length) return;
+        i = Math.max(0, Math.min(slEls.length - 1, i));
+        try { slTrack.scrollTo({ left: Math.round(i * slStep()), behavior: "smooth" }); }
+        catch (e) { slTrack.scrollLeft = Math.round(i * slStep()); }
+      }
+      if (slDots) {
+        for (var s = 0; s < slEls.length; s++) {
+          (function (n) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "db-dot";
+            b.setAttribute("aria-label", (n + 1) + "번째 배너 보기");
+            b.addEventListener("click", function () { slGo(n); });
+            slDots.appendChild(b);
+            dots.push(b);
+          })(s);
+        }
+      }
+      if (slPrev) slPrev.addEventListener("click", function () { slGo(slIndex() - 1); });
+      if (slNext) slNext.addEventListener("click", function () { slGo(slIndex() + 1); });
+      var slRaf = null;
+      slTrack.addEventListener("scroll", function () {
+        if (slRaf) return;
+        slRaf = window.requestAnimationFrame(function () { slRaf = null; slUpdate(); });
+      }, { passive: true });
+      window.addEventListener("resize", slUpdate);
+      slUpdate();
+    }
+
+    /* ── 3) 홈 안의 요소로 스크롤 (스티키 카드에 가리지 않게 여백) ── */
+    function jumpHome(sel, flash, tries) {
+      tries = tries || 0;
+      closeDrawer();
+      closeSheet();
+      if (docEl.classList.contains("view-open") && tries < 5) {
+        var back = document.querySelector(".view-window.open .view-back");
+        if (back) back.click();
+        setTimeout(function () { jumpHome(sel, flash, tries + 1); }, 200);
+        return;
+      }
+      var el = sel ? document.querySelector(sel) : null;
+      if (!el) {
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+        return;
+      }
+      var st = stick ? stick.getBoundingClientRect().height : 0;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - Math.min(st, 230) - 20;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e2) { window.scrollTo(0, Math.max(0, y)); }
+      if (flash) {
+        el.classList.remove("db-flash");
+        void el.offsetWidth;
+        el.classList.add("db-flash");
+        setTimeout(function () { el.classList.remove("db-flash"); }, 1500);
+      }
+    }
+
+    /* ── 4) ≡ 전체 메뉴 (전체 화면) ───────────────────────── */
+    var drawer = $("dbDrawer"), burger = $("dbBurger");
+    function openDrawer() {
+      if (!drawer) return;
+      drawer.hidden = false;
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      docEl.classList.add("db-drawer-open");
+      if (burger) burger.setAttribute("aria-expanded", "true");
+      drawer.scrollTop = 0;
+      var c = $("dbDwClose");
+      if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function closeDrawer() {
+      if (!drawer || drawer.hidden) return;
+      drawer.classList.remove("open");
+      drawer.hidden = true;
+      drawer.setAttribute("aria-hidden", "true");
+      if (!sheet || sheet.hidden) docEl.classList.remove("db-drawer-open");
+      if (burger) burger.setAttribute("aria-expanded", "false");
+    }
+    if (burger) burger.addEventListener("click", openDrawer);
+    var dwClose = $("dbDwClose");
+    if (dwClose) dwClose.addEventListener("click", closeDrawer);
+    var dwHome = $("dbDwHome");
+    if (dwHome) dwHome.addEventListener("click", function () { closeDrawer(); jumpHome(null); });
+    var dwBell = $("dbDwBell");
+    if (dwBell) dwBell.addEventListener("click", function () { jumpHome("#dbNotice", true); });
+
+    /* ── 5) 📖 라운지 이용안내 시트 ───────────────────────── */
+    var sheet = $("dbGuide");
+    function openSheet() {
+      if (!sheet) return;
+      sheet.hidden = false;
+      sheet.setAttribute("aria-hidden", "false");
+      docEl.classList.add("db-drawer-open");
+    }
+    function closeSheet() {
+      if (!sheet || sheet.hidden) return;
+      sheet.hidden = true;
+      sheet.setAttribute("aria-hidden", "true");
+      if (!drawer || drawer.hidden) docEl.classList.remove("db-drawer-open");
+    }
+
+    if (drawer) {
+      /* 메뉴 항목을 누르면 메뉴를 닫고 해당 창/섹션으로 이동한다. */
+      drawer.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target.closest("[data-open], [data-db-notice], [data-db-scroll], a[href]") : null;
+        if (!t) return;
+        if (t.hasAttribute("data-db-notice")) { jumpHome("#dbNotice", true); return; }
+        if (t.hasAttribute("data-db-scroll")) { jumpHome(t.getAttribute("data-db-scroll"), true); return; }
+        closeDrawer();
+      });
+
+      /* 2탭 전환 (동림주류 / 사장님 플랫폼) */
+      var tabBtns = drawer.querySelectorAll("[data-dbtab]");
+      var panels = drawer.querySelectorAll("[data-dbpanel]");
+      function selectTab(k) {
+        for (var i = 0; i < tabBtns.length; i++) {
+          var on = tabBtns[i].getAttribute("data-dbtab") === k;
+          tabBtns[i].classList.toggle("on", on);
+          tabBtns[i].setAttribute("aria-selected", on ? "true" : "false");
+        }
+        for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-dbpanel") !== k;
+      }
+      for (var tb = 0; tb < tabBtns.length; tb++) {
+        (function (b) {
+          b.addEventListener("click", function () { selectTab(b.getAttribute("data-dbtab")); });
+        })(tabBtns[tb]);
+      }
+
+      /* 아코디언 (− / +) */
+      var accHeads = drawer.querySelectorAll(".db-acc-head");
+      for (var ah = 0; ah < accHeads.length; ah++) {
+        (function (h) {
+          h.addEventListener("click", function () {
+            var acc = h.closest(".db-acc");
+            if (!acc) return;
+            var opened = acc.classList.toggle("open");
+            h.setAttribute("aria-expanded", opened ? "true" : "false");
+            var sign = h.querySelector(".db-acc-sign");
+            if (sign) sign.textContent = opened ? "−" : "+";
+          });
+        })(accHeads[ah]);
+      }
+
+      /* 공지 바 문구는 홈의 최신 주요 전달 사항 제목을 그대로 따라간다. */
+      var hl = document.querySelector("#noticeBoardSlot .nb-headline");
+      var ntx = $("dbDwNoticeTx");
+      if (hl && ntx && hl.textContent.trim()) ntx.textContent = hl.textContent.trim();
+
+      /* 이용안내 버튼 → 시트 열기 */
+      var gBtn = $("dbDwGuideBtn");
+      if (gBtn) gBtn.addEventListener("click", function () { closeDrawer(); openSheet(); });
+    }
+
+    if (sheet) {
+      var closers = sheet.querySelectorAll("[data-db-guide-close]");
+      for (var c2 = 0; c2 < closers.length; c2++) closers[c2].addEventListener("click", closeSheet);
+      sheet.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target.closest("[data-open], [data-db-notice], [data-db-scroll]") : null;
+        if (!t) return;
+        if (t.hasAttribute("data-db-notice")) { jumpHome("#dbNotice", true); return; }
+        if (t.hasAttribute("data-db-scroll")) { jumpHome(t.getAttribute("data-db-scroll"), true); return; }
+        closeSheet();
+      });
+    }
+
+    /* 상단 헤더: 로고 누르면 맨 위로 · 알림 누르면 주요 전달 사항으로 */
+    var brand = $("dbBrand");
+    if (brand) brand.addEventListener("click", function () { jumpHome(null); });
+    var topBell = $("dbTopBell");
+    if (topBell) topBell.addEventListener("click", function () { jumpHome("#dbNotice", true); });
+
+    /* Esc: 시트 → 메뉴 순서로 닫기 */
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (sheet && !sheet.hidden) { closeSheet(); return; }
+      if (drawer && !drawer.hidden) closeDrawer();
+    });
   })();
   </script>
 </body>
