@@ -3,6 +3,8 @@
     { "source": "/health", "destination": "/api/place-rank?action=health" },
     { "source": "/search", "destination": "/api/place-rank?action=search" },
     { "source": "/place", "destination": "/api/place-rank?action=place" },
-    { "source": "/check", "destination": "/api/place-rank?action=check" }
+    { "source": "/check", "destination": "/api/place-rank?action=check" },
+    { "source": "/attendance", "destination": "/attendance-checkin.html" },
+    { "source": "/attendance-admin", "destination": "/attendance-admin.html" }
   ]
 }

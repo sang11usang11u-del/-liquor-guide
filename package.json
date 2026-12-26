@@ -1,0 +1,11 @@
+{
+  "name": "donglim-liquor-guide",
+  "private": true,
+  "description": "동림주류 사장님 라운지 — 정적 페이지 + Vercel 서버리스 함수(place-rank, attendance)",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
