@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 119;</script>
+  <script>window.__LOUNGE_VER__ = 120;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 119;
+    var VER = window.__LOUNGE_VER__ || 120;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=119" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=120" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=119" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=120" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2614,6 +2614,14 @@ pointer-events: none;
 .at-edit{display:flex;align-items:center;gap:6px;margin-top:7px}
 .at-edit .tool-input{flex:1;min-width:0;min-height:46px;padding:6px 8px;font-size:16px}
 .at-bk #atCsv{grid-column:1/-1}
+/* v=120 📱 알바생 QR 실시간 출퇴근 배너 */
+.at-qr{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,#1E3A8A,#1E40AF);color:#fff;text-decoration:none;box-shadow:0 6px 16px rgba(30,58,138,.22)}
+.at-qr:active{transform:scale(.99)}
+.at-qr-ic{font-size:26px;flex:none;line-height:1}
+.at-qr-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.at-qr-tx b{font-size:17px;font-weight:900;line-height:1.25;color:#fff}
+.at-qr-tx small{font-size:12.5px;font-weight:700;opacity:.92;line-height:1.35;color:#DBEAFE}
+.at-qr-go{flex:none;font-size:13px;font-weight:900;background:#fff;color:#1E3A8A;border-radius:999px;padding:7px 10px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4287,6 +4295,7 @@ pointer-events: none;
 <div class="view-body tool-body">
 <div class="tool-head"><h2>⏰ 알바·직원 출퇴근 기록기</h2><p>출근·퇴근 버튼 한 번으로 근무시간과 이번 달 예상 급여를 자동 계산합니다.</p></div>
 <div class="lv-safe">🔒 각자 휴대폰에만 따로 저장돼 다른 사장님과 절대 섞이지 않습니다. (외부 전송 없음)</div>
+<a class="at-qr" href="https://donglim-liquor-guide.vercel.app/attendance-admin.html" target="_blank" rel="noopener"><span class="at-qr-ic">📱</span><span class="at-qr-tx"><b>알바생 QR 실시간 출퇴근(관리자 페이지)</b><small>매장 QR 출력 → 알바생이 찍으면 출근·퇴근이 사장님 화면에 바로 저장</small></span><span class="at-qr-go">열기 →</span></a>
 <div class="tool-card">
 <div class="tool-card-title">직원 등록 <small>이름 + 시급(선택)</small></div>
 <div class="tool-grid2">
@@ -8746,7 +8755,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 119;
+              var extVer = window.__LOUNGE_VER__ || 120;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -11424,7 +11433,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 119; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 120; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A8A">
+<meta name="robots" content="noindex, nofollow">
+<title>출근·퇴근 확인 · 동림주류 사장님 라운지</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#EEF2F7;color:#0F172A;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.hero{background:linear-gradient(160deg,#1E3A8A 0%,#1E40AF 55%,#2563EB 100%);color:#fff;padding:24px 20px 28px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 12px 26px rgba(30,58,138,.25)}
+.hero-brand{font-size:13px;font-weight:700;letter-spacing:.2px;opacity:.88}
+.hero h1{margin:8px 0 12px;font-size:30px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.clock{font-size:56px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.date-line{margin-top:4px;font-size:15px;font-weight:600;opacity:.88}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px calc(34px + env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.lbl{display:block;font-size:14px;font-weight:800;color:#1E3A8A;margin-bottom:6px}
+.name-input{width:100%;font:inherit;font-size:22px;font-weight:800;padding:14px 16px;border-radius:14px;border:2px solid #CBD5E1;outline:none;background:#F8FAFC;color:#0F172A}
+.name-input:focus{border-color:#1E40AF;background:#fff;box-shadow:0 0 0 4px rgba(30,64,175,.14)}
+.name-input.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hint{margin-top:8px;font-size:13px;color:#64748B;font-weight:600}
+.msg{margin-top:12px;padding:13px 15px;border-radius:14px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:15px;font-weight:800;line-height:1.45}
+.msg.info{background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A}
+.status-card{margin-top:12px;padding:14px 16px;border-radius:16px;font-size:17px;font-weight:800;line-height:1.45;background:#EFF6FF;color:#1E3A8A;border:1px solid #BFDBFE}
+.status-card.work{background:#ECFDF5;color:#166534;border-color:#BBF7D0}
+.status-card.done{background:#F1F5F9;color:#334155;border-color:#CBD5E1}
+.status-card.none{background:#FFF7ED;color:#9A3412;border-color:#FED7AA}
+.btns{margin-top:16px;display:grid;gap:12px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:84px;border:0;border-radius:22px;font:inherit;font-size:27px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 10px 20px rgba(15,23,42,.16);transition:transform .08s ease,filter .15s ease;-webkit-tap-highlight-color:transparent;letter-spacing:.5px}
+.big:active{transform:scale(.975)}
+.big.in{background:linear-gradient(160deg,#22C55E,#15803D)}
+.big.out{background:linear-gradient(160deg,#EF4444,#B91C1C)}
+.big:disabled{filter:grayscale(.5) opacity(.6);cursor:default}
+.big-ic{font-size:28px}
+.card-title{font-size:15px;font-weight:900;color:#1E3A8A;margin-bottom:8px}
+.recent-list{display:grid;gap:8px}
+.rec{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:11px 13px}
+.rec-main{font-size:17px;font-weight:800;color:#0F172A}
+.rec-sub{font-size:14px;font-weight:700;color:#475569;margin-top:2px}
+.rec-tag{flex:none;font-size:13px;font-weight:900;padding:5px 10px;border-radius:999px;background:#DCFCE7;color:#166534;white-space:nowrap}
+.rec-tag.off{background:#E2E8F0;color:#334155}
+.empty{font-size:15px;font-weight:600;color:#64748B;line-height:1.5}
+.foot{margin-top:16px;font-size:13px;font-weight:600;color:#64748B;text-align:center;line-height:1.5}
+.fatal{padding:26px 18px;text-align:center}
+.fatal-ic{font-size:46px}
+.fatal-t{font-size:23px;font-weight:900;margin-top:8px}
+.fatal-s{font-size:16px;font-weight:600;color:#475569;margin-top:8px;line-height:1.5}
+/* 확인 시트 */
+.sheet-wrap{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet-wrap[hidden]{display:none}
+.sheet{background:#fff;border-radius:24px;width:100%;max-width:460px;padding:22px 20px 20px;text-align:center;box-shadow:0 -10px 40px rgba(15,23,42,.3)}
+.sheet-emoji{font-size:42px;line-height:1}
+.sheet-title{font-size:24px;font-weight:900;margin-top:6px;color:#0F172A}
+.sheet-text{font-size:22px;font-weight:800;color:#1E3A8A;margin-top:8px}
+.sheet-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:18px}
+.sb{min-height:62px;border:0;border-radius:16px;font:inherit;font-size:20px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sb:active{transform:scale(.98)}
+.sb.cancel{background:#E2E8F0;color:#334155}
+.sb.ok{background:linear-gradient(160deg,#EA580C,#C2410C);color:#fff}
+.sb.wide{width:100%;margin-top:16px}
+.done-badge{font-size:64px;line-height:1}
+.done-title{font-size:32px;font-weight:900;color:#15803D;margin-top:4px}
+.done-text{font-size:22px;font-weight:800;margin-top:6px;color:#0F172A}
+.done-sub{font-size:19px;font-weight:800;color:#334155;margin-top:8px;line-height:1.4}
+body.result .sheet-wrap#sheetWrap{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-brand">동림주류 사장님 라운지 · QR 출퇴근</div>
+  <h1 id="storeName">매장 확인 중…</h1>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date-line" id="dateLine">—</div>
+</header>
+
+<main class="wrap">
+  <div id="msg" class="msg" hidden></div>
+
+  <div id="mainArea">
+    <section class="card">
+      <label class="lbl" for="nameInput">내 이름</label>
+      <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="예: 김민수" autocomplete="name" enterkeyhint="done" />
+      <div class="hint">이 기기에 이름이 기억돼 다음부터 자동으로 채워져요.</div>
+    </section>
+
+    <section id="statusCard" class="status-card" hidden></section>
+
+    <section class="btns">
+      <button id="btnIn" class="big in" type="button"><span class="big-ic">🟢</span>출근 확인</button>
+      <button id="btnOut" class="big out" type="button"><span class="big-ic">🔴</span>퇴근 확인</button>
+    </section>
+
+    <section class="card">
+      <div class="card-title">오늘 내 기록</div>
+      <div id="recentList" class="recent-list"></div>
+    </section>
+
+    <p class="foot">여기서 누른 출근·퇴근은 사장님 관리자 화면에 바로 저장됩니다.</p>
+  </div>
+</main>
+
+<div id="sheetWrap" class="sheet-wrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-emoji" id="sheetEmoji">🟢</div>
+    <div class="sheet-title" id="sheetTitle">출근 처리할까요?</div>
+    <div class="sheet-text" id="sheetText">—</div>
+    <div class="sheet-btns">
+      <button id="sheetCancel" class="sb cancel" type="button">취소</button>
+      <button id="sheetOk" class="sb ok" type="button">네, 확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="doneWrap" class="sheet-wrap" hidden>
+  <div class="sheet done-sheet" role="dialog" aria-modal="true">
+    <div class="done-badge" id="doneBadge">✅</div>
+    <div class="done-title" id="doneTitle">출근 완료!</div>
+    <div class="done-text" id="doneText">—</div>
+    <div class="done-sub" id="doneSub"></div>
+    <button id="doneClose" class="sb ok wide" type="button">확인</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var qs = new URLSearchParams(location.search);
+  var code = String(qs.get("s") || qs.get("code") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  var STORE_KEY = "dl_attend_store_v1";
+  var NAME_KEY = "dl_attend_name_v4";
+  if (code) {
+    try { localStorage.setItem(STORE_KEY, code); } catch (e) {}
+  } else {
+    try { code = localStorage.getItem(STORE_KEY) || ""; } catch (e) {}
+  }
+  var API = location.hostname.indexOf(".vercel.app") !== -1 ? "/api/attendance" : "https://donglim-liquor-guide.vercel.app/api/attendance";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var storeName = "";
+  var staffName = "";
+  try { staffName = localStorage.getItem(NAME_KEY) || ""; } catch (e) {}
+  var working = false;
+  var today = null;
+  var openInfo = null;
+  var busy = false;
+  var pendingType = "";
+
+  function fmtMin(m) {
+    m = Math.max(0, Math.round(m || 0));
+    var h = Math.floor(m / 60), r = m % 60;
+    return h > 0 ? (r > 0 ? h + "시간 " + r + "분" : h + "시간") : r + "분";
+  }
+  function won(n) { return Number(n || 0).toLocaleString("ko-KR"); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* KST 실시간 시계 */
+  var clockFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+  var hmFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  var dateFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric", weekday: "long" });
+  function tick() {
+    var d = new Date();
+    $("clock").textContent = clockFmt.format(d);
+    $("dateLine").textContent = dateFmt.format(d);
+  }
+  tick();
+  setInterval(tick, 500);
+
+  function showMsg(text, info) {
+    var m = $("msg");
+    if (!text) { m.hidden = true; m.textContent = ""; return; }
+    m.textContent = text;
+    m.className = "msg" + (info ? " info" : "");
+    m.hidden = false;
+  }
+  function curName() {
+    return $("nameInput").value.replace(/\s+/g, " ").trim().slice(0, 20);
+  }
+  function saveName(v) {
+    try { if (v) localStorage.setItem(NAME_KEY, v); else localStorage.removeItem(NAME_KEY); } catch (e) {}
+  }
+
+  function api(action, payload) {
+    return fetch(API + "?action=" + encodeURIComponent(action), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload || {})
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        return { status: res.status, data: data || { ok: false, message: "응답을 받지 못했어요. 잠시 뒤 다시 눌러 주세요." } };
+      });
+    });
+  }
+
+  function fatal(title, sub) {
+    $("mainArea").innerHTML =
+      '<div class="card fatal"><div class="fatal-ic">📷</div><div class="fatal-t">' + esc(title) + '</div><div class="fatal-s">' + esc(sub) + "</div></div>";
+  }
+
+  function render() {
+    $("storeName").textContent = storeName || "매장 확인 중…";
+    var name = staffName;
+    var st = $("statusCard");
+    var list = $("recentList");
+
+    if (!name) {
+      st.hidden = true;
+      list.innerHTML = '<div class="empty">이름을 입력하면 오늘 내 출근·퇴근 기록이 여기에 보여요.</div>';
+      return;
+    }
+
+    if (working) {
+      var ot = openInfo && openInfo.inTime ? openInfo.inTime : "";
+      var od = openInfo && openInfo.date ? openInfo.date : "";
+      var extra = od && today && od !== today.date ? " (" + od + " 출근)" : "";
+      st.className = "status-card work";
+      st.textContent = "🟢 " + name + "님은 " + ot + "에 출근해서 근무 중이에요." + extra;
+      st.hidden = false;
+    } else if (today && today.done && today.done.length) {
+      var last = today.done[today.done.length - 1];
+      st.className = "status-card done";
+      st.textContent = "✅ 오늘 퇴근 완료 · 마지막 퇴근 " + last.outTime + " · 오늘 총 " + fmtMin(today.doneMinutes);
+      st.hidden = false;
+    } else {
+      st.className = "status-card none";
+      st.textContent = "오늘은 아직 기록이 없어요. 출근할 때 🟢 출근 확인을 눌러 주세요.";
+      st.hidden = false;
+    }
+
+    var html = "";
+    if (working) {
+      var min = (openInfo && openInfo.minutesSoFar) || 0;
+      html += '<div class="rec"><div><div class="rec-main">🟢 출근 ' + esc(openInfo ? openInfo.inTime : "") + '</div><div class="rec-sub">근무 중' + (min ? " · " + fmtMin(min) + " 경과" : "") + '</div></div><span class="rec-tag">근무 중</span></div>';
+    }
+    if (today && today.done && today.done.length) {
+      today.done.forEach(function (r) {
+        html += '<div class="rec"><div><div class="rec-main">출근 ' + esc(r.inTime) + ' → 퇴근 ' + esc(r.outTime) + '</div><div class="rec-sub">근무 ' + fmtMin(r.minutes) + '</div></div><span class="rec-tag off">' + fmtMin(r.minutes) + '</span></div>';
+      });
+    }
+    list.innerHTML = html || '<div class="empty">아직 오늘 기록이 없어요.</div>';
+  }
+
+  function refresh() {
+    if (!code) {
+      fatal("QR 코드를 다시 찍어 주세요", "매장에 붙은 QR을 휴대폰 카메라로 다시 찍으면 바로 열려요.");
+      return Promise.resolve();
+    }
+    var payload = { storeCode: code };
+    if (curName()) payload.staffName = curName();
+    return api("status", payload).then(function (r) {
+      if (r.data && r.data.ok) {
+        storeName = r.data.storeName || storeName;
+        staffName = curName();
+        working = !!r.data.working;
+        openInfo = r.data.open || null;
+        today = r.data.today || null;
+        showMsg("");
+        render();
+      } else if (r.status === 404) {
+        fatal("매장을 찾을 수 없어요", "매장에 붙은 QR을 다시 찍어 주세요. 사장님이 새 매장을 다시 만들었을 수 있어요.");
+      } else {
+        showMsg((r.data && r.data.message) || "불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+      }
+    }).catch(function () {
+      showMsg("연결이 잠시 끊겼어요. 잠시 뒤 다시 시도해 주세요.", true);
+    });
+  }
+
+  function openSheet(type) {
+    var name = curName();
+    if (!name) {
+      var inp = $("nameInput");
+      inp.classList.remove("shake");
+      void inp.offsetWidth;
+      inp.classList.add("shake");
+      inp.focus();
+      showMsg("이름을 먼저 입력해 주세요.");
+      return;
+    }
+    if (name !== staffName) { staffName = name; saveName(name); }
+    pendingType = type;
+    var isIn = type === "in";
+    $("sheetEmoji").textContent = isIn ? "🟢" : "🔴";
+    $("sheetTitle").textContent = isIn ? "출근 처리할까요?" : "퇴근 처리할까요?";
+    $("sheetText").textContent = name + "님 / " + hmFmt.format(new Date()) + " " + (isIn ? "출근" : "퇴근");
+    $("sheetWrap").hidden = false;
+  }
+  function closeSheet() { $("sheetWrap").hidden = true; pendingType = ""; }
+
+  function setBusy(b) {
+    busy = b;
+    $("btnIn").disabled = b;
+    $("btnOut").disabled = b;
+  }
+
+  function doPunch(type) {
+    if (busy) return;
+    setBusy(true);
+    var name = curName();
+    api("punch", { storeCode: code, staffName: name, type: type }).then(function (r) {
+      setBusy(false);
+      var d = r.data || {};
+      if (d.today) { today = d.today; }
+      if (d.ok) {
+        working = !!d.working;
+        if (type === "in") {
+          openInfo = { inTime: d.time, date: d.date, minutesSoFar: 0 };
+          $("doneBadge").textContent = "🟢";
+          $("doneTitle").textContent = "출근 완료!";
+          $("doneText").textContent = d.staffName + "님 · " + d.time + " 출근";
+          $("doneSub").textContent = "사장님 관리자 화면에 바로 저장됐어요.";
+        } else {
+          openInfo = null;
+          $("doneBadge").textContent = "✅";
+          $("doneTitle").textContent = "퇴근 완료!";
+          $("doneText").textContent = d.staffName + "님 · " + d.time + " 퇴근";
+          $("doneSub").textContent = "근무 " + fmtMin(d.minutes) + (d.wage ? " · 예상 급여 " + won(d.pay) + "원" : "");
+        }
+        showMsg("");
+        render();
+        $("doneWrap").hidden = false;
+      } else if (r.status === 409 || r.status === 400 || r.status === 404) {
+        // 이미 출근/출근 기록 없음 등 → 안내 후 상태 갱신
+        if (d.code === "ALREADY_IN") { working = true; openInfo = d.open || openInfo; }
+        if (d.code === "NO_IN") { working = false; openInfo = null; }
+        render();
+        showMsg(d.message || "처리하지 못했어요.");
+      } else {
+        showMsg(d.message || "처리하지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+      }
+    }).catch(function () {
+      setBusy(false);
+      showMsg("연결이 끊겼어요. 인터넷 상태를 확인하고 다시 눌러 주세요.");
+    });
+  }
+
+  $("sheetCancel").addEventListener("click", closeSheet);
+  $("sheetOk").addEventListener("click", function () {
+    var t = pendingType;
+    closeSheet();
+    if (t) doPunch(t);
+  });
+  $("sheetWrap").addEventListener("click", function (e) { if (e.target === $("sheetWrap")) closeSheet(); });
+  $("doneClose").addEventListener("click", function () { $("doneWrap").hidden = true; });
+  $("btnIn").addEventListener("click", function () { openSheet("in"); });
+  $("btnOut").addEventListener("click", function () { openSheet("out"); });
+
+  $("nameInput").value = staffName;
+  $("nameInput").addEventListener("change", function () {
+    var v = curName();
+    staffName = v;
+    saveName(v);
+    showMsg("");
+    refresh();
+  });
+  $("nameInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); this.blur(); }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && code) refresh();
+  });
+
+  render();
+  refresh();
+})();
+</script>
+</body>
+</html>
