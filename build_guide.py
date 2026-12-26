@@ -9,6 +9,9 @@ import re
 
 ROOT = pathlib.Path("work/alcohol-sales-guide")
 INLINE_ARCHIVE = pathlib.Path("work/alcohol-sales-guide-inline-archive")
+# (v=121) 미니앱 전용 WebP 최적화 아카이브 — 최대 720px·q74로 재압축한 만화를 data:image/webp URI로 인라인한다.
+# 원본 JPEG 아카이브(INLINE_ARCHIVE)는 백업으로 그대로 두고, 여기 없는 것만 예전 방식(JPEG data URI)으로 떨어진다.
+INLINE_ARCHIVE_WEBP = pathlib.Path("work/alcohol-sales-guide-inline-archive-webp")
 DEPLOY = pathlib.Path("work/gh_pages_deploy")
 RAW_BASE = "https://raw.githubusercontent.com/sang11usang11u-del/-liquor-guide/main/"
 
@@ -29,6 +32,11 @@ RED_SOFT = "rgba(239, 68, 68, 0.24)"
 def img_src_for_miniapp(card_img: str) -> str:
     if (ROOT / card_img).exists():
         return esc(card_img)
+    # (v=121) WebP 최적화 아카이브 우선(파일명의 확장자와 무관하게 같은 stem의 .webp)
+    wb = INLINE_ARCHIVE_WEBP / (pathlib.PurePosixPath(card_img).stem + ".webp")
+    if wb.exists():
+        b64 = base64.b64encode(wb.read_bytes()).decode("ascii")
+        return f"data:image/webp;base64,{b64}"
     arch = INLINE_ARCHIVE / card_img
     if arch.exists():
         b64 = base64.b64encode(arch.read_bytes()).decode("ascii")
