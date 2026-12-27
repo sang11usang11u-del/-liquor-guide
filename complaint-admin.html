@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A8A">
+<meta name="robots" content="noindex, nofollow">
+<title>고객 불편 접수창 · 관리자 페이지 · 동림주류 사장님 라운지</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#EEF2F7;color:#0F172A;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font:inherit}
+[hidden]{display:none !important}
+
+/* ── 로그인 화면 ── */
+.auth{max-width:520px;margin:0 auto;padding-bottom:40px}
+.auth-hero{background:linear-gradient(160deg,#1E3A8A 0%,#1E40AF 55%,#2563EB 100%);color:#fff;padding:30px 22px 34px;border-radius:0 0 28px 28px;text-align:center;box-shadow:0 12px 26px rgba(30,58,138,.25)}
+.auth-brand{font-size:13px;font-weight:700;opacity:.9}
+.auth-hero h1{margin:8px 0 4px;font-size:28px;font-weight:900;line-height:1.25}
+.auth-hero p{margin:0;font-size:16px;font-weight:700;opacity:.9}
+.auth-card{background:#fff;border:1px solid #E2E8F0;border-radius:20px;margin:16px 14px 0;padding:18px 16px 16px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.auth-msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:15px;font-weight:800;line-height:1.45}
+.auth-msg.ok{background:#ECFDF5;border-color:#BBF7D0;color:#166534}
+.auth-note{margin:14px 4px 0;font-size:13px;font-weight:600;color:#64748B;line-height:1.5;text-align:center}
+.field-lbl{display:block;font-size:14px;font-weight:800;color:#1E3A8A;margin-bottom:6px}
+.input{width:100%;font:inherit;font-size:18px;font-weight:700;padding:13px 14px;border-radius:13px;border:2px solid #CBD5E1;outline:none;background:#F8FAFC;color:#0F172A}
+.input:focus{border-color:#1E40AF;background:#fff;box-shadow:0 0 0 4px rgba(30,64,175,.14)}
+.input.key{letter-spacing:1px}
+.cta{width:100%;min-height:58px;margin-top:14px;border:0;border-radius:16px;background:linear-gradient(160deg,#EA580C,#C2410C);color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 8px 16px rgba(194,65,12,.26);-webkit-tap-highlight-color:transparent}
+.cta:active{transform:scale(.985)}
+.cta:disabled{filter:grayscale(.4) opacity(.65)}
+
+/* ── 앱 화면 ── */
+.app-head{background:linear-gradient(160deg,#1E3A8A 0%,#1E40AF 70%,#2563EB 100%);color:#fff;padding:16px 16px 14px;border-radius:0 0 22px 22px;box-shadow:0 10px 22px rgba(30,58,138,.22);position:sticky;top:0;z-index:20}
+.app-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.app-brand{font-size:12px;font-weight:700;opacity:.88}
+.app-title{margin-top:3px;font-size:22px;font-weight:900;line-height:1.25}
+.app-sub{margin-top:4px;font-size:13px;font-weight:700;opacity:.9}
+.ghost{min-height:42px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#334155;font-size:14px;font-weight:800;padding:0 12px;cursor:pointer}
+.app-head .ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;flex:none}
+.app-body{max-width:640px;margin:0 auto;padding:14px 14px calc(44px + env(safe-area-inset-bottom))}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi-t{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:11px 6px;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.kpi-l{font-size:12px;font-weight:800;color:#64748B}
+.kpi-v{margin-top:3px;font-size:21px;font-weight:900;color:#1E3A8A;line-height:1.2}
+.kpi-t.today .kpi-v{color:#C2410C}
+.tool-row{display:flex;align-items:center;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.select{flex:1;min-width:120px;min-height:44px;font:inherit;font-size:15px;font-weight:800;padding:8px 12px;border-radius:12px;border:2px solid #CBD5E1;background:#fff;color:#0F172A}
+.btn-blue{min-height:44px;border:0;border-radius:12px;background:#1E40AF;color:#fff;font-size:15px;font-weight:800;padding:0 14px;cursor:pointer}
+.btn-blue:active{transform:scale(.98)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 2px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;min-height:42px;padding:0 14px;border-radius:999px;border:2px solid #CBD5E1;background:#fff;color:#334155;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.chip.on{background:#1E3A8A;border-color:#1E3A8A;color:#fff}
+.list{margin-top:10px}
+.card-item{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:13px 14px 12px;margin-bottom:10px;box-shadow:0 3px 10px rgba(15,23,42,.05)}
+.ci-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ci-type{font-size:12.5px;font-weight:900;padding:4px 10px;border-radius:999px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;white-space:nowrap}
+.ci-id{font-size:12px;font-weight:800;color:#64748B;letter-spacing:.2px}
+.ci-at{margin-left:auto;font-size:12.5px;font-weight:800;color:#475569;white-space:nowrap}
+.ci-store{margin-top:7px;font-size:20px;font-weight:900;color:#0F172A;line-height:1.25;overflow-wrap:anywhere}
+.ci-meta{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
+.ci-phone{font-size:17px;font-weight:900;color:#1E40AF;text-decoration:none;letter-spacing:.2px}
+.copy-btn{min-height:36px;border:1px solid #CBD5E1;border-radius:9px;background:#F8FAFC;color:#334155;font-size:12.5px;font-weight:800;padding:0 10px;cursor:pointer}
+.ci-content{margin:9px 0 0;padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:16px;font-weight:700;line-height:1.55;color:#1E293B;white-space:pre-wrap;overflow-wrap:anywhere}
+.ci-acts{display:flex;justify-content:flex-end;margin-top:9px}
+.del-btn{min-height:40px;border:1px solid #FCA5A5;border-radius:10px;background:#FEF2F2;color:#B91C1C;font-size:13px;font-weight:900;padding:0 12px;cursor:pointer}
+.del-btn.armed{background:#DC2626;color:#fff;border-color:#DC2626}
+.empty{margin-top:10px;background:#fff;border:1px dashed #CBD5E1;border-radius:16px;padding:22px 16px;font-size:15px;font-weight:700;color:#475569;line-height:1.55;text-align:center}
+.hint{margin:14px 2px 0;font-size:13px;font-weight:600;color:#64748B;line-height:1.55}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);max-width:88vw;padding:12px 18px;border-radius:14px;background:#0F172A;color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 26px rgba(15,23,42,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ── 로그인 화면 ── -->
+<section class="auth" id="authView">
+  <div class="auth-hero">
+    <div class="auth-brand">동림주류 사장님 라운지 · 주류해결사 주상돈 상무</div>
+    <h1>📣 고객 불편 접수창</h1>
+    <p>관리자 페이지</p>
+  </div>
+  <div class="auth-card">
+    <label class="field-lbl" for="pinInput">관리자 비밀번호</label>
+    <input class="input key" id="pinInput" type="password" autocomplete="current-password" placeholder="관리자 비밀번호 입력" maxlength="64">
+    <button class="cta" id="loginBtn" type="button">고객 불편 접수 보기</button>
+    <div class="auth-msg" id="authMsg" hidden></div>
+  </div>
+  <p class="auth-note">이 페이지는 동림주류 사장님 라운지 「고객 불편 접수창」에 접수된 내용을<br>확인하는 관리자 전용 화면입니다. 주소를 아는 분 외에는 공유하지 마세요.</p>
+</section>
+
+<!-- ── 접수 목록 화면 ── -->
+<section id="appView" hidden>
+  <header class="app-head">
+    <div class="app-head-top">
+      <div>
+        <div class="app-brand">동림주류 사장님 라운지</div>
+        <div class="app-title">📣 고객 불편 접수창</div>
+        <div class="app-sub">관리자 페이지 · 접수된 불편 사항</div>
+      </div>
+      <button class="ghost" id="logoutBtn" type="button">로그아웃</button>
+    </div>
+  </header>
+  <div class="app-body">
+    <div class="kpi">
+      <div class="kpi-t today"><div class="kpi-l">오늘 접수</div><div class="kpi-v" id="kpiToday">0</div></div>
+      <div class="kpi-t"><div class="kpi-l">이번 달</div><div class="kpi-v" id="kpiMonth">0</div></div>
+      <div class="kpi-t"><div class="kpi-l">전체</div><div class="kpi-v" id="kpiTotal">0</div></div>
+    </div>
+    <div class="tool-row">
+      <select class="select" id="monthSel" aria-label="월 선택"></select>
+      <button class="btn-blue" id="refreshBtn" type="button">🔄 새로고침</button>
+      <button class="ghost" id="csvBtn" type="button">📥 CSV</button>
+    </div>
+    <div class="chips" id="typeChips" role="group" aria-label="불편 유형 필터"></div>
+    <div class="list" id="list"></div>
+    <div class="empty" id="emptyBox" hidden>조건에 맞는 접수 내용이 없어요.</div>
+    <p class="hint">새 접수는 <b>🔄 새로고침</b>을 누르면 바로 보여요. 접수된 내용은 비공개 저장소에만 보관돼요.</p>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://donglim-liquor-guide.vercel.app/api/complaint";
+  var LS_KEY = "dl_complaint_admin_key_v1";
+  var TYPES = ["배송 지연·오배송","제품·파손","결제·정산","직원·응대","기타"];
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { key:"", items:[], total:0, today:0, months:[], now:null, month:"", type:"전체", loaded:false };
+  var toastT = null;
+
+  function toast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove("on"); }, 2400);
+  }
+  function esc(v){
+    return String(v == null ? "" : v)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function lsGet(){ try{ return localStorage.getItem(LS_KEY) || ""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ localStorage.setItem(LS_KEY, v); }catch(e){} }
+  function lsDel(){ try{ localStorage.removeItem(LS_KEY); }catch(e){} }
+
+  function api(payload){
+    return fetch(API, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify(payload),
+      cache: "no-store"
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(j){
+        return { status: r.status, ok: r.ok, body: j || {} };
+      });
+    });
+  }
+
+  function showAuth(msg, ok){
+    $("appView").hidden = true;
+    $("authView").hidden = false;
+    var m = $("authMsg");
+    if (msg) {
+      m.hidden = false;
+      m.textContent = msg;
+      m.className = "auth-msg" + (ok ? " ok" : "");
+    } else {
+      m.hidden = true;
+    }
+    try { $("pinInput").focus(); } catch(e){}
+  }
+
+  function showApp(){
+    $("authView").hidden = true;
+    $("appView").hidden = false;
+  }
+
+  function setAuthMsg(msg){
+    var m = $("authMsg");
+    if (!msg) { m.hidden = true; return; }
+    m.hidden = false;
+    m.className = "auth-msg";
+    m.textContent = msg;
+  }
+
+  /* ── 로그인 ── */
+  function login(){
+    var pin = $("pinInput").value.trim();
+    if (!pin) { setAuthMsg("관리자 비밀번호를 입력해 주세요."); return; }
+    var btn = $("loginBtn");
+    btn.disabled = true;
+    btn.textContent = "확인 중…";
+    api({ action:"admin-login", pin: pin }).then(function(res){
+      if (res.body && res.body.ok) {
+        state.key = pin;
+        lsSet(pin);
+        $("pinInput").value = "";
+        setAuthMsg("");
+        showApp();
+        return loadList(false);
+      }
+      setAuthMsg((res.body && res.body.message) || "로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+    }).catch(function(){
+      setAuthMsg("서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = "고객 불편 접수 보기";
+    });
+  }
+
+  /* ── 목록 불러오기 ── */
+  function loadList(silent){
+    if (!state.key) { showAuth("관리자 비밀번호를 입력해 주세요."); return Promise.resolve(); }
+    return api({ action:"admin-list", pin: state.key }).then(function(res){
+      if (res.body && res.body.ok) {
+        state.items = res.body.items || [];
+        state.total = res.body.total || state.items.length;
+        state.today = res.body.today || 0;
+        state.months = res.body.months || [];
+        state.now = res.body.now || null;
+        state.loaded = true;
+        if (res.body.types && res.body.types.length) { TYPES = res.body.types; }
+        render();
+        if (!silent) toast("접수 " + state.total + "건을 불러왔어요");
+      } else {
+        var code = res.body && res.body.code;
+        var msg = (res.body && res.body.message) || "불러오지 못했어요.";
+        if (code === "BAD_PIN" || code === "LOCKED" || code === "NOT_CONFIGURED") {
+          if (code === "BAD_PIN") lsDel();
+          state.key = "";
+          showAuth(msg);
+        } else {
+          toast(msg);
+        }
+      }
+    }).catch(function(){
+      toast("서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+    });
+  }
+
+  /* ── 렌더 ── */
+  function monthOf(it){ return it.month || String(it.date || "").slice(0,7); }
+
+  function render(){
+    var nowMonth = state.now ? state.now.month : "";
+    var nowDate = state.now ? state.now.date : "";
+    $("kpiToday").textContent = String(state.items.filter(function(x){ return x.date === nowDate; }).length);
+    $("kpiMonth").textContent = String(state.items.filter(function(x){ return monthOf(x) === nowMonth; }).length);
+    $("kpiTotal").textContent = String(state.total);
+
+    // 월 선택
+    var sel = $("monthSel");
+    var prev = state.month;
+    var opts = '<option value="">전체 기간</option>';
+    (state.months || []).forEach(function(m){
+      opts += '<option value="' + esc(m) + '">' + esc(m.slice(0,4) + "년 " + m.slice(5,7) + "월") + "</option>";
+    });
+    sel.innerHTML = opts;
+    if (prev && state.months.indexOf(prev) >= 0) sel.value = prev; else { state.month = ""; sel.value = ""; }
+
+    // 유형 칩
+    var chips = ["전체"].concat(TYPES);
+    $("typeChips").innerHTML = chips.map(function(t){
+      return '<button type="button" class="chip' + (state.type === t ? " on" : "") + '" data-type="' + esc(t) + '">' + esc(t) + "</button>";
+    }).join("");
+
+    // 목록
+    var items = state.items.filter(function(x){
+      if (state.month && monthOf(x) !== state.month) return false;
+      if (state.type !== "전체" && x.type !== state.type) return false;
+      return true;
+    });
+    var list = $("list");
+    if (!items.length) {
+      list.innerHTML = "";
+      $("emptyBox").hidden = false;
+      return;
+    }
+    $("emptyBox").hidden = true;
+    list.innerHTML = items.map(function(x){
+      var tel = String(x.phone || "").replace(/[^0-9]/g, "");
+      return '<article class="card-item" data-id="' + esc(x.id) + '">'
+        + '<div class="ci-top">'
+        +   '<span class="ci-type">' + esc(x.type || "기타") + '</span>'
+        +   '<span class="ci-id">' + esc(x.id) + '</span>'
+        +   '<span class="ci-at">' + esc(x.receivedAt || "") + '</span>'
+        + '</div>'
+        + '<div class="ci-store">' + esc(x.store || "") + '</div>'
+        + '<div class="ci-meta">'
+        +   '<a class="ci-phone" href="tel:' + esc(tel) + '">' + esc(x.phone || "") + '</a>'
+        +   '<button type="button" class="copy-btn" data-copy="' + esc(x.phone || "") + '">복사</button>'
+        + '</div>'
+        + '<p class="ci-content">' + esc(x.content || "") + '</p>'
+        + '<div class="ci-acts"><button type="button" class="del-btn" data-del="' + esc(x.id) + '">삭제</button></div>'
+        + '</article>';
+    }).join("");
+  }
+
+  function filteredItems(){
+    return state.items.filter(function(x){
+      if (state.month && monthOf(x) !== state.month) return false;
+      if (state.type !== "전체" && x.type !== state.type) return false;
+      return true;
+    });
+  }
+
+  /* ── 삭제 ── */
+  function deleteItem(btn){
+    var id = btn.getAttribute("data-del");
+    if (!id) return;
+    if (!btn.getAttribute("data-armed")) {
+      btn.setAttribute("data-armed", "1");
+      btn.classList.add("armed");
+      btn.textContent = "한 번 더 누르면 삭제";
+      setTimeout(function(){
+        if (btn && btn.parentNode) {
+          btn.removeAttribute("data-armed");
+          btn.classList.remove("armed");
+          btn.textContent = "삭제";
+        }
+      }, 3000);
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "삭제 중…";
+    api({ action:"admin-delete", pin: state.key, id: id }).then(function(res){
+      if (res.body && res.body.ok) {
+        state.items = state.items.filter(function(x){ return x.id !== id; });
+        state.total = Math.max(0, state.total - 1);
+        render();
+        toast("🗑️ " + id + " 접수를 삭제했어요");
+      } else {
+        toast((res.body && res.body.message) || "삭제하지 못했어요.");
+        btn.disabled = false;
+        btn.removeAttribute("data-armed");
+        btn.classList.remove("armed");
+        btn.textContent = "삭제";
+      }
+    }).catch(function(){
+      toast("서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+      btn.disabled = false;
+      btn.textContent = "삭제";
+    });
+  }
+
+  /* ── 복사 ── */
+  function copyText(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return legacyCopy(txt); });
+    }
+    return Promise.resolve(legacyCopy(txt));
+  }
+  function legacyCopy(txt){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  /* ── CSV ── */
+  function csvCell(v){
+    return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  }
+  function downloadCsv(){
+    var items = filteredItems();
+    if (!items.length) { toast("내려받을 접수가 없어요."); return; }
+    var lines = ['"접수번호","접수시각","불편유형","매장명/상호","연락처","불편내용"'];
+    items.forEach(function(x){
+      lines.push([x.id, x.receivedAt, x.type, x.store, x.phone, x.content].map(csvCell).join(","));
+    });
+    var d = new Date();
+    function p2(n){ return (n < 10 ? "0" : "") + n; }
+    var name = "고객불편접수_" + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) + "_" + p2(d.getHours()) + p2(d.getMinutes()) + ".csv";
+    try {
+      var blob = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name; a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch(e){} }, 1500);
+      toast("📥 " + name + " 저장 · " + items.length + "건");
+    } catch (e) {
+      toast("CSV 저장을 시작하지 못했어요.");
+    }
+  }
+
+  /* ── 이벤트 ── */
+  $("loginBtn").addEventListener("click", login);
+  $("pinInput").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); login(); } });
+  $("logoutBtn").addEventListener("click", function(){
+    lsDel();
+    state.key = "";
+    state.loaded = false;
+    state.items = [];
+    showAuth("로그아웃했어요.");
+    toast("로그아웃했어요");
+  });
+  $("refreshBtn").addEventListener("click", function(){ loadList(false); });
+  $("csvBtn").addEventListener("click", downloadCsv);
+  $("monthSel").addEventListener("change", function(){ state.month = this.value; render(); });
+  $("typeChips").addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("button[data-type]") : null;
+    if (!b) return;
+    state.type = b.getAttribute("data-type") || "전체";
+    render();
+  });
+  $("list").addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var c = t.closest("button[data-copy]");
+    if (c) {
+      var v = c.getAttribute("data-copy") || "";
+      copyText(v).then(function(ok){
+        toast(ok ? "📋 연락처를 복사했어요: " + v : "복사가 안 되면 길게 눌러 직접 복사해 주세요.");
+      });
+      return;
+    }
+    var d = t.closest("button[data-del]");
+    if (d) deleteItem(d);
+  });
+
+  /* ── 시작 ── */
+  var saved = lsGet();
+  if (saved) {
+    state.key = saved;
+    showApp();
+    loadList(true).then(function(){
+      if (!state.key) showAuth("저장된 로그인이 만료됐어요. 관리자 비밀번호를 다시 입력해 주세요.");
+    });
+  } else {
+    showAuth("");
+  }
+})();
+</script>
+</body>
+</html>

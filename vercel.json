@@ -5,6 +5,7 @@
     { "source": "/place", "destination": "/api/place-rank?action=place" },
     { "source": "/check", "destination": "/api/place-rank?action=check" },
     { "source": "/attendance", "destination": "/attendance-checkin.html" },
-    { "source": "/attendance-admin", "destination": "/attendance-admin.html" }
+    { "source": "/attendance-admin", "destination": "/attendance-admin.html" },
+    { "source": "/complaint-admin", "destination": "/complaint-admin.html" }
   ]
 }

@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 126;</script>
+  <script>window.__LOUNGE_VER__ = 127;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 126;
+    var VER = window.__LOUNGE_VER__ || 127;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=126" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=127" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=126" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=127" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2630,6 +2630,43 @@ pointer-events: none;
 .at-qr-tx b{font-size:17px;font-weight:900;line-height:1.25;color:#fff}
 .at-qr-tx small{font-size:12.5px;font-weight:700;opacity:.92;line-height:1.35;color:#DBEAFE}
 .at-qr-go{flex:none;font-size:13px;font-weight:900;background:#fff;color:#1E3A8A;border-radius:999px;padding:7px 10px;white-space:nowrap}
+
+/* ═══ 📣 고객 불편 접수창 (v=127 · 홈 메인 화면 제일 하단) ═══ */
+.db-complaint { margin-top: 10px; padding: 16px 14px 15px; border-radius: 22px; background: var(--dz-card); box-shadow: var(--dz-shadow); border: 2px solid #BFDBFE; }
+.db-complaint .dc-head { display: flex; align-items: center; gap: 8px; }
+.db-complaint .dc-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; color: var(--dz-ink); }
+.db-complaint .dc-sub { margin: 7px 2px 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; color: var(--dz-sub); word-break: keep-all; }
+.db-complaint .dc-form { display: grid; gap: 12px; margin-top: 13px; }
+.db-complaint .dc-field { display: grid; gap: 6px; min-width: 0; margin: 0; }
+.db-complaint .dc-label { display: block; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: var(--dz-ink); }
+.db-complaint .dc-req { margin-left: 4px; padding: 1px 7px 2px; border-radius: 999px; background: #FFF1E6; border: 1px solid #FDBA74; color: #C2410C; font-size: 11.5px; font-weight: 900; font-style: normal; vertical-align: middle; }
+.db-complaint .dc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.db-complaint .dc-chip { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 2px solid #CBD5E1; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.db-complaint .dc-chip.on { border-color: var(--dz-blue); background: var(--dz-blue); color: #FFFFFF; box-shadow: 0 4px 10px rgba(0, 67, 154, 0.22); }
+.db-complaint .dc-chip:active { transform: translateY(1px); }
+.db-complaint .dc-input { display: block; width: 100%; min-width: 0; min-height: 50px; padding: 12px 13px; border-radius: 14px; border: 2px solid #CBD5E1; background: #F8FAFC; color: var(--dz-ink); font-family: inherit; font-size: 17px; font-weight: 700; outline: none; appearance: none; -webkit-appearance: none; }
+.db-complaint .dc-input::placeholder { color: #64748B; font-weight: 600; }
+.db-complaint .dc-input:focus { border-color: var(--dz-blue); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(0, 67, 154, 0.16); }
+.db-complaint .dc-textarea { min-height: 108px; resize: vertical; line-height: 1.52; font-size: 16px; }
+.db-complaint .dc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.db-complaint .dc-submit { width: 100%; min-height: 54px; border: 0; border-radius: 16px; background: linear-gradient(160deg, #EA580C 0%, #C2410C 100%); color: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; cursor: pointer; box-shadow: 0 8px 16px rgba(194, 65, 12, 0.26); -webkit-tap-highlight-color: transparent; }
+.db-complaint .dc-submit:active { transform: translateY(1px); }
+.db-complaint .dc-submit:disabled { filter: grayscale(0.35) opacity(0.7); }
+.db-complaint .dc-msg { margin: 0; padding: 11px 13px; border-radius: 12px; font-size: 14.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; word-break: keep-all; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+.db-complaint .dc-msg.warn { background: #FFF7ED; border-color: #FDBA74; color: #9A3412; }
+.db-complaint .dc-msg.ok { background: #ECFDF5; border-color: #BBF7D0; color: #166534; }
+.db-complaint .dc-done { margin-top: 12px; padding: 13px 13px 12px; border-radius: 14px; background: #ECFDF5; border: 1.5px solid #86EFAC; color: #166534; }
+.db-complaint .dc-done b { display: block; font-size: 17px; font-weight: 900; }
+.db-complaint .dc-done .dc-no { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 8px; background: #FFFFFF; border: 1px solid #86EFAC; font-size: 14.5px; font-weight: 900; color: #14532D; font-variant-numeric: tabular-nums; }
+.db-complaint .dc-done .dc-at { margin-left: 6px; font-size: 13.5px; font-weight: 800; color: #166534; }
+.db-complaint .dc-done p { margin: 8px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+.db-complaint .dc-fallback { margin-top: 12px; padding: 12px 13px; border-radius: 14px; background: #FFF7ED; border: 1.5px solid #FDBA74; }
+.db-complaint .dc-fallback p { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.55; color: #9A3412; word-break: keep-all; }
+.db-complaint .dc-fallback .dc-copy { width: 100%; min-height: 48px; margin-top: 10px; border: 2px solid #C2410C; border-radius: 13px; background: #FFFFFF; color: #C2410C; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.db-complaint .dc-fallback .dc-copy:active { transform: translateY(1px); }
+.db-complaint .dc-call { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; margin-top: 11px; border-radius: 13px; border: 1.5px solid #BFDBFE; background: #EFF6FF; color: #1E3A8A; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; }
+.db-complaint .dc-call:active { transform: translateY(1px); }
+@media (max-width: 360px) { .db-complaint .dc-chip { font-size: 13.5px; padding: 0 10px; } }
 </style>
 </head>
 <body>
@@ -2794,6 +2831,52 @@ pointer-events: none;
           <span>📌 이미지를 <b>길게 눌러 '이미지 저장'</b>을 눌러 주세요.</span>
           <button type="button" id="truckCopy">📋 계좌번호 복사</button>
         </div>
+      </section>
+
+      <!-- 📣 고객 불편 접수창 (v=127 · 홈 메인 화면 제일 하단) -->
+      <section class="db-complaint" id="complaintBox" aria-labelledby="dcTitle">
+        <div class="dc-head">
+          <h2 class="dc-title" id="dcTitle">📣 고객 불편 접수창</h2>
+        </div>
+        <p class="dc-sub">배송·제품·서비스 불편 사항을 남겨 주세요. 확인 후 빠르게 연락드릴게요.</p>
+        <form class="dc-form" id="dcForm" novalidate>
+          <div class="dc-field">
+            <span class="dc-label" id="dcTypeLbl">불편 유형</span>
+            <div class="dc-chips" id="dcChips" role="radiogroup" aria-labelledby="dcTypeLbl">
+              <button type="button" class="dc-chip on" role="radio" aria-checked="true" data-type="배송 지연·오배송">배송 지연·오배송</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="제품·파손">제품·파손</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="결제·정산">결제·정산</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="직원·응대">직원·응대</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="기타">기타</button>
+            </div>
+            <input type="hidden" id="dcType" name="type" value="배송 지연·오배송" />
+          </div>
+          <label class="dc-field" for="dcStore">
+            <span class="dc-label">매장명 / 상호 <em class="dc-req">필수</em></span>
+            <input class="dc-input" id="dcStore" name="store" type="text" autocomplete="organization" maxlength="40" placeholder="예) 가포동 ○○식당" required />
+          </label>
+          <label class="dc-field" for="dcPhone">
+            <span class="dc-label">연락처 <em class="dc-req">필수</em></span>
+            <input class="dc-input" id="dcPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required />
+          </label>
+          <label class="dc-field" for="dcContent">
+            <span class="dc-label">불편 내용 <em class="dc-req">필수</em></span>
+            <textarea class="dc-input dc-textarea" id="dcContent" name="content" rows="4" maxlength="1000" placeholder="불편하셨던 내용을 편하게 적어 주세요." required></textarea>
+          </label>
+          <input class="dc-hp" id="dcWeb" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="dc-submit" id="dcSubmit">접수하기</button>
+          <p class="dc-msg" id="dcMsg" role="status" aria-live="polite" hidden></p>
+        </form>
+        <div class="dc-done" id="dcDone" hidden role="status" aria-live="polite">
+          <b>✅ 접수 완료</b>
+          <div><span class="dc-no" id="dcDoneNo"></span><span class="dc-at" id="dcDoneAt"></span></div>
+          <p>확인 후 빠르게 연락드리겠습니다. 불편을 드려 죄송합니다.</p>
+        </div>
+        <div class="dc-fallback" id="dcFallback" hidden>
+          <p>내부 화면에서는 보안상 자동 전송이 제한돼요. 아래 버튼으로 내용을 복사해 문자나 전화(010-4554-4145)로 바로 보내 주세요!</p>
+          <button type="button" class="dc-copy" id="dcCopy">📋 접수 내용 복사하기</button>
+        </div>
+        <a class="dc-call" href="tel:01045544145">📞 전화로 바로 접수 (010-4554-4145)</a>
       </section>
 
       <p class="db-foot">동림주류 사장님 라운지 · 주류해결사 주상돈 상무</p>
@@ -9135,7 +9218,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 126;
+              var extVer = window.__LOUNGE_VER__ || 127;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -11813,7 +11896,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 126; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 127; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
@@ -12234,6 +12317,215 @@ var d=new Date(),nm="출퇴근기록_백업_"+d.getFullYear()+p2(d.getMonth()+1)
 if(!j||Array.isArray(j)||(!Array.isArray(j.staff)&&!Array.isArray(j.recs))){T("백업 JSON 파일을 읽을 수 없어요.");return}
 var ss=j.staff||[],rr=j.recs||[],a1=0,a2=0;ss.forEach(function(x){if(!x||!x.n||F(S.staff,function(y){return y.n==String(x.n)}))return;S.staff.push({id:String(x.id||uid("s")),n:String(x.n),w:+x.w||0});a1++});rr.forEach(function(x){if(!x||!x.n||!x.d||!x.i||F(S.recs,function(y){return y.id==x.id}))return;S.recs.push({id:String(x.id||uid("r")),n:String(x.n),w:+x.w||0,d:String(x.d),i:String(x.i),o:String(x.o||""),ts:+x.ts||Date.now()});a2++});if(!a1&&!a2){T("이미 있는 직원·기록뿐이에요.");return}
 if(!ST(sel))sel=S.staff.length?S.staff[0].id:null;sv();all();T("📂 직원 "+a1+"명 · 기록 "+a2+"건 복원했어요!")},function(){T("백업 JSON 파일을 읽을 수 없어요.")});});all();})();
+  </script>
+  <script>
+  /* ═══ 📣 고객 불편 접수창 (v=127) — 홈 제일 하단 · Vercel /api/complaint 접수 · 미니앱(오프라인)은 복사+전화 안내 ═══ */
+  (function(){
+    "use strict";
+    var API = "https://donglim-liquor-guide.vercel.app/api/complaint";
+    var form = document.getElementById("dcForm");
+    if (!form) return;
+    var $ = function(id){ return document.getElementById(id); };
+    var typeEl = $("dcType"), chips = $("dcChips"), storeEl = $("dcStore"), phoneEl = $("dcPhone"), contentEl = $("dcContent"), webEl = $("dcWeb");
+    var submitBtn = $("dcSubmit"), msgEl = $("dcMsg"), doneEl = $("dcDone"), doneNo = $("dcDoneNo"), doneAt = $("dcDoneAt");
+    var fbEl = $("dcFallback"), copyBtn = $("dcCopy");
+    var TYPES = ["배송 지연·오배송", "제품·파손", "결제·정산", "직원·응대", "기타"];
+    var DRAFT_KEY = "dl_lounge_complaint_draft_v1";
+    var busy = false;
+
+    function lsGet(){ try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch(e){ return null; } }
+    function lsSet(v){ try { localStorage.setItem(DRAFT_KEY, JSON.stringify(v)); } catch(e){} }
+    function lsDel(){ try { localStorage.removeItem(DRAFT_KEY); } catch(e){} }
+    function digits(v){ return String(v == null ? "" : v).replace(/\D/g, ""); }
+
+    function setType(t){
+      if (TYPES.indexOf(t) < 0) t = TYPES[0];
+      typeEl.value = t;
+      var bs = chips.querySelectorAll(".dc-chip");
+      for (var i = 0; i < bs.length; i++) {
+        var on = bs[i].getAttribute("data-type") === t;
+        if (on) bs[i].classList.add("on"); else bs[i].classList.remove("on");
+        bs[i].setAttribute("aria-checked", on ? "true" : "false");
+      }
+    }
+
+    function fmtPhone(v){
+      var d = digits(v).slice(0, 11);
+      if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+      if (d.length === 10) return d.indexOf("02") === 0 ? d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6) : d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+      if (d.length === 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+      if (d.length === 8) return d.slice(0, 4) + "-" + d.slice(4);
+      return d;
+    }
+
+    function saveDraft(){
+      lsSet({ type: typeEl.value, store: storeEl.value, phone: phoneEl.value, content: contentEl.value, at: Date.now() });
+    }
+    function restoreDraft(){
+      var d = lsGet();
+      if (!d || !d.at || (Date.now() - (+d.at || 0)) > 24 * 60 * 60 * 1000) { if (d) lsDel(); return; }
+      if (typeof d.type === "string") setType(d.type);
+      if (d.store && !storeEl.value) storeEl.value = d.store;
+      if (d.phone && !phoneEl.value) phoneEl.value = d.phone;
+      if (d.content && !contentEl.value) contentEl.value = d.content;
+    }
+
+    function showMsg(text, cls){
+      msgEl.hidden = false;
+      msgEl.className = "dc-msg" + (cls ? " " + cls : "");
+      msgEl.textContent = text;
+    }
+    function hideMsg(){ msgEl.hidden = true; msgEl.textContent = ""; }
+
+    function readForm(){
+      return {
+        type: TYPES.indexOf(typeEl.value) >= 0 ? typeEl.value : TYPES[0],
+        store: String(storeEl.value || "").replace(/\s+/g, " ").trim().slice(0, 40),
+        phone: fmtPhone(phoneEl.value),
+        content: String(contentEl.value || "").trim().slice(0, 1000)
+      };
+    }
+
+    function validate(){
+      var v = readForm();
+      if (!v.store) { showMsg("매장명 / 상호를 입력해 주세요.", "err"); try { storeEl.focus(); } catch(e){} return null; }
+      var d = digits(v.phone);
+      if (d.length < 8 || d.length > 11 || !(d.charAt(0) === "0" || /^1[5-9]/.test(d))) {
+        showMsg("연락처를 확인해 주세요. 예) 010-0000-0000", "err"); try { phoneEl.focus(); } catch(e){} return null;
+      }
+      if (!v.content) { showMsg("불편 내용을 입력해 주세요.", "err"); try { contentEl.focus(); } catch(e){} return null; }
+      return v;
+    }
+
+    function ticketText(v){
+      return "[동림주류 고객 불편 접수]\n· 유형: " + v.type + "\n· 매장명 / 상호: " + v.store + "\n· 연락처: " + v.phone + "\n· 불편 내용: " + v.content;
+    }
+
+    function legacyCopy(txt){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-9999px"; ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch(e){}
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch(e){ return false; }
+    }
+    function copyText(txt){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return legacyCopy(txt); });
+      }
+      return Promise.resolve(legacyCopy(txt));
+    }
+
+    function isInternalView(){
+      try {
+        var p = String(location.protocol || "");
+        if (p && p !== "http:" && p !== "https:") return true; /* pickle:// · file:// 등 앱 내부 화면 */
+        if (/pickle/i.test(String(location.hostname || ""))) return true;
+      } catch(e){}
+      return false;
+    }
+
+    function showFallback(){
+      var v = readForm();
+      if (!v.store && !v.phone && !v.content) { showMsg("매장명 · 연락처 · 불편 내용을 입력해 주시면 복사 버튼이 나타나요.", "warn"); return; }
+      hideMsg();
+      fbEl.hidden = false;
+      copyBtn.disabled = false;
+      copyBtn.textContent = "📋 접수 내용 복사하기";
+      try { fbEl.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch(e){}
+    }
+
+    chips.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest(".dc-chip") : null;
+      if (!b) return;
+      setType(b.getAttribute("data-type"));
+      hideMsg();
+      saveDraft();
+    });
+
+    phoneEl.addEventListener("input", function(){
+      var d = digits(this.value).slice(0, 11);
+      var out = fmtPhone(d);
+      this.value = out;
+      saveDraft();
+    });
+    storeEl.addEventListener("input", saveDraft);
+    contentEl.addEventListener("input", saveDraft);
+
+    copyBtn.addEventListener("click", function(){
+      var v = readForm();
+      copyText(ticketText(v)).then(function(ok){
+        if (ok) {
+          copyBtn.textContent = "✅ 복사됐어요! 문자나 전화로 붙여넣어 주세요";
+          showMsg("복사한 내용을 문자로 보내거나 010-4554-4145로 전화 주세요.", "ok");
+        } else {
+          showMsg("자동 복사가 안 되면 내용을 길게 눌러 직접 복사해 주세요.", "warn");
+        }
+      });
+    });
+
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (busy) return;
+      hideMsg();
+      doneEl.hidden = true;
+      var v = validate();
+      if (!v) return;
+      if (webEl && webEl.value) return; /* 봇 덫 */
+      saveDraft();
+      if (isInternalView()) { showFallback(); return; }
+      busy = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "접수하는 중…";
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 9000);
+      fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "submit", type: v.type, store: v.store, phone: v.phone, content: v.content, website: "" }),
+        signal: ctrl ? ctrl.signal : undefined
+      })
+      .then(function(r){
+        return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, status: r.status, body: j || {} }; });
+      })
+      .then(function(out){
+        clearTimeout(timer);
+        if (out.ok && out.body && out.body.ok) {
+          fbEl.hidden = true;
+          doneNo.textContent = "접수번호 " + out.body.id;
+          doneAt.textContent = "접수 시각 " + out.body.receivedAt;
+          doneEl.hidden = false;
+          storeEl.value = ""; phoneEl.value = ""; contentEl.value = "";
+          setType(TYPES[0]);
+          lsDel();
+          hideMsg();
+          try { doneEl.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch(e){}
+        } else if (out.body && out.body.message && out.status >= 400 && out.status < 500) {
+          showMsg(out.body.message, "err");
+        } else {
+          showFallback();
+        }
+      })
+      .catch(function(){
+        clearTimeout(timer);
+        showFallback();
+      })
+      .then(function(){
+        busy = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "접수하기";
+      });
+    });
+
+    try { restoreDraft(); } catch(e){}
+    setType(typeEl.value || TYPES[0]);
+  })();
   </script>
 </body>
 </html>
