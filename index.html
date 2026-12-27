@@ -2657,8 +2657,9 @@ pointer-events: none;
 .db-complaint .dc-msg.ok { background: #ECFDF5; border-color: #BBF7D0; color: #166534; }
 .db-complaint .dc-done { margin-top: 12px; padding: 13px 13px 12px; border-radius: 14px; background: #ECFDF5; border: 1.5px solid #86EFAC; color: #166534; }
 .db-complaint .dc-done b { display: block; font-size: 17px; font-weight: 900; }
-.db-complaint .dc-done .dc-no { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 8px; background: #FFFFFF; border: 1px solid #86EFAC; font-size: 14.5px; font-weight: 900; color: #14532D; font-variant-numeric: tabular-nums; }
-.db-complaint .dc-done .dc-at { margin-left: 6px; font-size: 13.5px; font-weight: 800; color: #166534; }
+.db-complaint .dc-done .dc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.db-complaint .dc-done .dc-no { display: inline-block; padding: 3px 9px; border-radius: 8px; background: #FFFFFF; border: 1px solid #86EFAC; font-size: 14.5px; font-weight: 900; color: #14532D; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.db-complaint .dc-done .dc-at { font-size: 13.5px; font-weight: 800; color: #166534; white-space: nowrap; }
 .db-complaint .dc-done p { margin: 8px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
 .db-complaint .dc-fallback { margin-top: 12px; padding: 12px 13px; border-radius: 14px; background: #FFF7ED; border: 1.5px solid #FDBA74; }
 .db-complaint .dc-fallback p { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.55; color: #9A3412; word-break: keep-all; }
@@ -2869,7 +2870,7 @@ pointer-events: none;
         </form>
         <div class="dc-done" id="dcDone" hidden role="status" aria-live="polite">
           <b>✅ 접수 완료</b>
-          <div><span class="dc-no" id="dcDoneNo"></span><span class="dc-at" id="dcDoneAt"></span></div>
+          <div class="dc-meta"><span class="dc-no" id="dcDoneNo"></span><span class="dc-at" id="dcDoneAt"></span></div>
           <p>확인 후 빠르게 연락드리겠습니다. 불편을 드려 죄송합니다.</p>
         </div>
         <div class="dc-fallback" id="dcFallback" hidden>
