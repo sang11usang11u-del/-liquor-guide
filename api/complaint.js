@@ -281,8 +281,8 @@ async function handleAdminStatus() {
 
 async function handleAdminSetup(body) {
   const pin = normPin(body.pin);
-  if (!pin || pin.length < 6) {
-    return E(400, "BAD_PIN", "관리자 비밀번호는 영문·숫자 6자 이상으로 정해 주세요.");
+  if (!pin || pin.length < 4) {
+    return E(400, "BAD_PIN", "관리자 비밀번호는 영문·숫자 4자 이상으로 정해 주세요.");
   }
   const existing = await loadJson(ADMIN_PATH);
   if (existing && existing.pinHash) {
@@ -308,8 +308,8 @@ async function handleAdminChangePin(body) {
   const auth = await verifyAdmin(body.pin);
   if (!auth.ok) return { status: auth.status, body: { ok: false, code: auth.code, message: auth.message } };
   const newPin = normPin(body.newPin);
-  if (!newPin || newPin.length < 6) {
-    return E(400, "BAD_NEW_PIN", "새 비밀번호는 영문·숫자 6자 이상으로 정해 주세요.");
+  if (!newPin || newPin.length < 4) {
+    return E(400, "BAD_NEW_PIN", "새 비밀번호는 영문·숫자 4자 이상으로 정해 주세요.");
   }
   const salt = crypto.randomBytes(12).toString("hex");
   const now = new Date().toISOString();
