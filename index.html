@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 127;</script>
+  <script>window.__LOUNGE_VER__ = 128;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 127;
+    var VER = window.__LOUNGE_VER__ || 128;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=127" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=128" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=127" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=128" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2631,7 +2631,7 @@ pointer-events: none;
 .at-qr-tx small{font-size:12.5px;font-weight:700;opacity:.92;line-height:1.35;color:#DBEAFE}
 .at-qr-go{flex:none;font-size:13px;font-weight:900;background:#fff;color:#1E3A8A;border-radius:999px;padding:7px 10px;white-space:nowrap}
 
-/* ═══ 📣 고객 불편 접수창 (v=127 · 홈 메인 화면 제일 하단) ═══ */
+/* ═══ 📣 고객 불편 접수창 (v=127 폼 → v=128 전용 창 #view-complaint 안으로 이동) ═══ */
 .db-complaint { margin-top: 10px; padding: 16px 14px 15px; border-radius: 22px; background: var(--dz-card); box-shadow: var(--dz-shadow); border: 2px solid #BFDBFE; }
 .db-complaint .dc-head { display: flex; align-items: center; gap: 8px; }
 .db-complaint .dc-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; color: var(--dz-ink); }
@@ -2668,6 +2668,17 @@ pointer-events: none;
 .db-complaint .dc-call { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; margin-top: 11px; border-radius: 13px; border: 1.5px solid #BFDBFE; background: #EFF6FF; color: #1E3A8A; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; }
 .db-complaint .dc-call:active { transform: translateY(1px); }
 @media (max-width: 360px) { .db-complaint .dc-chip { font-size: 13.5px; padding: 0 10px; } }
+#view-complaint { background: var(--dz-bg); }
+#view-complaint .db-complaint { margin-top: 0; }
+/* v=128 📣 홈 하단 고객 불편 접수 배너 (작게 → 누르면 전용 창) */
+.dc-banner { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 70px; margin-top: 10px; padding: 11px 9px 11px 12px; border: 2px solid #BFDBFE; border-radius: 20px; background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%); box-shadow: var(--dz-shadow); font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dc-banner:active { transform: translateY(1px); }
+.dc-banner-ic { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: #EFF6FF; border: 1.5px solid #BFDBFE; font-size: 24px; line-height: 1; }
+.dc-banner-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dc-banner-t { display: block; font-size: 18px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.25; color: var(--dz-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-banner-s { display: block; font-size: 12px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-banner-go { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; background: var(--dz-blue); color: #FFFFFF; font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 67, 154, 0.22); }
+@media (max-width: 360px) { .dc-banner { gap: 8px; padding: 10px 9px 10px 10px; } .dc-banner-ic { width: 40px; height: 40px; font-size: 22px; } .dc-banner-t { font-size: 16.5px; } .dc-banner-s { font-size: 11px; } .dc-banner-go { padding: 0 8px; font-size: 12.5px; } }
 </style>
 </head>
 <body>
@@ -2834,51 +2845,15 @@ pointer-events: none;
         </div>
       </section>
 
-      <!-- 📣 고객 불편 접수창 (v=127 · 홈 메인 화면 제일 하단) -->
-      <section class="db-complaint" id="complaintBox" aria-labelledby="dcTitle">
-        <div class="dc-head">
-          <h2 class="dc-title" id="dcTitle">📣 고객 불편 접수창</h2>
-        </div>
-        <p class="dc-sub">배송·제품·서비스 불편 사항을 남겨 주세요. 확인 후 빠르게 연락드릴게요.</p>
-        <form class="dc-form" id="dcForm" novalidate>
-          <div class="dc-field">
-            <span class="dc-label" id="dcTypeLbl">불편 유형</span>
-            <div class="dc-chips" id="dcChips" role="radiogroup" aria-labelledby="dcTypeLbl">
-              <button type="button" class="dc-chip on" role="radio" aria-checked="true" data-type="배송 지연·오배송">배송 지연·오배송</button>
-              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="제품·파손">제품·파손</button>
-              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="결제·정산">결제·정산</button>
-              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="직원·응대">직원·응대</button>
-              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="기타">기타</button>
-            </div>
-            <input type="hidden" id="dcType" name="type" value="배송 지연·오배송" />
-          </div>
-          <label class="dc-field" for="dcStore">
-            <span class="dc-label">매장명 / 상호 <em class="dc-req">필수</em></span>
-            <input class="dc-input" id="dcStore" name="store" type="text" autocomplete="organization" maxlength="40" placeholder="예) 가포동 ○○식당" required />
-          </label>
-          <label class="dc-field" for="dcPhone">
-            <span class="dc-label">연락처 <em class="dc-req">필수</em></span>
-            <input class="dc-input" id="dcPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required />
-          </label>
-          <label class="dc-field" for="dcContent">
-            <span class="dc-label">불편 내용 <em class="dc-req">필수</em></span>
-            <textarea class="dc-input dc-textarea" id="dcContent" name="content" rows="4" maxlength="1000" placeholder="불편하셨던 내용을 편하게 적어 주세요." required></textarea>
-          </label>
-          <input class="dc-hp" id="dcWeb" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button type="submit" class="dc-submit" id="dcSubmit">접수하기</button>
-          <p class="dc-msg" id="dcMsg" role="status" aria-live="polite" hidden></p>
-        </form>
-        <div class="dc-done" id="dcDone" hidden role="status" aria-live="polite">
-          <b>✅ 접수 완료</b>
-          <div class="dc-meta"><span class="dc-no" id="dcDoneNo"></span><span class="dc-at" id="dcDoneAt"></span></div>
-          <p>확인 후 빠르게 연락드리겠습니다. 불편을 드려 죄송합니다.</p>
-        </div>
-        <div class="dc-fallback" id="dcFallback" hidden>
-          <p>내부 화면에서는 보안상 자동 전송이 제한돼요. 아래 버튼으로 내용을 복사해 문자나 전화(010-4554-4145)로 바로 보내 주세요!</p>
-          <button type="button" class="dc-copy" id="dcCopy">📋 접수 내용 복사하기</button>
-        </div>
-        <a class="dc-call" href="tel:01045544145">📞 전화로 바로 접수 (010-4554-4145)</a>
-      </section>
+      <!-- 📣 고객 불편 접수 배너 (v=128 · 홈 메인 화면 제일 하단 → 누르면 전용 창 #view-complaint) -->
+      <button type="button" class="dc-banner" id="complaintBanner" data-open="complaint" aria-label="📣 고객 불편 접수창 열기 — 배송·제품·서비스 불편 사항 간편 접수">
+        <span class="dc-banner-ic" aria-hidden="true">📣</span>
+        <span class="dc-banner-tx">
+          <span class="dc-banner-t">고객 불편 접수창</span>
+          <span class="dc-banner-s">배송·제품·서비스 불편 사항 간편 접수</span>
+        </span>
+        <span class="dc-banner-go" aria-hidden="true">접수하기 ›</span>
+      </button>
 
       <p class="db-foot">동림주류 사장님 라운지 · 주류해결사 주상돈 상무</p>
     </div>
@@ -4469,6 +4444,59 @@ pointer-events: none;
 <div class="tool-hint">💡 <b>퇴근 찍기</b>를 누르면 근무시간·예상 급여가 자동 계산돼요. 기록의 시각을 고치면 바로 다시 계산되고, <b>삭제</b>는 두 번 눌러야 지워져요. 자정 넘김(18:00 → 02:00)도 계산됩니다.</div>
 </div>
 </section>
+
+  <section class="view-window" id="view-complaint" data-view="complaint" hidden aria-hidden="true">
+    <div class="view-bar">
+      <button type="button" class="view-back" data-home>← 홈으로</button>
+      <span class="view-title">📣 고객 불편 접수창</span>
+    </div>
+    <div class="view-body tool-body">
+      <section class="db-complaint" id="complaintBox" aria-labelledby="dcTitle">
+        <div class="dc-head">
+          <h2 class="dc-title" id="dcTitle">📣 고객 불편 접수창</h2>
+        </div>
+        <p class="dc-sub">배송·제품·서비스 불편 사항을 남겨 주세요. 확인 후 빠르게 연락드릴게요.</p>
+        <form class="dc-form" id="dcForm" novalidate>
+          <div class="dc-field">
+            <span class="dc-label" id="dcTypeLbl">불편 유형</span>
+            <div class="dc-chips" id="dcChips" role="radiogroup" aria-labelledby="dcTypeLbl">
+              <button type="button" class="dc-chip on" role="radio" aria-checked="true" data-type="배송 지연·오배송">배송 지연·오배송</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="제품·파손">제품·파손</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="결제·정산">결제·정산</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="직원·응대">직원·응대</button>
+              <button type="button" class="dc-chip" role="radio" aria-checked="false" data-type="기타">기타</button>
+            </div>
+            <input type="hidden" id="dcType" name="type" value="배송 지연·오배송" />
+          </div>
+          <label class="dc-field" for="dcStore">
+            <span class="dc-label">매장명 / 상호 <em class="dc-req">필수</em></span>
+            <input class="dc-input" id="dcStore" name="store" type="text" autocomplete="organization" maxlength="40" placeholder="예) 가포동 ○○식당" required />
+          </label>
+          <label class="dc-field" for="dcPhone">
+            <span class="dc-label">연락처 <em class="dc-req">필수</em></span>
+            <input class="dc-input" id="dcPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required />
+          </label>
+          <label class="dc-field" for="dcContent">
+            <span class="dc-label">불편 내용 <em class="dc-req">필수</em></span>
+            <textarea class="dc-input dc-textarea" id="dcContent" name="content" rows="4" maxlength="1000" placeholder="불편하셨던 내용을 편하게 적어 주세요." required></textarea>
+          </label>
+          <input class="dc-hp" id="dcWeb" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="dc-submit" id="dcSubmit">접수하기</button>
+          <p class="dc-msg" id="dcMsg" role="status" aria-live="polite" hidden></p>
+        </form>
+        <div class="dc-done" id="dcDone" hidden role="status" aria-live="polite">
+          <b>✅ 접수 완료</b>
+          <div class="dc-meta"><span class="dc-no" id="dcDoneNo"></span><span class="dc-at" id="dcDoneAt"></span></div>
+          <p>확인 후 빠르게 연락드리겠습니다. 불편을 드려 죄송합니다.</p>
+        </div>
+        <div class="dc-fallback" id="dcFallback" hidden>
+          <p>내부 화면에서는 보안상 자동 전송이 제한돼요. 아래 버튼으로 내용을 복사해 문자나 전화(010-4554-4145)로 바로 보내 주세요!</p>
+          <button type="button" class="dc-copy" id="dcCopy">📋 접수 내용 복사하기</button>
+        </div>
+        <a class="dc-call" href="tel:01045544145">📞 전화로 바로 접수 (010-4554-4145)</a>
+      </section>
+    </div>
+  </section>
 
 <div class="toast" id="toolToast" role="status" aria-live="polite"></div>
 
@@ -9070,7 +9098,8 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "loyal-mgr": "#loyal-mgr",
       "qr-survey": "#qr-survey",
       "menu-calc": "#menu-calc",
-      "attend": "#attend"
+      "attend": "#attend",
+      "complaint": "#complaint"
     };
     var WINS = {
       "archive": document.getElementById("view-archive"),
@@ -9098,9 +9127,10 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
       "loyal-mgr": document.getElementById("view-loyal-mgr"),
       "qr-survey": document.getElementById("view-qr-survey"),
       "menu-calc": document.getElementById("view-menu-calc"),
-      "attend": document.getElementById("view-attend")
+      "attend": document.getElementById("view-attend"),
+      "complaint": document.getElementById("view-complaint")
     };
-    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo", "notices", "co2-video", "coupon-maker", "promo-kit", "sms-maker", "loyal-mgr", "qr-survey", "menu-calc", "attend"];
+    var KEYS = ["archive", "new-liquors", "recommended-liquors", "namecard-share", "commercial-area", "mz-strategy", "calc", "place-rank", "callback-trial", "cost-consulting", "growth-mind", "local-news", "benefit-mall", "liquor-lineup", "sales-upgrade", "beer-manager", "ai-promo", "notices", "co2-video", "coupon-maker", "promo-kit", "sms-maker", "loyal-mgr", "qr-survey", "menu-calc", "attend", "complaint"];
     var UPGRADE_CATS = { "archive": 1, "growth-mind": 1, "mz-strategy": 1, "commercial-area": 1, "beer-manager": 1, "local-news": 1 };
     var BENEFIT_CATS = { "callback-trial": 1, "cost-consulting": 1 };
     var current = null;
@@ -9219,7 +9249,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 127;
+              var extVer = window.__LOUNGE_VER__ || 128;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -11897,7 +11927,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 127; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 128; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
@@ -12320,7 +12350,7 @@ var ss=j.staff||[],rr=j.recs||[],a1=0,a2=0;ss.forEach(function(x){if(!x||!x.n||F
 if(!ST(sel))sel=S.staff.length?S.staff[0].id:null;sv();all();T("📂 직원 "+a1+"명 · 기록 "+a2+"건 복원했어요!")},function(){T("백업 JSON 파일을 읽을 수 없어요.")});});all();})();
   </script>
   <script>
-  /* ═══ 📣 고객 불편 접수창 (v=127) — 홈 제일 하단 · Vercel /api/complaint 접수 · 미니앱(오프라인)은 복사+전화 안내 ═══ */
+  /* ═══ 📣 고객 불편 접수창 (v=127 → v=128 전용 창 #view-complaint) — Vercel /api/complaint 접수 · 미니앱(오프라인)은 복사+전화 안내 ═══ */
   (function(){
     "use strict";
     var API = "https://donglim-liquor-guide.vercel.app/api/complaint";
