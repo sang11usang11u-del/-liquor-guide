@@ -6,15 +6,17 @@
  *   접수 1건당 JSON 1개: complaints/v1/C-YYYYMMDD-XXXX.json
  *   관리자 자격: complaints/v1/_admin.json  (salt + SHA-256 해시만 저장, 비밀번호 원문 저장 안 함)
  *   잠금 기록  : complaints/v1/_admin-lock.json (5회 오입력 → 10분 잠금)
+ *   알림 조회키: complaints/v1/_watch.json  (15분 자동 알림 check.sh 전용 — salt + SHA-256 해시만 저장, 읽기 전용)
  *
  * action 목록:
  *   POST submit             { type, store, phone, content, website? }   → { ok, id, receivedAt, message }
  *   POST admin-status       {}                                          → { ok, configured }
  *   POST admin-setup        { pin }                                     → 최초 1회만 관리자 비밀번호 설정
  *   POST admin-login        { pin }                                     → { ok }
- *   POST admin-list         { pin, month? }                             → 접수 목록(최신순)·월 목록·요약
+ *   POST admin-list         { pin, month? } 또는 { watchKey, month? }    → 접수 목록(최신순)·월 목록·요약
  *   POST admin-delete       { pin, id }                                 → 접수 1건 삭제
  *   POST admin-change-pin   { pin, newPin }                             → 관리자 비밀번호 변경
+ *   POST watch-setup        { pin, watchKey }                           → 자동 알림 조회 전용 키 설정(관리자만)
  *   GET  health / (no action)                                           → { ok, service: "complaint", ... }
  *
  * 모든 시각은 서버(KST = UTC+9) 기준으로 기록한다.
@@ -32,6 +34,7 @@ const PREFIX = "complaints/v1/";
 const ITEM_PREFIX = PREFIX + "C-";
 const ADMIN_PATH = PREFIX + "_admin.json";
 const LOCK_PATH = PREFIX + "_admin-lock.json";
+const WATCH_PATH = PREFIX + "_watch.json";
 const KST_MS = 9 * 60 * 60 * 1000;
 const ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 헷갈리는 0·O·1·I 제외
 const TYPES = ["배송 지연·오배송", "제품·파손", "결제·정산", "직원·응대", "기타"];
@@ -217,6 +220,42 @@ async function verifyAdmin(pinRaw) {
   return { ok: true, admin };
 }
 
+/* 15분 자동 알림(check.sh) 전용 읽기 키 — 4자리 관리자 비밀번호는 vault가 셸 명령에 넘겨주지 않으므로(6자 미만)
+   길다란 랜덤 키를 따로 두고 admin-list 읽기만 허용한다. */
+function normWatchKey(v) {
+  const s = String(v == null ? "" : v).trim();
+  return s.length >= 16 && s.length <= 128 && /^[A-Za-z0-9\-_]+$/.test(s) ? s : "";
+}
+
+async function verifyWatch(watchRaw) {
+  let watch = null;
+  try {
+    watch = await loadJson(WATCH_PATH);
+  } catch (e) {
+    watch = null;
+  }
+  if (!watch || !watch.hash || !watch.salt) {
+    return { ok: false, status: 409, code: "WATCH_NOT_CONFIGURED", message: "알림 조회 키가 아직 설정되지 않았어요." };
+  }
+  const key = String(watchRaw == null ? "" : watchRaw).trim();
+  if (!key) return { ok: false, status: 400, code: "BAD_WATCH_KEY", message: "조회 키를 입력해 주세요." };
+  if (!sameHash(hashPin(key, watch.salt), watch.hash)) {
+    return { ok: false, status: 401, code: "BAD_WATCH_KEY", message: "조회 키가 맞지 않아요." };
+  }
+  return { ok: true };
+}
+
+async function handleWatchSetup(body) {
+  const auth = await verifyAdmin(body.pin);
+  if (!auth.ok) return { status: auth.status, body: { ok: false, code: auth.code, message: auth.message } };
+  const key = normWatchKey(body.watchKey);
+  if (!key) return E(400, "BAD_WATCH_KEY", "알림 조회 키는 영문·숫자·-·_ 16자 이상으로 정해 주세요.");
+  const salt = crypto.randomBytes(12).toString("hex");
+  const now = new Date().toISOString();
+  await saveJson(WATCH_PATH, { v: 1, salt, hash: hashPin(key, salt), createdAt: now, updatedAt: now });
+  return { status: 200, body: { ok: true } };
+}
+
 /* ───────────────────────── action 처리 ───────────────────────── */
 
 async function handleSubmit(body) {
@@ -337,7 +376,8 @@ async function listAllBlobs() {
 }
 
 async function handleAdminList(body) {
-  const auth = await verifyAdmin(body.pin);
+  const hasWatch = body.watchKey !== undefined && body.watchKey !== null && String(body.watchKey).trim() !== "";
+  const auth = hasWatch ? await verifyWatch(body.watchKey) : await verifyAdmin(body.pin);
   if (!auth.ok) return { status: auth.status, body: { ok: false, code: auth.code, message: auth.message } };
 
   const blobs = await listAllBlobs();
@@ -484,6 +524,9 @@ module.exports = async function handler(req, res) {
         break;
       case "admin-change-pin":
         out = await handleAdminChangePin(body);
+        break;
+      case "watch-setup":
+        out = await handleWatchSetup(body);
         break;
       default:
         out = E(404, "BAD_ACTION", "알 수 없는 요청이에요: " + action);
