@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 139;</script>
+  <script>window.__LOUNGE_VER__ = 140;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 139;
+    var VER = window.__LOUNGE_VER__ || 140;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=139" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=140" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=139" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=140" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2716,6 +2716,11 @@ pointer-events: none;
   .ms-chips3 .ms-chip { font-size: 14.5px; padding: 8px 4px; }
   .ms-btn { font-size: 17.5px; }
 }
+/* ═══ v=140 📢 자영업자 유익 정보(12/30 낮) 공지 — 한 줄 요약(.nb-lead) · 항목별 공식 링크 칩(.nb-link) ═══ */
+.db-notice .nb-slot .nb-lead { margin: -4px 2px 12px; padding: 0; font-size: 14.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; color: #1D4ED8; word-break: keep-all; }
+.db-notice .nb-slot .nb-link { margin: 7px 0 0; padding: 0; font-size: 14.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+.db-notice .nb-slot .nb-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #BFDBFE; background: #EFF6FF; color: #1D4ED8; font-weight: 900; text-decoration: none; }
+.db-notice .nb-slot .nb-link a:active { transform: translateY(1px); }
 </style>
 </head>
 <body>
@@ -2801,6 +2806,39 @@ pointer-events: none;
       <h2 class="nb-title">📢 동림주류 주요 전달 사항</h2>
       <div class="nb-carousel" id="noticeCarousel">
       <div class="nb-track" id="noticeBoardSlot" aria-label="주요 전달 사항 — 좌우로 넘겨 보세요">
+        <!-- 2026-12-30 v=140 · 📢 자영업자 유익 정보(12/30 낮) 묶음 공지 — 새 공지는 맨 위 규칙 · 아래 테라·카스 제로 고정 공지·2008년생 공지는 그대로 -->
+        <article class="nb-slot nb-text nb-card" data-notice-id="newyear-2027-three-20261230" data-date="2026-12-30">
+        <span class="nb-badge">💡 필독 · 2027 새해 준비</span>
+        <p class="nb-headline">2027 새해 꼭 챙길 3가지 (고용보험료·최저임금·바우처 마감)</p>
+        <p class="nb-lead">고용보험료 50~80% 공고 · 최저임금 10,700원 분리 계산 · 12/31 바우처 D-1</p>
+        <ol class="nb-points">
+          <li class="nb-point">
+            <span class="nb-num" aria-hidden="true">1</span>
+            <div class="nb-body">
+              <p class="nb-label">[오늘 공고] 2027 소상공인 고용보험료 지원 (50~80%)</p>
+              <p class="nb-desc">자영업자 고용보험 납부 보험료의 <b class="nb-orange">50~80%를 최대 5년간 환급</b><br>1등급 월 40,950원 → <b class="nb-navy">실부담 8,190원</b> · 2등급 46,800원 → <b class="nb-navy">실부담 9,360원</b><br>1/1 접수 시작 예정 · 신규 가입은 <b class="nb-navy">근로복지공단 토탈서비스</b>, 기존 가입자는 <b class="nb-navy">소상공인24</b> 온라인 신청<br>(중기부 공고 제2026-710호 · 세부 자격은 공고 첨부파일 확인)</p>
+              <p class="nb-link"><a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073854">중기부 공고 보기 →</a></p>
+            </div>
+          </li>
+          <li class="nb-point">
+            <span class="nb-num" aria-hidden="true">2</span>
+            <div class="nb-body">
+              <p class="nb-label">[모레 시행] 2027 최저임금 10,700원 · 급여 분리 계산</p>
+              <p class="nb-desc">시급 <b class="nb-orange">10,700원</b>(+380원) · 일 8시간 85,600원 · 월 209시간 <b class="nb-orange">2,236,300원</b><br>기준은 지급일이 아니라 <b class="nb-navy">근무 기간</b>! 12월 근무분은 1월에 줘도 10,320원, 1/1 이후 근무분부터 10,700원<br>시급제 알바는 4주 평균 15시간 이상·개근 시 주휴수당 별도(5인 미만도 동일)</p>
+              <p class="nb-link"><a href="https://silsoocalc.com/guides/minimum-wage-2027-weekly-holiday-pay/">최저임금 총정리 보기 →</a></p>
+            </div>
+          </li>
+          <li class="nb-point">
+            <span class="nb-num" aria-hidden="true">3</span>
+            <div class="nb-body">
+              <p class="nb-label">[1/25 부가세] 당장 낼 돈이 모자라도 '신고 먼저'</p>
+              <p class="nb-desc">배달앱 통장 입금액 대신 <b class="nb-navy">매출자료·홈택스 금액</b>으로 맞추고, 자금이 부족해도 <b class="nb-orange">기한 내 신고 먼저</b> 마친 뒤 납부기한 연장을 신청하세요.<br>(미신고 시 100만 원당 20만 원 가산세)</p>
+              <p class="nb-link"><a href="https://www.nasajang.co.kr/post.php?id=2440">나사장 글 보기 →</a></p>
+            </div>
+          </li>
+        </ol>
+        <p class="nb-final">⏰ <b>내일(12/31 18시) 마감 D-1</b><br>부산 소상공인 에너지바우처 20만 원(동백전 앱) · 전국 경영안정 바우처 25만 원(소상공인24, 최종 제출 버튼 필수)</p>
+        </article>
         <!-- 2026-12-27 v=124 · 📢 무알코올·논알코올 맥주 입점 고정 (최신 공지 → 맨 위) -->
         <article class="nb-slot nb-text nb-card" data-notice-id="zero-beer-lineup-20261227" data-date="2026-12-27">
         <span class="nb-badge">필독 · 무알코올 맥주 입점 고정</span>
@@ -9635,7 +9673,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 139;
+              var extVer = window.__LOUNGE_VER__ || 140;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -12419,7 +12457,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 139; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 140; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
