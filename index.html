@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 142;</script>
+  <script>window.__LOUNGE_VER__ = 143;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 142;
+    var VER = window.__LOUNGE_VER__ || 143;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=142" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=143" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=142" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=143" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2506,10 +2506,11 @@ box-shadow: 0 10px 24px rgba(30, 58, 138, 0.32), 0 1px 3px rgba(15, 23, 42, 0.12
 
 /* 📢 주요 전달 사항 — 좌우 슬라이드 */
 .nb-carousel { position: relative; }
-.nb-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.nb-track { display: flex; align-items: flex-start; gap: 10px; overflow-x: hidden; overflow-y: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; height: auto; transition: height 0.35s ease; } /* v=143: 카드별 높이 자동 맞춤(align-items:flex-start + JS 높이) · rAF 650ms 넘김 */
 .nb-track::-webkit-scrollbar { display: none; }
-.nb-track .nb-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.nb-track .nb-card { flex: 0 0 100%; min-width: 0; }
 .nb-track.is-multi .nb-card { flex-basis: calc(100% - 30px); }
+.nb-track.is-dragging { cursor: grabbing; }
 .nb-nav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; min-height: 34px; }
 .nb-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1.5px solid #DBEAFE; border-radius: 50%; background: #FFFFFF; color: var(--dz-blue); font-family: inherit; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; }
 .nb-nav-btn[disabled] { opacity: 0.3; cursor: default; }
@@ -2721,6 +2722,12 @@ pointer-events: none;
 .db-notice .nb-slot .nb-link { margin: 7px 0 0; padding: 0; font-size: 14.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
 .db-notice .nb-slot .nb-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #BFDBFE; background: #EFF6FF; color: #1D4ED8; font-weight: 900; text-decoration: none; }
 .db-notice .nb-slot .nb-link a:active { transform: translateY(1px); }
+/* ═══ v=143 📢 주요 전달 사항 — 카드(슬라이드)별 높이 자동 맞춤 · 좌우 넘김 속도 완화(0.65s easeInOutCubic) · 자동 넘김 8초 ═══
+   · .nb-track 은 align-items: flex-start 로 짧은 카드가 가장 긴 카드 높이까지 늘어나지 않는다.
+   · JS(nbFitHeight)가 지금 보고 있는 카드의 실제 높이(+ padding-bottom 2px)로 트랙 높이를 transition: height 0.35s ease 로 맞춘다.
+   · 네이티브 scroll-snap 대신 rAF easeInOutCubic 650ms(화살표·점·자동) / 650ms(스와이프 안착)로 느리게 넘긴다.
+   · 자동 넘김 8초 — 손으로 넘기면 타이머 리셋, 마지막 카드에서 멈춤, 화면 밖·다른 창·숨김 탭에서는 쉼. */
+@media (prefers-reduced-motion: reduce) { .nb-track { transition: none; } }
 </style>
 </head>
 <body>
@@ -9784,7 +9791,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 142;
+              var extVer = window.__LOUNGE_VER__ || 143;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -12424,10 +12431,24 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
       slPaint();
     }
 
-    /* ── 2-b) 📢 주요 전달 사항 좌우 슬라이드 + 🔔 알림 점 읽음 ── */
+    /* ── 2-b) 📢 주요 전달 사항 좌우 슬라이드 (v=143: 카드별 높이 자동 맞춤 · 느린 넘김 650ms · 8초 자동 넘김) + 🔔 알림 점 읽음 ── */
     var nbTrack = $("noticeBoardSlot");
     var NOTICE_SEEN_KEY = "dl_lounge_notice_seen_v1";
+    var NB_DUR = 650;        /* 화살표·점·자동 넘김: 한 장 이동 시간(ms) — easeInOutCubic (v=143: 네이티브 smooth ≈300ms → 650ms) */
+    var NB_DRAG_DUR = 650;   /* 손가락 스와이프에서 손을 뗀 뒤 안착 시간(ms) */
+    var NB_AUTO_MS = 8000;   /* 자동 넘김 간격(ms) — 마지막 카드에 닿으면 멈춘다 */
+    var NB_PAD_BOTTOM = 2;   /* .nb-track padding-bottom(px) — 카드 높이에 더해 트랙 높이를 잡는다 */
+    var nbTarget = 0;        /* 지금 향하고 있거나 멈춰 있는 카드 번호 */
+    var nbAnim = null;       /* 진행 중인 rAF 애니메이션 상태 */
+    var nbDrag = null;       /* 손가락·마우스 드래그 상태 */
+    var nbSuppressClickUntil = 0;
+    var nbTimer = null;      /* 자동 넘김 타이머 */
+    var nbInView = true;     /* 주요 전달 사항이 화면에 보이는지 */
     function nbCards() { return nbTrack ? Array.prototype.slice.call(nbTrack.querySelectorAll(".nb-slot")) : []; }
+    function nbReduced() {
+      try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+      catch (e) { return false; }
+    }
     function nbStep() {
       var first = nbCards()[0];
       if (!first) return 0;
@@ -12436,33 +12457,91 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
       if (isNaN(g)) g = 0;
       return first.getBoundingClientRect().width + g;
     }
+    function nbMax() { return Math.max(0, nbTrack.scrollWidth - nbTrack.clientWidth); }
+    function nbClamp(i) {
+      var n = nbCards().length;
+      return Math.max(0, Math.min(Math.max(0, n - 1), i));
+    }
+    function nbLeftOf(i) { return Math.max(0, Math.min(nbMax(), Math.round(i * nbStep()))); }
     function nbIndex() {
       var list = nbCards();
       var stp = nbStep();
       if (!list.length || !stp) return 0;
-      return Math.max(0, Math.min(list.length - 1, Math.round(nbTrack.scrollLeft / stp)));
+      return nbClamp(Math.round(nbTrack.scrollLeft / stp));
     }
     var nbDotsEl = $("nbDots"), nbPrevBtn = $("nbPrev"), nbNextBtn = $("nbNext"), nbCounterEl = $("nbCounter");
+    /* v=143: 지금 보고 있는 카드의 실제 높이로 트랙 높이를 맞춘다(CSS transition: height 0.35s ease). */
+    function nbFitHeight(i) {
+      if (!nbTrack) return;
+      var list = nbCards();
+      if (!list.length) return;
+      var c = list[Math.max(0, Math.min(list.length - 1, i))];
+      var h = Math.ceil(c.getBoundingClientRect().height) + NB_PAD_BOTTOM;
+      if (h > 0) nbTrack.style.height = h + "px";
+    }
     function nbUpdate() {
       if (!nbTrack) return;
       var list = nbCards();
       var n = list.length;
-      var i = nbIndex();
+      var i = nbClamp(nbTarget);
       if (nbCounterEl) nbCounterEl.textContent = (n ? i + 1 : 0) + " / " + n;
       if (nbDotsEl) {
         var dts = nbDotsEl.querySelectorAll(".nb-dot");
-        for (var d = 0; d < dts.length; d++) dts[d].classList.toggle("on", d === i);
+        for (var d = 0; d < dts.length; d++) {
+          dts[d].classList.toggle("on", d === i);
+          if (d === i) dts[d].setAttribute("aria-current", "true"); else dts[d].removeAttribute("aria-current");
+        }
       }
-      var maxLeft = Math.max(0, nbTrack.scrollWidth - nbTrack.clientWidth);
-      if (nbPrevBtn) nbPrevBtn.disabled = n < 2 || nbTrack.scrollLeft <= 1;
-      if (nbNextBtn) nbNextBtn.disabled = n < 2 || nbTrack.scrollLeft >= maxLeft - 1;
+      if (nbPrevBtn) nbPrevBtn.disabled = n < 2 || i <= 0;
+      if (nbNextBtn) nbNextBtn.disabled = n < 2 || i >= n - 1;
+      nbFitHeight(i);
     }
-    function nbGo(i) {
+    function nbStopAnim() {
+      if (nbAnim) {
+        if (nbAnim.raf) window.cancelAnimationFrame(nbAnim.raf);
+        nbAnim = null;
+      }
+    }
+    function nbEase(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; } /* easeInOutCubic */
+    /* 지금 scrollLeft 에서 to(px)까지 감속 이동. 도중에 다시 부르면 지금 위치에서 새 목표로 이어진다. */
+    function nbSlideTo(to, dur) {
+      nbStopAnim();
+      var from = nbTrack.scrollLeft;
+      to = Math.max(0, Math.min(nbMax(), to));
+      if (nbReduced() || !(dur > 0) || Math.abs(to - from) < 0.5) { nbTrack.scrollLeft = to; return; }
+      var st = { raf: 0 };
+      nbAnim = st;
+      var t0 = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+      function frame() {
+        if (nbAnim !== st) return;
+        var now = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+        var t = Math.min(1, (now - t0) / dur);
+        nbTrack.scrollLeft = from + (to - from) * nbEase(t);
+        if (t < 1) st.raf = window.requestAnimationFrame(frame);
+        else { nbTrack.scrollLeft = to; nbAnim = null; nbUpdate(); }
+      }
+      st.raf = window.requestAnimationFrame(frame);
+    }
+    function nbAutoStop() { if (nbTimer) { clearTimeout(nbTimer); nbTimer = null; } }
+    /* v=143 자동 넘김: 8초마다 다음 카드로. 손으로 넘기거나 점·화살표를 누르면 타이머를 처음부터 다시 센다. */
+    function nbAutoRestart() {
+      nbAutoStop();
+      if (!nbTrack || nbReduced()) return;
+      var n = nbCards().length;
+      if (n < 2 || nbTarget >= n - 1) return; /* 마지막 카드에 닿으면 자동 넘김을 멈춘다 */
+      nbTimer = setTimeout(function () {
+        nbTimer = null;
+        if (!nbTrack || document.hidden || nbDrag || nbAnim || !nbInView || docEl.classList.contains("view-open")) { nbAutoRestart(); return; }
+        nbGo(nbTarget + 1, null);
+      }, NB_AUTO_MS);
+    }
+    function nbGo(i, dur) {
       var list = nbCards();
       if (!list.length) return;
-      i = Math.max(0, Math.min(list.length - 1, i));
-      var left = Math.round(i * nbStep());
-      try { nbTrack.scrollTo({ left: left, behavior: "smooth" }); } catch (e) { nbTrack.scrollLeft = left; }
+      nbTarget = nbClamp(i);
+      nbUpdate();
+      nbSlideTo(nbLeftOf(nbTarget), dur == null ? NB_DUR : dur);
+      nbAutoRestart();
     }
     if (nbTrack) {
       var nbList = nbCards();
@@ -12473,20 +12552,144 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
             var b = document.createElement("button");
             b.type = "button"; b.className = "nb-dot";
             b.setAttribute("aria-label", (n + 1) + "번째 주요 전달 사항 보기");
-            b.addEventListener("click", function () { nbGo(n); });
+            b.addEventListener("click", function () { nbGo(n, null); });
             nbDotsEl.appendChild(b);
           })(nb);
         }
       }
-      if (nbPrevBtn) nbPrevBtn.addEventListener("click", function () { nbGo(nbIndex() - 1); });
-      if (nbNextBtn) nbNextBtn.addEventListener("click", function () { nbGo(nbIndex() + 1); });
-      var nbRaf = null;
+      if (nbPrevBtn) nbPrevBtn.addEventListener("click", function () { nbGo(nbTarget - 1, null); });
+      if (nbNextBtn) nbNextBtn.addEventListener("click", function () { nbGo(nbTarget + 1, null); });
+
+      /* 손가락 좌우 스와이프(v=143): 끄는 동안 손가락을 따라가고, 놓으면 650ms easeInOutCubic 으로 안착 */
+      function nbDragCleanup() {
+        window.removeEventListener("pointermove", nbDragMove);
+        window.removeEventListener("pointerup", nbDragEnd);
+        window.removeEventListener("pointercancel", nbDragCancel);
+        nbTrack.classList.remove("is-dragging");
+      }
+      function nbDragMove(e) {
+        if (!nbDrag || e.pointerId !== nbDrag.id) return;
+        var dx = e.clientX - nbDrag.x;
+        var dy = e.clientY - nbDrag.y;
+        if (!nbDrag.horiz) {
+          if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+          if (Math.abs(dy) > Math.abs(dx)) { nbDragCancel(e); return; } /* 세로 스크롤에 양보 */
+          nbDrag.horiz = true;
+          nbTrack.classList.add("is-dragging");
+        }
+        if (e.cancelable) e.preventDefault();
+        var now = Date.now();
+        if (now > nbDrag.tLast) {
+          var v = (e.clientX - nbDrag.xLast) / (now - nbDrag.tLast);
+          nbDrag.vx = nbDrag.vx ? (nbDrag.vx * 0.4 + v * 0.6) : v;
+          nbDrag.xLast = e.clientX;
+          nbDrag.tLast = now;
+        }
+        nbTrack.scrollLeft = Math.max(0, Math.min(nbMax(), nbDrag.left - dx));
+        var stp = nbStep();
+        var near = nbClamp(stp ? Math.round(nbTrack.scrollLeft / stp) : 0);
+        if (near !== nbTarget) { nbTarget = near; nbUpdate(); }
+      }
+      function nbDragCancel(e) {
+        if (!nbDrag) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== nbDrag.id) return;
+        var wasHoriz = nbDrag.horiz;
+        nbDrag = null;
+        nbDragCleanup();
+        if (wasHoriz) { nbSuppressClickUntil = Date.now() + 300; nbGo(nbIndex(), NB_DRAG_DUR); }
+        else nbAutoRestart();
+      }
+      function nbDragEnd(e) {
+        if (!nbDrag || (e && e.pointerId !== nbDrag.id)) return;
+        var d = nbDrag;
+        nbDrag = null;
+        nbDragCleanup();
+        if (!d.horiz) { nbAutoRestart(); return; } /* 그냥 탭이면 카드 안 링크 클릭에 맡긴다 */
+        nbSuppressClickUntil = Date.now() + 300;
+        var stp = nbStep();
+        var dx = d.xLast - d.x; /* 왼쪽으로 밀면 음수 */
+        var base = stp ? Math.round(d.left / stp) : 0;
+        var fresh = (Date.now() - d.tLast) < 80;
+        var v = fresh ? d.vx : 0; /* px/ms — 왼쪽으로 빠르게 밀면 음수 */
+        var thresh = Math.max(36, stp * 0.18);
+        var target = base;
+        if (dx <= -thresh || v <= -0.35) target = base + 1;
+        else if (dx >= thresh || v >= 0.35) target = base - 1;
+        nbGo(target, NB_DRAG_DUR);
+      }
+      nbTrack.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (nbDrag) return; /* 손가락 여러 개 중 첫 손가락만 */
+        nbAutoStop();       /* 손을 대는 동안에는 자동 넘김을 멈춘다 */
+        nbSuppressClickUntil = 0;
+        if (nbAnim) { nbStopAnim(); nbTarget = nbIndex(); nbUpdate(); }
+        nbDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: nbTrack.scrollLeft,
+                   xLast: e.clientX, tLast: Date.now(), vx: 0, horiz: false };
+        window.addEventListener("pointermove", nbDragMove, { passive: false });
+        window.addEventListener("pointerup", nbDragEnd);
+        window.addEventListener("pointercancel", nbDragCancel);
+      });
+      nbTrack.addEventListener("click", function (e) {
+        if (Date.now() < nbSuppressClickUntil) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      nbTrack.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+      /* 다른 경로로 scrollLeft 가 움직이면 표시만 맞춘다 */
       nbTrack.addEventListener("scroll", function () {
-        if (nbRaf) return;
-        nbRaf = window.requestAnimationFrame(function () { nbRaf = null; nbUpdate(); });
+        if (nbAnim || nbDrag) return;
+        var i = nbIndex();
+        if (i !== nbTarget) { nbTarget = i; nbUpdate(); }
       }, { passive: true });
-      window.addEventListener("resize", nbUpdate);
+
+      window.addEventListener("resize", function () {
+        nbStopAnim();
+        nbTarget = nbClamp(nbTarget);
+        nbTrack.scrollLeft = nbLeftOf(nbTarget);
+        nbUpdate();
+      });
+      /* 높이 재계산(v=143): 창 크기·폰트 로드·이미지 로드·공지 추가 뒤에도 지금 카드 높이에 맞춘다 */
+      window.addEventListener("load", function () { nbUpdate(); });
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        try { document.fonts.ready.then(function () { nbUpdate(); }, function () {}); } catch (e) {}
+      }
+      for (var nbi = 0; nbi < nbList.length; nbi++) {
+        var nbImgs = nbList[nbi].querySelectorAll("img");
+        for (var nim = 0; nim < nbImgs.length; nim++) {
+          if (nbImgs[nim].complete) continue;
+          nbImgs[nim].addEventListener("load", function () { nbUpdate(); });
+          nbImgs[nim].addEventListener("error", function () { nbUpdate(); });
+        }
+      }
+      if (window.MutationObserver) {
+        try {
+          var nbMO = new MutationObserver(function () {
+            nbList = nbCards();
+            nbTrack.classList.toggle("is-multi", nbList.length > 1);
+            nbTarget = nbClamp(nbTarget);
+            nbUpdate();
+            nbAutoRestart();
+          });
+          nbMO.observe(nbTrack, { childList: true });
+        } catch (e) {}
+      }
+      if (window.IntersectionObserver) {
+        try {
+          var nbIO = new IntersectionObserver(function (ents) {
+            var v = !!(ents[0] && ents[0].isIntersecting);
+            if (v === nbInView) return;
+            nbInView = v;
+            if (v) nbAutoRestart(); else nbAutoStop();
+          }, { threshold: 0.15 });
+          nbIO.observe(nbTrack);
+        } catch (e) {}
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) nbAutoStop(); else nbAutoRestart();
+      });
+      nbTarget = nbClamp(nbIndex());
+      nbTrack.scrollLeft = nbLeftOf(nbTarget);
       nbUpdate();
+      nbAutoRestart();
     }
 
     /* 🔔 알림 점: 가장 위(최신) 전달 사항의 키가 마지막으로 본 키와 다르면 표시, 보고 나면 저장·숨김 */
@@ -12568,7 +12771,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 142; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 143; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
