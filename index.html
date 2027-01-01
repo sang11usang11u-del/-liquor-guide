@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 147;</script>
+  <script>window.__LOUNGE_VER__ = 148;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 147;
+    var VER = window.__LOUNGE_VER__ || 148;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=147" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=148" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=147" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=148" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -1791,6 +1791,11 @@ text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent
 .upg-tiles .home-tile.tile-growth:hover { border-color: var(--amber); background: var(--amber-pale); }
 .upg-tiles .home-tile.tile-mz { border-color: rgba(30, 64, 175, 0.55); background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 82%); box-shadow: inset 0 4px 0 0 var(--gold-edge), 0 5px 14px rgba(30, 58, 138, 0.07); }
 .upg-tiles .home-tile.tile-mz:hover { border-color: var(--gold-edge); background: #EFF6FF; }
+/* 2027-01-01 v=148 · 🗺️ 상가 임대 매물 지도 — 🏪 검증된 프랜차이즈 업종 변경 바로 밑 칸 (전체 너비 · 같은 타일 톤) */
+.upg-tiles .home-tile.tile-shopmap { grid-column: 1 / -1; flex-direction: column; gap: 3px; border-color: rgba(30, 64, 175, 0.55); background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 82%); box-shadow: inset 0 4px 0 0 var(--gold-edge), 0 5px 14px rgba(30, 58, 138, 0.07); font-size: 17px; }
+.upg-tiles .home-tile.tile-shopmap:hover { border-color: var(--gold-edge); background: #EFF6FF; }
+.home-tile.tile-shopmap .tile-line { display: block; white-space: nowrap; }
+.home-tile.tile-shopmap .tile-sub { display: block; font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: var(--navy-2); white-space: nowrap; }
 .home-tile.tile-beer { grid-column: 1 / -1; background: linear-gradient(135deg, #1D4ED8, #1E3A8A); border: 2px solid #93C5FD; color: #FFFFFF; font-size: 17px; }
 .home-tile.tile-beer:hover { background: linear-gradient(135deg, #1E3A8A, #172554); }
 @media (min-width: 760px) { .home-tile { font-size: 17.5px; min-height: 96px; } .home-tile.tile-primary { font-size: 19px; } .home-tile.tile-growth, .home-tile.tile-franchise, .home-tile.tile-area, .home-tile.tile-mz { font-size: 16.5px; } }
@@ -3086,12 +3091,14 @@ pointer-events: none;
           <section class="db-acc open">
             <button type="button" class="db-acc-head" aria-expanded="true"><span>매출 업그레이드 노트</span><span class="db-acc-sign" aria-hidden="true">−</span></button>
             <div class="db-acc-body">
-              <button type="button" class="db-acc-item" data-open="sales-upgrade"><span class="db-acc-t">📈 매출 업그레이드 노트 전체<small>가게 매출 올리는 비법 6가지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
+              <button type="button" class="db-acc-item" data-open="sales-upgrade"><span class="db-acc-t">📈 매출 업그레이드 노트 전체<small>가게 매출 올리는 비법 7가지</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="archive"><span class="db-acc-t">📖 만화로 보는 업계 뉴스 트렌드<small>실전 가이드</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="growth-mind"><span class="db-acc-t">🚀 잘 되는 가게들의 비법<small>성장 인사이트</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="mz-strategy"><span class="db-acc-t">🎯 요즘 젊은 손님 잡는 법<small>MZ 영업 전략</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <button type="button" class="db-acc-item" data-open="commercial-area"><span class="db-acc-t">📍 우리 동네 상권 분석</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></button>
               <a class="db-acc-item" href="#franchise"><span class="db-acc-t">🏪 검증된 프랜차이즈 업종 변경</span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
+              <!-- 2027-01-01 v=148 · 🗺️ 상가 임대 매물 지도 — 🏪 검증된 프랜차이즈 업종 변경 바로 밑 -->
+              <a class="db-acc-item" id="shopMapDwBtn" href="https://sang11usang11u-del.github.io/donglim-shop-map/" target="_blank" rel="noopener"><span class="db-acc-t">🗺️ 상가 임대 매물 지도<small>부산·경남 상가 9,806건 · 평당 월세·권리금 분석</small></span><span class="db-acc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.1"><path d="m9.5 5 7 7-7 7"/></svg></span></a>
             </div>
           </section>
           <section class="db-acc open" id="dbAccTools">
@@ -5468,7 +5475,7 @@ pointer-events: none;
     <div class="view-body upg-body">
       <div class="upg-head">
         <h2>💰 가게 매출 올리는 비법</h2>
-        <p>매출을 올리는 6가지 메뉴를 한곳에 모았습니다. 보고 싶은 항목을 눌러 바로 확인해 보세요.</p>
+        <p>매출을 올리는 7가지 메뉴를 한곳에 모았습니다. 보고 싶은 항목을 눌러 바로 확인해 보세요.</p>
       </div>
       <div class="hero-tiles upg-tiles" role="navigation" aria-label="가게 매출 올리는 비법 메뉴">
         <button type="button" class="home-tile tile-primary tile-full" data-open="archive" aria-label="📖 만화로 보는 업계 뉴스 트렌드">📖 만화로 보는 업계 뉴스 트렌드</button>
@@ -5476,6 +5483,8 @@ pointer-events: none;
         <button type="button" class="home-tile tile-mz" data-open="mz-strategy" aria-label="🎯 요즘 젊은 손님 잡는 법"><span class="tile-line">🎯 요즘 젊은</span><span class="tile-line">손님 잡는 법</span></button>
         <button type="button" class="home-tile tile-area" data-open="commercial-area" aria-label="📍 우리 동네 상권 분석"><span class="tile-line">📍 우리 동네</span><span class="tile-line">상권 분석</span></button>
         <a class="home-tile tile-franchise" id="frOpenBtn" href="#franchise" aria-label="🏪 검증된 프랜차이즈 업종 변경"><span class="tile-line">🏪 검증된 프랜차이즈</span><span class="tile-line">업종 변경</span></a>
+        <!-- 2027-01-01 v=148 · 🗺️ 상가 임대 매물 지도 — 🏪 검증된 프랜차이즈 업종 변경 바로 밑 칸 -->
+        <a class="home-tile tile-shopmap tile-full" id="shopMapBtn" href="https://sang11usang11u-del.github.io/donglim-shop-map/" target="_blank" rel="noopener" aria-label="🗺️ 상가 임대 매물 지도 — 부산·경남 상가 9,806건 · 평당 월세·권리금 분석"><span class="tile-line">🗺️ 상가 임대 매물 지도</span><span class="tile-sub">부산·경남 상가 9,806건 · 평당 월세·권리금 분석</span></a>
         <button type="button" class="home-tile tile-beer tile-full" data-open="beer-manager" aria-label="🍺 생맥주 맛 차별화하기 — 비어매니저 생맥주 디스펜서 관 청소 전문">🍺 생맥주 맛 차별화하기</button>
       </div>
       <div class="naver-card upg-naver" role="region" aria-label="네이버 플레이스 노출 핵심 요약본 PDF 다운로드">
@@ -9876,7 +9885,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 147;
+              var extVer = window.__LOUNGE_VER__ || 148;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -12856,7 +12865,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 147; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 148; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
