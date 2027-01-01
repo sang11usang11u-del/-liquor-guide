@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 151;</script>
+  <script>window.__LOUNGE_VER__ = 152;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 151;
+    var VER = window.__LOUNGE_VER__ || 152;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=151" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=152" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=151" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=152" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -9932,7 +9932,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 151;
+              var extVer = window.__LOUNGE_VER__ || 152;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -12912,7 +12912,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 151; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 152; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
@@ -13541,6 +13541,154 @@ if(!ST(sel))sel=S.staff.length?S.staff[0].id:null;sv();all();T("📂 직원 "+a1
 
     try { restoreDraft(); } catch(e){}
     setType(typeEl.value || TYPES[0]);
+  })();
+  </script>
+  <script>
+  /* 📊 (v=152) 무표시 방문·클릭 집계 비콘 — 방문자 화면에 아무것도 표시하지 않는다.
+     · 로컬(localhost·127.0.0.1·file:) · 앱 내부 화면(pickle:// 등) · 자동화(navigator.webdriver)는 보내지 않는다.
+     · ?src= 또는 ?ref= 꼬리표를 세션에 기억해 유입 경로(sources)로 남긴다.
+     · 모든 실패는 조용히 무시한다(콘솔 출력 없음). */
+  (function () {
+    try {
+      var proto = String(location.protocol || "");
+      var host = String(location.hostname || "").toLowerCase();
+      if (proto !== "http:" && proto !== "https:") return;
+      if (!host || host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host === "::1" || host === "0.0.0.0") return;
+      if (/\.(local|localhost)$/.test(host) || host.indexOf("pickle") >= 0) return;
+      if (navigator.webdriver) return;
+
+      var API = "https://donglim-liquor-guide.vercel.app/api/visit";
+      var SRC_KEY = "dl_visit_src_v1", SID_KEY = "dl_anon_id";
+
+      function cleanSrc(v) {
+        var s = String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9_\-]/g, "").slice(0, 30);
+        return s || "";
+      }
+      var src = "";
+      try {
+        var q = new URLSearchParams(location.search || "");
+        src = cleanSrc(q.get("src") || q.get("ref") || "");
+      } catch (e0) { src = ""; }
+      try {
+        if (src) sessionStorage.setItem(SRC_KEY, src);
+        else src = cleanSrc(sessionStorage.getItem(SRC_KEY) || "");
+      } catch (e1) {}
+      if (!src) src = "direct";
+
+      function makeSid() {
+        var chars = "abcdefghijklmnopqrstuvwxyz0123456789", out = "";
+        try {
+          var buf = new Uint8Array(12);
+          (window.crypto || window.msCrypto).getRandomValues(buf);
+          for (var i = 0; i < 12; i++) out += chars.charAt(buf[i] % chars.length);
+        } catch (e) {
+          for (var j = 0; j < 12; j++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return "anon-" + out;
+      }
+      var sid = "";
+      try {
+        sid = window.localStorage.getItem(SID_KEY) || "";
+        if (!/^anon-[a-z0-9]{6,32}$/.test(sid)) { sid = makeSid(); window.localStorage.setItem(SID_KEY, sid); }
+      } catch (e2) { sid = makeSid(); }
+      if (!/^anon-[a-z0-9]{6,32}$/.test(sid)) sid = makeSid();
+
+      var device = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ? "mobile" : "desktop";
+
+      function send(payload) {
+        try {
+          payload.action = "hit";
+          var body = JSON.stringify(payload);
+          if (typeof fetch === "function") {
+            fetch(API, { method: "POST", mode: "cors", cache: "no-store", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: body }).catch(function () {});
+          } else if (navigator.sendBeacon) {
+            navigator.sendBeacon(API, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+          }
+        } catch (e) {}
+      }
+
+      /* 열림(open) 1회 — pv·uv·시간대·기기·유입경로·지역 집계 */
+      send({ kind: "open", src: src, device: device, sid: sid });
+
+      /* 화면(전용 창)·주요 탭·메뉴 전환 → view (동일 view 연속 중복 방지) */
+      var lastView = "";
+      function view(name) {
+        name = String(name || "").toLowerCase().replace(/[^a-z0-9_\-]/g, "").slice(0, 40);
+        if (!name || name === lastView) return;
+        lastView = name;
+        send({ kind: "view", target: name });
+      }
+      function openWinName() {
+        try {
+          var w = document.querySelector(".view-window.open");
+          if (w) return w.getAttribute("data-view") || (w.id || "").replace(/^view-/, "");
+        } catch (e) {}
+        return "";
+      }
+      function syncView() { view(openWinName() || "home"); }
+      view(openWinName() || "home");
+
+      window.addEventListener("hashchange", function () { setTimeout(syncView, 80); });
+      window.addEventListener("popstate", function () { setTimeout(syncView, 80); });
+
+      if (window.MutationObserver && document.documentElement) {
+        try {
+          var obs = new MutationObserver(function () { syncView(); });
+          var wins = document.querySelectorAll(".view-window");
+          for (var wi = 0; wi < wins.length; wi++) {
+            obs.observe(wins[wi], { attributes: true, attributeFilter: ["class", "hidden"] });
+          }
+          var drawer = document.getElementById("dbDrawer");
+          if (drawer) {
+            new MutationObserver(function () {
+              if (drawer.classList.contains("open") && !drawer.hidden) view("menu");
+              else syncView();
+            }).observe(drawer, { attributes: true, attributeFilter: ["class", "hidden"] });
+          }
+          var sheet = document.getElementById("dbGuide");
+          if (sheet) {
+            new MutationObserver(function () {
+              if (!sheet.hidden) view("guide");
+              else syncView();
+            }).observe(sheet, { attributes: true, attributeFilter: ["class", "hidden"] });
+          }
+        } catch (e) {}
+      }
+
+      /* ≡ 전체 보기 탭 · AI 홍보물 제작소 탭 · 지원사업 지역 칩 → view */
+      document.addEventListener("click", function (e) {
+        try {
+          var t = e.target;
+          if (!t || !t.closest) return;
+          var db = t.closest("[data-dbtab]");
+          if (db) { view("tab_" + db.getAttribute("data-dbtab")); return; }
+          var ai = t.closest("#view-ai-promo [data-tab]");
+          if (ai) { view("promo_" + ai.getAttribute("data-tab")); return; }
+          var ln = t.closest("#view-local-news .local-chip");
+          if (ln) { view("news_" + ln.getAttribute("data-region")); return; }
+        } catch (e) {}
+      }, true);
+
+      /* 전화·문자·바깥 링크 클릭 → click */
+      document.addEventListener("click", function (e) {
+        try {
+          var t = e.target;
+          if (!t || !t.closest) return;
+          var a = t.closest("a[href]");
+          if (!a) return;
+          var low = String(a.getAttribute("href") || "").toLowerCase();
+          if (low.indexOf("tel:") === 0) { send({ kind: "click", target: "tel" }); return; }
+          if (low.indexOf("sms:") === 0) { send({ kind: "click", target: "sms" }); return; }
+          if (low.indexOf("http://") === 0 || low.indexOf("https://") === 0) {
+            var h = "";
+            try { h = new URL(low, location.href).hostname.toLowerCase(); } catch (e2) { return; }
+            if (!h || h === host) return;
+            if (h === "donglim-liquor-guide.vercel.app" || h === "sang11usang11u-del.github.io") return;
+            send({ kind: "click", target: ("link_" + h).slice(0, 40) });
+          }
+        } catch (e) {}
+      }, true);
+    } catch (e) {}
   })();
   </script>
 </body>
