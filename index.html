@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <script>window.__LOUNGE_VER__ = 152;</script>
+  <script>window.__LOUNGE_VER__ = 153;</script>
   <script>
   /* (v=109) 라운지 최신 버전 자동 고정 — GitHub Pages(HTTP/HTTPS)에서만 동작한다.
      미니앱(file://·pickle://)·로컬에서는 fetch가 실패해도 조용히 무시한다.
@@ -17,7 +17,7 @@
      · 같은 새 버전으로 10초 안에 다시 넘어가지 않게 sessionStorage 가드로 무한 루프를 막는다
      · 새 페이지에 도착하면 주소의 ?v=숫자는 지워 평소 주소(https://…/-liquor-guide/)로 되돌린다 */
   (function () {
-    var VER = window.__LOUNGE_VER__ || 152;
+    var VER = window.__LOUNGE_VER__ || 153;
     var GUARD_KEY = "dl_lounge_ver_guard";
     var GUARD_MS = 10000;
     var isHttp = /^https?:$/i.test(location.protocol || "");
@@ -93,12 +93,12 @@
   <meta property="og:title" content="동림주류 사장님 라운지 · 주류해결사" />
   <meta property="og:site_name" content="동림주류 사장님 라운지" />
   <meta property="og:description" content="동림주류 사장님 라운지 — 동림주류 주상돈 상무가 전하는 매장 주류 소비 증대 실전 가이드" />
-  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=152" />
+  <meta property="og:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=153" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sang11usang11u-del.github.io/-liquor-guide/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=152" />
+  <meta name="twitter:image" content="https://sang11usang11u-del.github.io/-liquor-guide/og_lounge_v6.jpg?v=153" />
   <style>
 /* ═══════════════════════════════════════════════════════════════
 2026-12-21 동림주류 사장님 라운지 — 🤍 화이트 60 : 로열 블루 30 : 비비드 오렌지 CTA 10
@@ -2608,6 +2608,98 @@ pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) { .db-burger, .db-burger::before, .db-burger::after { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .db-burger::before { background-position: 40% 50%; } }
+/* ═══════════════════════════════════════════════════════════════
+2027-01-02 v=153 — ≡ 전체 보기 버튼 확실한 강조 + 말풍선 화살표 힌트
+· 진한 로열블루 채움 + 금빛 반짝 테두리·쓸기 + ✦ 반짝이 2개 + 펄스 글로우 + 우상단 강조 점
+· 버튼 바로 아래 우측에 까딱이는 말풍선 "다양한 자료 여기 ↑"
+· '전체 보기'를 한 번 누르면(html.db-burger-seen · sessionStorage dl_burger_seen_v1)
+  말풍선·반짝이·강한 펄스가 부드럽게 사라지고 깔끔한 강조 버튼만 남는다
+═══════════════════════════════════════════════════════════════ */
+.db-top-acts { position: relative; }
+.db-burger {
+  min-width: 62px; padding: 2px 8px 3px;
+  border: 2px solid #FFD166;
+  background: linear-gradient(150deg, #1E3A8A 0%, #1D4ED8 48%, #3B82F6 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, .40), 0 0 0 2px rgba(255, 209, 102, .30);
+  transition: box-shadow .35s ease, background .2s ease;
+  animation: dbBurgerGlow153 1.8s ease-in-out infinite;
+}
+.db-burger:active { background: linear-gradient(150deg, #1E3A8A 0%, #1E40AF 100%); }
+.db-burger .db-burger-ic { color: #FFFFFF; filter: drop-shadow(0 1px 1px rgba(15, 23, 42, .30)); }
+.db-burger .db-burger-ic svg { width: 22px; height: 22px; }
+.db-burger .db-burger-tx { font-size: 12px; font-weight: 900; color: #FFFFFF; text-shadow: 0 1px 2px rgba(15, 23, 42, .35); }
+.db-burger::before {
+  content: ""; position: absolute; inset: -4px; z-index: -1; border-radius: 19px; padding: 2.5px;
+  background: linear-gradient(115deg, #FF7A00 0%, #FFD166 16%, #FFF7CC 30%, #FFB02E 46%, #FF7A00 60%, #FFD166 80%, #FF7A00 100%);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: dbBurgerRing 2.2s linear infinite;
+  pointer-events: none;
+}
+.db-burger::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 13px;
+  background: linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.42) 47%, rgba(255,240,170,.58) 51%, rgba(255,255,255,0) 60%);
+  background-size: 260% 100%;
+  animation: dbBurgerShine 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.db-burger-sp {
+  position: absolute; z-index: 2; top: -8px; left: -9px;
+  font-size: 14px; line-height: 1; color: #FFD166;
+  text-shadow: 0 0 7px rgba(255, 176, 46, .95), 0 0 2px #FFFFFF;
+  pointer-events: none; animation: dbBurgerTwinkle 1.5s ease-in-out infinite;
+}
+.db-burger-sp.sp2 { top: auto; left: -8px; bottom: -1px; font-size: 11px; color: #FF9A2E; animation-delay: .75s; }
+.db-burger-dot {
+  position: absolute; z-index: 3; top: -5px; right: -5px; width: 12px; height: 12px; border-radius: 50%;
+  background: #EF4444; border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, .70);
+  pointer-events: none; animation: dbBurgerDot 1.4s ease-out infinite;
+}
+.db-hint {
+  position: absolute; right: 0; top: calc(100% + 5px); z-index: 3;
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 4px 9px 4px 10px; border-radius: 999px;
+  background: linear-gradient(135deg, #FF7A00 0%, #FF9A2E 55%, #FFB02E 100%);
+  color: #FFFFFF; font-size: 11.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, .45), 0 1px 2px rgba(15, 23, 42, .18), inset 0 1px 0 rgba(255, 255, 255, .35);
+  pointer-events: none; animation: dbHintBounce 1.25s ease-in-out infinite;
+  transition: opacity .35s ease, visibility .35s ease, transform .35s ease;
+}
+.db-hint::before {
+  content: ""; position: absolute; top: -4px; right: 16px; width: 9px; height: 9px;
+  background: #FF7A00; transform: rotate(45deg); border-radius: 2px;
+}
+.db-hint-arrow { display: inline-block; font-size: 13px; line-height: 1; margin-left: 1px; animation: dbHintArrow 1.25s ease-in-out infinite; }
+@keyframes dbBurgerGlow153 {
+  0%, 100% { box-shadow: 0 4px 12px rgba(29, 78, 216, .40), 0 0 0 2px rgba(255, 209, 102, .30), 0 0 0 0 rgba(255, 122, 0, 0); }
+  50% { box-shadow: 0 4px 14px rgba(29, 78, 216, .45), 0 0 0 2px rgba(255, 209, 102, .65), 0 0 20px 6px rgba(255, 122, 0, .60); }
+}
+@keyframes dbBurgerTwinkle { 0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.18) rotate(20deg); } }
+@keyframes dbBurgerDot { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, .70); } 70% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+@keyframes dbHintBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+@keyframes dbHintArrow { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-2px); } }
+/* 전체 보기를 한 번 누른 뒤 — 말풍선·반짝이·강한 펄스가 부드럽게 사라지고 깔끔한 강조 버튼만 */
+html.db-burger-seen .db-hint { opacity: 0; visibility: hidden; transform: translateY(-5px); animation: none; }
+html.db-burger-seen .db-burger { animation: none; box-shadow: 0 4px 12px rgba(29, 78, 216, .40), 0 0 0 2px rgba(255, 209, 102, .45); }
+html.db-burger-seen .db-burger::before { animation: none; background-position: 32% 50%; }
+html.db-burger-seen .db-burger::after { animation: none; opacity: 0; }
+html.db-burger-seen .db-burger-sp { opacity: 0; animation: none; }
+html.db-burger-seen .db-burger-dot { animation: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .db-burger, .db-burger::before, .db-burger::after, .db-burger-sp, .db-burger-dot, .db-hint, .db-hint-arrow { animation: none; }
+  .db-burger::before { background-position: 30% 50%; }
+  .db-hint { transform: none; }
+}
+@media (max-width: 380px) {
+  .db-burger { min-width: 56px; padding: 2px 6px 3px; }
+  .db-burger .db-burger-tx { font-size: 11px; }
+  .db-hint { font-size: 11px; padding: 3px 8px; }
+}
 /* v=116 ⏰ 알바·직원 출퇴근 기록기 */
 .at-staff{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
 .at-staff .ly-btn{border-radius:999px;padding:6px 13px}
@@ -2748,10 +2840,11 @@ pointer-events: none;
         </button>
         <div class="db-top-acts">
           <button type="button" class="db-ico" id="dbTopBell" data-open="notices" aria-label="주요 전달 사항 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.6 8.5-2.6 8.5h17.2S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></svg><span class="db-ico-dot" aria-hidden="true"></span></button>
-          <button type="button" class="db-ico db-burger" id="dbBurger" aria-label="전체 보기 — 전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><span class="db-burger-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="db-burger-tx">전체 보기</span></button>
+          <button type="button" class="db-ico db-burger" id="dbBurger" aria-label="전체 보기 — 전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><span class="db-burger-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="db-burger-tx">전체 보기</span><span class="db-burger-sp sp1" aria-hidden="true">✦</span><span class="db-burger-sp sp2" aria-hidden="true">✦</span><span class="db-burger-dot" aria-hidden="true"></span></button><span class="db-hint" id="dbBurgerHint" aria-hidden="true">다양한 자료 여기 <span class="db-hint-arrow">↑</span></span>
         </div>
       </div>
     </header>
+    <script>/* (v=153) 이 세션에서 '전체 보기'를 이미 눌렀으면 말풍선 힌트·반짝이·강한 펄스를 처음부터 숨긴다 */try{if(sessionStorage.getItem("dl_burger_seen_v1")==="1")document.documentElement.classList.add("db-burger-seen");}catch(e){}</script>
 
 
     <!-- (v=111) 홈 배너 위아래 교체 — 헤더 → 🔍 내 매장 순위 확인 → 와이드 슬라이드 배너(4장 ‹ › · 점) → 📢 주요 전달 사항 -->
@@ -9932,7 +10025,7 @@ window.AREA_DATA = {"vb":[10000,8596],"regions":{"부산":{"x0":7148.4,"x1":9143
             var extRaw = window.localStorage.getItem("dl_lounge_back_v2");
             if (extRaw) {
               var extO = JSON.parse(extRaw);
-              var extVer = window.__LOUNGE_VER__ || 152;
+              var extVer = window.__LOUNGE_VER__ || 153;
               if (!extO || extO.ver !== extVer) { /* (v=109) 구버전 기록은 무시·삭제 */
                 try { window.localStorage.removeItem("dl_lounge_back_v2"); window.sessionStorage.removeItem("dl_lounge_back_v1"); } catch (ev) {}
               } else if (extO.kind === "view" && extO.view === v && extO.state && (!extO.ts || Date.now() - extO.ts <= 300000)) {
@@ -12912,7 +13005,7 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
     var dwCtx = { tab: "liquor", scroll: 0 };
     var dwRestoring = false; /* (v=103) 뒤로 가기 복원 중에는 기록을 덮어쓰지 않는다 */
     var EXT_BACK_KEY = "dl_lounge_back_v1"; /* (v=104) 외부 링크에 다녀와 뒤로 가기로 돌아왔을 때 복원할 전체 보기 탭·스크롤 */
-    var DW_VER = window.__LOUNGE_VER__ || 152; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
+    var DW_VER = window.__LOUNGE_VER__ || 153; /* (v=115) 복귀 기록 버전 — ver가 다르면 구버전 기록으로 보고 무시·삭제 */
     function histState() { try { return history.state; } catch (e) { return null; } }
     function isDrawerState() { var st = histState(); return !!(st && st.layer === "drawer"); }
     /* (v=103) 전체 보기 기록에 지금 탭·스크롤을 적어 둔다 — 뒤로 가기로 돌아오면 그대로 복원된다 */
@@ -12975,7 +13068,12 @@ btn.addEventListener("click",save);var cp=$("truckCopy");if(cp)cp.addEventListen
       }
       closeDrawerSilently();
     }
-    if (burger) burger.addEventListener("click", function () { openDrawer(); });
+    if (burger) burger.addEventListener("click", function () {
+      /* (v=153) 전체 보기를 한 번 누르면 이 세션에서는 말풍선 힌트·반짝이·강한 펄스를 숨긴다 */
+      try { sessionStorage.setItem("dl_burger_seen_v1", "1"); } catch (e3) {}
+      document.documentElement.classList.add("db-burger-seen");
+      openDrawer();
+    });
     var dwClose = $("dbDwClose");
     if (dwClose) dwClose.addEventListener("click", closeDrawer);
     var dwHome = $("dbDwHome");
